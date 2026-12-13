@@ -1,0 +1,1854 @@
+{
+ "series": "구조 먼저 그리기 연구실 15 · 카메라 앵글 편",
+ "date": "2026-12-13",
+ "images": {
+  "f00_1": {
+   "file": "f00_1.webp",
+   "page": "08_shot_sheet.html",
+   "part": "8부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f00_2a": {
+   "file": "f00_2a.webp",
+   "page": "08_shot_sheet.html",
+   "part": "8부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f00_2": {
+   "file": "f00_2.webp",
+   "page": "08_shot_sheet.html",
+   "part": "8부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f01_1": {
+   "file": "f01_1.webp",
+   "page": "02_yaw.html",
+   "part": "2부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f01_2a": {
+   "file": "f01_2a.webp",
+   "page": "02_yaw.html",
+   "part": "2부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f01_2": {
+   "file": "f01_2.webp",
+   "page": "02_yaw.html",
+   "part": "2부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f02_1": {
+   "file": "f02_1.webp",
+   "page": "07_mascot_motion.html",
+   "part": "7부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f02_2a": {
+   "file": "f02_2a.webp",
+   "page": "07_mascot_motion.html",
+   "part": "7부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f02_2": {
+   "file": "f02_2.webp",
+   "page": "07_mascot_motion.html",
+   "part": "7부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f03_1": {
+   "file": "f03_1.webp",
+   "page": "02_yaw.html",
+   "part": "2부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f03_2a": {
+   "file": "f03_2a.webp",
+   "page": "02_yaw.html",
+   "part": "2부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f03_2": {
+   "file": "f03_2.webp",
+   "page": "02_yaw.html",
+   "part": "2부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f04_1": {
+   "file": "f04_1.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f04_2a": {
+   "file": "f04_2a.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f04_2": {
+   "file": "f04_2.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f05_1": {
+   "file": "f05_1.webp",
+   "page": "02_yaw.html",
+   "part": "2부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f05_2a": {
+   "file": "f05_2a.webp",
+   "page": "02_yaw.html",
+   "part": "2부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f05_2": {
+   "file": "f05_2.webp",
+   "page": "02_yaw.html",
+   "part": "2부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f06_1": {
+   "file": "f06_1.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f06_2a": {
+   "file": "f06_2a.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f06_2": {
+   "file": "f06_2.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f07_1": {
+   "file": "f07_1.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f07_2a": {
+   "file": "f07_2a.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f07_2": {
+   "file": "f07_2.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f08_1": {
+   "file": "f08_1.webp",
+   "page": "02_yaw.html",
+   "part": "2부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f08_2a": {
+   "file": "f08_2a.webp",
+   "page": "02_yaw.html",
+   "part": "2부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f08_2": {
+   "file": "f08_2.webp",
+   "page": "02_yaw.html",
+   "part": "2부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f09_1": {
+   "file": "f09_1.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f09_2a": {
+   "file": "f09_2a.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f09_2": {
+   "file": "f09_2.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f10_1": {
+   "file": "f10_1.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f10_2a": {
+   "file": "f10_2a.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f10_2": {
+   "file": "f10_2.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f11_1": {
+   "file": "f11_1.webp",
+   "page": "02_yaw.html",
+   "part": "2부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f11_2a": {
+   "file": "f11_2a.webp",
+   "page": "02_yaw.html",
+   "part": "2부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f11_2": {
+   "file": "f11_2.webp",
+   "page": "02_yaw.html",
+   "part": "2부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f12_1": {
+   "file": "f12_1.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f12_2a": {
+   "file": "f12_2a.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f12_2": {
+   "file": "f12_2.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f13_1": {
+   "file": "f13_1.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f13_2a": {
+   "file": "f13_2a.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f13_2": {
+   "file": "f13_2.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f14_1": {
+   "file": "f14_1.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f14_2a": {
+   "file": "f14_2a.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f14_2": {
+   "file": "f14_2.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f15_1": {
+   "file": "f15_1.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f15_2a": {
+   "file": "f15_2a.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f15_2": {
+   "file": "f15_2.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f16_1": {
+   "file": "f16_1.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f16_2a": {
+   "file": "f16_2a.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f16_2": {
+   "file": "f16_2.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f17_1": {
+   "file": "f17_1.webp",
+   "page": "02_yaw.html",
+   "part": "2부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f17_2a": {
+   "file": "f17_2a.webp",
+   "page": "02_yaw.html",
+   "part": "2부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f17_2": {
+   "file": "f17_2.webp",
+   "page": "02_yaw.html",
+   "part": "2부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f18_1": {
+   "file": "f18_1.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f18_2a": {
+   "file": "f18_2a.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f18_2": {
+   "file": "f18_2.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f19_1": {
+   "file": "f19_1.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f19_2a": {
+   "file": "f19_2a.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f19_2": {
+   "file": "f19_2.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f20_1": {
+   "file": "f20_1.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f20_2a": {
+   "file": "f20_2a.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f20_2": {
+   "file": "f20_2.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f21_1": {
+   "file": "f21_1.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f21_2a": {
+   "file": "f21_2a.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f21_2": {
+   "file": "f21_2.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f22_1": {
+   "file": "f22_1.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f22_2a": {
+   "file": "f22_2a.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f22_2": {
+   "file": "f22_2.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f23_1": {
+   "file": "f23_1.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f23_2a": {
+   "file": "f23_2a.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f23_2": {
+   "file": "f23_2.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f24_1": {
+   "file": "f24_1.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f24_2a": {
+   "file": "f24_2a.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f24_2": {
+   "file": "f24_2.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f25_1": {
+   "file": "f25_1.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f25_2a": {
+   "file": "f25_2a.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f25_2": {
+   "file": "f25_2.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f26_1": {
+   "file": "f26_1.webp",
+   "page": "07_mascot_motion.html",
+   "part": "7부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f26_2a": {
+   "file": "f26_2a.webp",
+   "page": "07_mascot_motion.html",
+   "part": "7부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f26_2": {
+   "file": "f26_2.webp",
+   "page": "07_mascot_motion.html",
+   "part": "7부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f27_1": {
+   "file": "f27_1.webp",
+   "page": "02_yaw.html",
+   "part": "2부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f27_2a": {
+   "file": "f27_2a.webp",
+   "page": "02_yaw.html",
+   "part": "2부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f27_2": {
+   "file": "f27_2.webp",
+   "page": "02_yaw.html",
+   "part": "2부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f28_1": {
+   "file": "f28_1.webp",
+   "page": "07_mascot_motion.html",
+   "part": "7부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f28_2a": {
+   "file": "f28_2a.webp",
+   "page": "07_mascot_motion.html",
+   "part": "7부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f28_2": {
+   "file": "f28_2.webp",
+   "page": "07_mascot_motion.html",
+   "part": "7부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f29_1": {
+   "file": "f29_1.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f29_2a": {
+   "file": "f29_2a.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f29_2": {
+   "file": "f29_2.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f30_1": {
+   "file": "f30_1.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f30_2a": {
+   "file": "f30_2a.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f30_2": {
+   "file": "f30_2.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f31_1": {
+   "file": "f31_1.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f31_2a": {
+   "file": "f31_2a.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f31_2": {
+   "file": "f31_2.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f32_1": {
+   "file": "f32_1.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f32_2a": {
+   "file": "f32_2a.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f32_2": {
+   "file": "f32_2.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f33_1": {
+   "file": "f33_1.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f33_2a": {
+   "file": "f33_2a.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f33_2": {
+   "file": "f33_2.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f34_1": {
+   "file": "f34_1.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f34_2a": {
+   "file": "f34_2a.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f34_2": {
+   "file": "f34_2.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f35_1": {
+   "file": "f35_1.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f35_2a": {
+   "file": "f35_2a.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f35_2": {
+   "file": "f35_2.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f36_1": {
+   "file": "f36_1.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f36_2a": {
+   "file": "f36_2a.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f36_2": {
+   "file": "f36_2.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f37_1": {
+   "file": "f37_1.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f37_2a": {
+   "file": "f37_2a.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f37_2": {
+   "file": "f37_2.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f38_1": {
+   "file": "f38_1.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f38_2a": {
+   "file": "f38_2a.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f38_2": {
+   "file": "f38_2.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f39_1": {
+   "file": "f39_1.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f39_2a": {
+   "file": "f39_2a.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f39_2": {
+   "file": "f39_2.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f40_1": {
+   "file": "f40_1.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f40_2a": {
+   "file": "f40_2a.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f40_2": {
+   "file": "f40_2.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f41_1": {
+   "file": "f41_1.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f41_2a": {
+   "file": "f41_2a.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f41_2": {
+   "file": "f41_2.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f42_1": {
+   "file": "f42_1.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f42_2a": {
+   "file": "f42_2a.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f42_2": {
+   "file": "f42_2.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f43_1": {
+   "file": "f43_1.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f43_2a": {
+   "file": "f43_2a.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f43_2": {
+   "file": "f43_2.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f44_1": {
+   "file": "f44_1.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f44_2a": {
+   "file": "f44_2a.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f44_2": {
+   "file": "f44_2.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f45_1": {
+   "file": "f45_1.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f45_2a": {
+   "file": "f45_2a.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f45_2": {
+   "file": "f45_2.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f46_1": {
+   "file": "f46_1.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f46_2a": {
+   "file": "f46_2a.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f46_2": {
+   "file": "f46_2.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f47_1": {
+   "file": "f47_1.webp",
+   "page": "08_shot_sheet.html",
+   "part": "8부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f47_2a": {
+   "file": "f47_2a.webp",
+   "page": "08_shot_sheet.html",
+   "part": "8부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f47_2": {
+   "file": "f47_2.webp",
+   "page": "08_shot_sheet.html",
+   "part": "8부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f49_1": {
+   "file": "f49_1.webp",
+   "page": "01_six_parts.html",
+   "part": "1부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f49_2a": {
+   "file": "f49_2a.webp",
+   "page": "01_six_parts.html",
+   "part": "1부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f49_2": {
+   "file": "f49_2.webp",
+   "page": "01_six_parts.html",
+   "part": "1부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f50_1": {
+   "file": "f50_1.webp",
+   "page": "07_mascot_motion.html",
+   "part": "7부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f50_2a": {
+   "file": "f50_2a.webp",
+   "page": "07_mascot_motion.html",
+   "part": "7부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f50_2": {
+   "file": "f50_2.webp",
+   "page": "07_mascot_motion.html",
+   "part": "7부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f51_1": {
+   "file": "f51_1.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f51_2a": {
+   "file": "f51_2a.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f51_2": {
+   "file": "f51_2.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f52_1": {
+   "file": "f52_1.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f52_2a": {
+   "file": "f52_2a.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f52_2": {
+   "file": "f52_2.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f53_1": {
+   "file": "f53_1.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f53_2a": {
+   "file": "f53_2a.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f53_2": {
+   "file": "f53_2.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f54_1": {
+   "file": "f54_1.webp",
+   "page": "09_failure_lab.html",
+   "part": "9부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f54_2a": {
+   "file": "f54_2a.webp",
+   "page": "09_failure_lab.html",
+   "part": "9부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f54_2": {
+   "file": "f54_2.webp",
+   "page": "09_failure_lab.html",
+   "part": "9부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f55_1": {
+   "file": "f55_1.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f55_2a": {
+   "file": "f55_2a.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f55_2": {
+   "file": "f55_2.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f56_1": {
+   "file": "f56_1.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f56_2a": {
+   "file": "f56_2a.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f56_2": {
+   "file": "f56_2.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f57_1": {
+   "file": "f57_1.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f57_2a": {
+   "file": "f57_2a.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f57_2": {
+   "file": "f57_2.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f58_1": {
+   "file": "f58_1.webp",
+   "page": "08_shot_sheet.html",
+   "part": "8부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f58_2a": {
+   "file": "f58_2a.webp",
+   "page": "08_shot_sheet.html",
+   "part": "8부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f58_2": {
+   "file": "f58_2.webp",
+   "page": "08_shot_sheet.html",
+   "part": "8부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f59_1": {
+   "file": "f59_1.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f59_2a": {
+   "file": "f59_2a.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f59_2": {
+   "file": "f59_2.webp",
+   "page": "06_expression.html",
+   "part": "6부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f60_1": {
+   "file": "f60_1.webp",
+   "page": "08_shot_sheet.html",
+   "part": "8부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f60_2a": {
+   "file": "f60_2a.webp",
+   "page": "08_shot_sheet.html",
+   "part": "8부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f60_2": {
+   "file": "f60_2.webp",
+   "page": "08_shot_sheet.html",
+   "part": "8부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f61_1": {
+   "file": "f61_1.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f61_2a": {
+   "file": "f61_2a.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "f61_2": {
+   "file": "f61_2.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "ft1_1": {
+   "file": "ft1_1.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "ft1_2a": {
+   "file": "ft1_2a.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "ft1_2": {
+   "file": "ft1_2.webp",
+   "page": "04_shot.html",
+   "part": "4부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "ft2_1": {
+   "file": "ft2_1.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "ft2_2a": {
+   "file": "ft2_2a.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "ft2_2": {
+   "file": "ft2_2.webp",
+   "page": "03_pitch.html",
+   "part": "3부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "ft3_1": {
+   "file": "ft3_1.webp",
+   "page": "02_yaw.html",
+   "part": "2부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "ft3_2a": {
+   "file": "ft3_2a.webp",
+   "page": "02_yaw.html",
+   "part": "2부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "ft3_2": {
+   "file": "ft3_2.webp",
+   "page": "02_yaw.html",
+   "part": "2부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "ft4_1": {
+   "file": "ft4_1.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "ft4_2a": {
+   "file": "ft4_2a.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "ft4_2": {
+   "file": "ft4_2.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 피팅 갤러리",
+   "style": "anime",
+   "status": "requested"
+  },
+  "book_701": {
+   "file": "book_701.webp",
+   "page": "01_six_parts.html",
+   "part": "1부 1단계",
+   "style": "anime",
+   "status": "requested"
+  },
+  "book_702": {
+   "file": "book_702.webp",
+   "page": "01_six_parts.html",
+   "part": "1부 3단계",
+   "style": "anime",
+   "status": "requested"
+  },
+  "book_703": {
+   "file": "book_703.webp",
+   "page": "01_six_parts.html",
+   "part": "1부 4단계",
+   "style": "anime",
+   "status": "requested"
+  },
+  "cmp_sia_yaw0": {
+   "file": "cmp_sia_yaw0.webp",
+   "page": "02_yaw.html",
+   "part": "2부 비교 세트",
+   "style": "anime",
+   "status": "requested"
+  },
+  "cmp_sia_yaw45": {
+   "file": "cmp_sia_yaw45.webp",
+   "page": "02_yaw.html",
+   "part": "2부 비교 세트",
+   "style": "anime",
+   "status": "requested"
+  },
+  "cmp_sia_yaw90": {
+   "file": "cmp_sia_yaw90.webp",
+   "page": "02_yaw.html",
+   "part": "2부 비교 세트",
+   "style": "anime",
+   "status": "requested"
+  },
+  "book_707": {
+   "file": "book_707.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 2단계",
+   "style": "anime",
+   "status": "requested"
+  },
+  "cmp_moa_p0": {
+   "file": "cmp_moa_p0.webp",
+   "page": "03_pitch.html",
+   "part": "3부 비교 세트",
+   "style": "anime",
+   "status": "requested"
+  },
+  "cmp_moa_m30": {
+   "file": "cmp_moa_m30.webp",
+   "page": "03_pitch.html",
+   "part": "3부 비교 세트",
+   "style": "anime",
+   "status": "requested"
+  },
+  "cmp_moa_p30": {
+   "file": "cmp_moa_p30.webp",
+   "page": "03_pitch.html",
+   "part": "3부 비교 세트",
+   "style": "anime",
+   "status": "requested"
+  },
+  "cmp_t_warm": {
+   "file": "cmp_t_warm.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 3단계",
+   "style": "anime",
+   "status": "requested"
+  },
+  "cmp_t_hard": {
+   "file": "cmp_t_hard.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 4단계",
+   "style": "anime",
+   "status": "requested"
+  },
+  "cmp_haru9": {
+   "file": "cmp_haru9.webp",
+   "page": "04_shot.html",
+   "part": "4부 1단계",
+   "style": "anime",
+   "status": "requested"
+  },
+  "cmp_haru_smile": {
+   "file": "cmp_haru_smile.webp",
+   "page": "06_expression.html",
+   "part": "6부 4단계",
+   "style": "anime",
+   "status": "requested"
+  },
+  "mascot_3pose": {
+   "file": "mascot_3pose.webp",
+   "page": "07_mascot_motion.html",
+   "part": "7부 1단계",
+   "style": "vector",
+   "status": "requested"
+  },
+  "x_cross_01": {
+   "file": "x_cross_01.webp",
+   "page": "01_six_parts.html",
+   "part": "1부 선 넘었다",
+   "style": "anime",
+   "status": "requested"
+  },
+  "x_cross_02": {
+   "file": "x_cross_02.webp",
+   "page": "02_yaw.html",
+   "part": "2부 선 넘었다",
+   "style": "anime",
+   "status": "requested"
+  },
+  "x_cross_03": {
+   "file": "x_cross_03.webp",
+   "page": "03_pitch.html",
+   "part": "3부 선 넘었다",
+   "style": "anime",
+   "status": "requested"
+  },
+  "x_cross_04": {
+   "file": "x_cross_04.webp",
+   "page": "04_shot.html",
+   "part": "4부 선 넘었다",
+   "style": "anime",
+   "status": "requested"
+  },
+  "x_cross_05": {
+   "file": "x_cross_05.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 선 넘었다",
+   "style": "anime",
+   "status": "requested"
+  },
+  "x_cross_06": {
+   "file": "x_cross_06.webp",
+   "page": "06_expression.html",
+   "part": "6부 선 넘었다",
+   "style": "anime",
+   "status": "requested"
+  },
+  "x_cross_07": {
+   "file": "x_cross_07.webp",
+   "page": "07_mascot_motion.html",
+   "part": "7부 선 넘었다",
+   "style": "anime",
+   "status": "requested"
+  },
+  "x_cross_08": {
+   "file": "x_cross_08.webp",
+   "page": "08_shot_sheet.html",
+   "part": "8부 선 넘었다",
+   "style": "anime",
+   "status": "requested"
+  },
+  "x_cross_09": {
+   "file": "x_cross_09.webp",
+   "page": "09_failure_lab.html",
+   "part": "9부 선 넘었다",
+   "style": "anime",
+   "status": "requested"
+  },
+  "fail1_gaze": {
+   "file": "fail1_gaze.webp",
+   "page": "09_failure_lab.html",
+   "part": "9부 실패 그림",
+   "style": "anime",
+   "status": "requested"
+  },
+  "fix1_gaze": {
+   "file": "fix1_gaze.webp",
+   "page": "09_failure_lab.html",
+   "part": "9부 고친 그림",
+   "style": "anime",
+   "status": "requested"
+  },
+  "fail2_leg": {
+   "file": "fail2_leg.webp",
+   "page": "09_failure_lab.html",
+   "part": "9부 실패 그림",
+   "style": "anime",
+   "status": "requested"
+  },
+  "fix2_leg": {
+   "file": "fix2_leg.webp",
+   "page": "09_failure_lab.html",
+   "part": "9부 고친 그림",
+   "style": "anime",
+   "status": "requested"
+  },
+  "fail3_worm": {
+   "file": "fail3_worm.webp",
+   "page": "09_failure_lab.html",
+   "part": "9부 실패 그림",
+   "style": "anime",
+   "status": "requested"
+  },
+  "fix3_worm": {
+   "file": "fix3_worm.webp",
+   "page": "09_failure_lab.html",
+   "part": "9부 고친 그림",
+   "style": "anime",
+   "status": "requested"
+  },
+  "fail4_young": {
+   "file": "fail4_young.webp",
+   "page": "09_failure_lab.html",
+   "part": "9부 실패 그림",
+   "style": "anime",
+   "status": "requested"
+  },
+  "fix4_young": {
+   "file": "fix4_young.webp",
+   "page": "09_failure_lab.html",
+   "part": "9부 고친 그림",
+   "style": "anime",
+   "status": "requested"
+  },
+  "fail5_dutch": {
+   "file": "fail5_dutch.webp",
+   "page": "09_failure_lab.html",
+   "part": "9부 실패 그림",
+   "style": "anime",
+   "status": "requested"
+  },
+  "fix5_dutch": {
+   "file": "fix5_dutch.webp",
+   "page": "09_failure_lab.html",
+   "part": "9부 고친 그림",
+   "style": "anime",
+   "status": "requested"
+  },
+  "fail6_light": {
+   "file": "fail6_light.webp",
+   "page": "09_failure_lab.html",
+   "part": "9부 실패 그림",
+   "style": "anime",
+   "status": "requested"
+  },
+  "fix6_light": {
+   "file": "fix6_light.webp",
+   "page": "09_failure_lab.html",
+   "part": "9부 고친 그림",
+   "style": "anime",
+   "status": "requested"
+  },
+  "fail7_ribbon": {
+   "file": "fail7_ribbon.webp",
+   "page": "09_failure_lab.html",
+   "part": "9부 실패 그림",
+   "style": "anime",
+   "status": "requested"
+  },
+  "fix7_ribbon": {
+   "file": "fix7_ribbon.webp",
+   "page": "09_failure_lab.html",
+   "part": "9부 고친 그림",
+   "style": "anime",
+   "status": "requested"
+  },
+  "fail8_pose": {
+   "file": "fail8_pose.webp",
+   "page": "09_failure_lab.html",
+   "part": "9부 실패 그림",
+   "style": "anime",
+   "status": "requested"
+  },
+  "fix8_pose": {
+   "file": "fix8_pose.webp",
+   "page": "09_failure_lab.html",
+   "part": "9부 고친 그림",
+   "style": "anime",
+   "status": "requested"
+  },
+  "m1_1b": {
+   "file": "m1_1b.webp",
+   "page": "01_six_parts.html",
+   "part": "1부 직접 만들기 B",
+   "style": "anime",
+   "status": "requested"
+  },
+  "m1_2b": {
+   "file": "m1_2b.webp",
+   "page": "01_six_parts.html",
+   "part": "1부 직접 만들기 B",
+   "style": "anime",
+   "status": "requested"
+  },
+  "m2_1b": {
+   "file": "m2_1b.webp",
+   "page": "02_yaw.html",
+   "part": "2부 직접 만들기 B",
+   "style": "anime",
+   "status": "requested"
+  },
+  "m2_2b": {
+   "file": "m2_2b.webp",
+   "page": "02_yaw.html",
+   "part": "2부 직접 만들기 B",
+   "style": "anime",
+   "status": "requested"
+  },
+  "m3_1b": {
+   "file": "m3_1b.webp",
+   "page": "03_pitch.html",
+   "part": "3부 직접 만들기 B",
+   "style": "anime",
+   "status": "requested"
+  },
+  "m3_2b": {
+   "file": "m3_2b.webp",
+   "page": "03_pitch.html",
+   "part": "3부 직접 만들기 B",
+   "style": "anime",
+   "status": "requested"
+  },
+  "m4_1b": {
+   "file": "m4_1b.webp",
+   "page": "04_shot.html",
+   "part": "4부 직접 만들기 B",
+   "style": "anime",
+   "status": "requested"
+  },
+  "m4_2b": {
+   "file": "m4_2b.webp",
+   "page": "04_shot.html",
+   "part": "4부 직접 만들기 B",
+   "style": "anime",
+   "status": "requested"
+  },
+  "m5_1b": {
+   "file": "m5_1b.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 직접 만들기 B",
+   "style": "anime",
+   "status": "requested"
+  },
+  "m5_2b": {
+   "file": "m5_2b.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 직접 만들기 B",
+   "style": "anime",
+   "status": "requested"
+  },
+  "m6_1b": {
+   "file": "m6_1b.webp",
+   "page": "06_expression.html",
+   "part": "6부 직접 만들기 B",
+   "style": "anime",
+   "status": "requested"
+  },
+  "m6_2b": {
+   "file": "m6_2b.webp",
+   "page": "06_expression.html",
+   "part": "6부 직접 만들기 B",
+   "style": "anime",
+   "status": "requested"
+  },
+  "m7_1b": {
+   "file": "m7_1b.webp",
+   "page": "07_mascot_motion.html",
+   "part": "7부 직접 만들기 B",
+   "style": "anime",
+   "status": "requested"
+  },
+  "m7_2b": {
+   "file": "m7_2b.webp",
+   "page": "07_mascot_motion.html",
+   "part": "7부 직접 만들기 B",
+   "style": "anime",
+   "status": "requested"
+  },
+  "m8_1b": {
+   "file": "m8_1b.webp",
+   "page": "08_shot_sheet.html",
+   "part": "8부 직접 만들기 B",
+   "style": "anime",
+   "status": "requested"
+  },
+  "m8_2b": {
+   "file": "m8_2b.webp",
+   "page": "08_shot_sheet.html",
+   "part": "8부 직접 만들기 B",
+   "style": "anime",
+   "status": "requested"
+  },
+  "m9_1b": {
+   "file": "m9_1b.webp",
+   "page": "09_failure_lab.html",
+   "part": "9부 직접 만들기 B",
+   "style": "anime",
+   "status": "requested"
+  },
+  "m9_2b": {
+   "file": "m9_2b.webp",
+   "page": "09_failure_lab.html",
+   "part": "9부 직접 만들기 B",
+   "style": "anime",
+   "status": "requested"
+  },
+  "cover_index": {
+   "file": "cover_index.webp",
+   "page": "index.html",
+   "part": "목차 표지",
+   "style": "pixel",
+   "status": "requested"
+  },
+  "cover_01": {
+   "file": "cover_01.webp",
+   "page": "01_six_parts.html",
+   "part": "1부 표지",
+   "style": "pixel",
+   "status": "requested"
+  },
+  "cover_02": {
+   "file": "cover_02.webp",
+   "page": "02_yaw.html",
+   "part": "2부 표지",
+   "style": "pixel",
+   "status": "requested"
+  },
+  "cover_03": {
+   "file": "cover_03.webp",
+   "page": "03_pitch.html",
+   "part": "3부 표지",
+   "style": "pixel",
+   "status": "requested"
+  },
+  "cover_04": {
+   "file": "cover_04.webp",
+   "page": "04_shot.html",
+   "part": "4부 표지",
+   "style": "pixel",
+   "status": "requested"
+  },
+  "cover_05": {
+   "file": "cover_05.webp",
+   "page": "05_gaze_light.html",
+   "part": "5부 표지",
+   "style": "pixel",
+   "status": "requested"
+  },
+  "cover_06": {
+   "file": "cover_06.webp",
+   "page": "06_expression.html",
+   "part": "6부 표지",
+   "style": "pixel",
+   "status": "requested"
+  },
+  "cover_07": {
+   "file": "cover_07.webp",
+   "page": "07_mascot_motion.html",
+   "part": "7부 표지",
+   "style": "pixel",
+   "status": "requested"
+  },
+  "cover_08": {
+   "file": "cover_08.webp",
+   "page": "08_shot_sheet.html",
+   "part": "8부 표지",
+   "style": "pixel",
+   "status": "requested"
+  },
+  "cover_09": {
+   "file": "cover_09.webp",
+   "page": "09_failure_lab.html",
+   "part": "9부 표지",
+   "style": "pixel",
+   "status": "requested"
+  },
+  "cover_10": {
+   "file": "cover_10.webp",
+   "page": "practice/index.html",
+   "part": "10부 표지",
+   "style": "pixel",
+   "status": "requested"
+  }
+ }
+}
