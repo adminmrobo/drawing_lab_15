@@ -8,7 +8,7 @@ from content_a import P1, P2, P3
 from content_b import P4, P5, P6
 from content_c import P7, P8, P9
 from content_make import MAKE
-from make_requests import PROMPTS, CONV_OF, attach_of, FIT
+from make_requests import PROMPTS, CONV_OF, attach_of, FIT, GS_FULL
 from img_notes import ALT, MAKE_RES, GAL_RES
 from cross_shots import SHOTS
 try:
@@ -265,6 +265,68 @@ def cross_section(P):
 
 # ---------------- 피팅 촬영 갤러리
 REFS_DL = ["haru_anime_base.png", "sia_anime_base.png", "moa_anime_base.png", "ref_teacher_sheet.png", "haru_sheet.png", "sia_sheet.png", "moa_sheet.png", "doctor_sheet.png", "fruitfly_sprites_6.png", "jupanbot_ref_genspark_v0.png"]
+PART_FILE = {1: "01_six_parts.html", 2: "02_yaw.html", 3: "03_pitch.html", 4: "04_shot.html", 5: "05_gaze_light.html",
+             6: "06_expression.html", 7: "07_mascot_motion.html", 8: "08_shot_sheet.html", 9: "09_failure_lab.html"}
+PART_TIE = {1: ("s1", "옆·위아래·샷 세 값이 프롬프트의 '구도' 조각에 그대로 들어갑니다."),
+            5: ("s1", "카메라를 보느냐 비켜 보느냐에 따라 같은 앵글에서도 말을 거는 컷과 생각에 잠긴 컷이 갈립니다."),
+            6: ("s2", "컷1과 컷2는 카메라를 그대로 두고 표정 세기(%)만 바꿨습니다."),
+            7: ("s4", "컷2의 포즈 변주는 동작 라이브러리에 한 줄씩 쌓입니다."),
+            8: ("s4", "카메라 값이 같으니 두 컷을 일관성 점검표로 나란히 볼 수 있습니다."),
+            9: ("s1", "다섯 줄 진단의 ① 카메라 값을 이 세 값으로 먼저 확인합니다.")}
+
+def _num(v):
+    try:
+        return float(str(v).replace("°", "").replace("−", "-"))
+    except ValueError:
+        return None
+
+def angle_note(r, part):
+    import math
+    y, p, shot = _num(r["옆 회전(요)"]), _num(r["위아래(피치)"]), r["샷"]
+    L = []
+    if y is not None:
+        a = abs(y)
+        if a == 0:
+            t, st = f"정면(옆 회전 0°) — 얼굴 폭이 그대로 보이고 좌우가 대칭입니다.", "s1"
+        elif a <= 60:
+            t, st = f"3/4 뷰(옆 회전 {y:g}°) — 얼굴 폭이 cos {a:g}° ≈ {math.cos(math.radians(a)):.2f}배로 줄고, 앞모습과 옆선이 함께 보입니다.", "s4"
+        elif a <= 120:
+            t, st = f"옆모습(옆 회전 {y:g}°) — 코·턱·가슴의 옆선이 가장 또렷합니다.", "s3"
+        else:
+            t, st = f"뒤쪽(옆 회전 {y:g}°) — 등과 어깨선이 주인공이고, 얼굴은 어깨 너머로만 보입니다.", "s1"
+        L.append((2, st, "옆 회전", t))
+    if p is not None:
+        if p <= -30:
+            t, st = f"강한 로우(위아래 {p:g}°) — 웜즈아이에 가까워 다리와 턱이 크게 늘어납니다. 허용 범위 안인지 확인합니다.", "s4"
+        elif p < 0:
+            t, st = f"로우 앵글(위아래 {p:g}°) — 가까운 턱·다리가 조금 커져 당당해 보입니다.", "s2"
+        elif p == 0:
+            t, st = "눈높이(위아래 0°) — 지평선이 눈 높이에 지나고 몸의 비율이 그대로입니다.", "s1"
+        else:
+            t, st = f"하이 앵글(위아래 +{p:g}°) — 머리가 커 보이고 다리가 짧아져 작고 친근해 보입니다.", "s3"
+        L.append((3, st, "위아래", t))
+    if shot and shot not in ("—", "샷"):
+        if "클로즈업" in shot:
+            t, st = f"{shot} — 얼굴과 표정이 화면을 채웁니다.", "s1"
+        elif "미디엄" in shot or "니샷" in shot:
+            t, st = f"{shot} — 누구인지와 무엇을 입었는지를 함께 설명합니다.", "s2"
+        elif "롱샷" in shot:
+            t, st = f"{shot} — 사람보다 공간과 이야기가 먼저 보입니다.", "s3"
+        else:
+            t, st = f"{shot} — 머리부터 발끝까지 옷과 자세가 모두 보입니다.", "s3"
+        L.append((4, st, "샷", t))
+    items = []
+    for no, st, lab, t in L:
+        strong = (no == part)
+        link = f' <a href="{PART_FILE[no]}#{st}">{no}부 단계 {st[1]}</a>'
+        items.append(f'<li>{"<b>" if strong else ""}{E(lab)}: {E(t)}{"</b> ← 이 부의 원리" if strong else ""}{link}</li>')
+    tie = ""
+    if part in PART_TIE:
+        st, t = PART_TIE[part]
+        tie = f'<p style="margin:6px 0 0">{part}부와 이어지는 곳: {E(t)} <a href="#{st}">단계 {st[1]}</a></p>'
+    return ('<div style="background:#f4f8fc;border-left:4px solid var(--c-doc, #2b6cb0);padding:8px 12px;border-radius:6px;margin:8px 0">'
+            '<b>이 컷의 카메라 앵글</b><ul style="margin:4px 0 0 18px;padding:0">' + "".join(items) + "</ul>" + tie + "</div>")
+
 def gal_card(f):
     r, no = f["row"], f["no"]
     cam = f'<div class="cam"><span>옆 {E(r["옆 회전(요)"])}°</span><span>위아래 {E(r["위아래(피치)"])}°</span><span>{E(r["샷"])}</span><span>{E(r["의상 라인(타깃 연령)"])}</span></div>'
@@ -275,12 +337,12 @@ def gal_card(f):
     src = "참고 그림 없이 새로 만든 40대 라인 컷" if f["extra"] else f"참고 그림 {no}번의 카메라·포즈만 가져온 컨버팅"
     res = f'<p style="background:#fff7ec;border-left:4px solid var(--orange);padding:8px 12px;border-radius:6px">{E(GAL_RES[no])}</p>' if no in GAL_RES else ""
     return f"""<div class="failcard" id="fit{no}"><h3>{E(r['모델'])} · {E(r['포즈'])} → {E(r['컷2 포즈(변주)'])}</h3>{cam}
-<div class="gal">{pics}</div>{fixh}{res}
-<details class="code"><summary>프롬프트 보기 (컷1 → 컷2 포즈 → 컷2 표정, 같은 대화에서)</summary>
+{angle_note(r, f["part"])}<div class="gal">{pics}</div>{fixh}{res}
+<details class="code" open><summary>이 컷을 만든 프롬프트 (컷1 → 컷2 포즈 → 컷2 표정, 같은 대화에서 차례로)</summary>
 <p class="hint">{E(src)} · 첨부: {E(attach_of(f'f{no}_1'))}</p>
 <div class="promptbox"><b>컷1</b><pre>{E(PROMPTS[f'f{no}_1'][4])}</pre><button type="button" class="btn copy">복사하기</button></div>
-<div class="promptbox"><b>컷2 — 포즈만</b><pre>{E(PROMPTS[f'f{no}_2a'][4])}</pre><button type="button" class="btn copy">복사하기</button></div>
-<div class="promptbox"><b>컷2 — 표정만</b><pre>{E(PROMPTS[f'f{no}_2'][4])}</pre><button type="button" class="btn copy">복사하기</button></div></details></div>"""
+<div class="promptbox"><b>컷2 — 포즈만</b><pre>{E(GS_FULL.get(f'f{no}_2a', PROMPTS[f'f{no}_2a'][4]))}</pre><button type="button" class="btn copy">복사하기</button></div>
+<div class="promptbox"><b>컷2 — 표정만</b><pre>{E(GS_FULL.get(f'f{no}_2', PROMPTS[f'f{no}_2'][4]))}</pre><button type="button" class="btn copy">복사하기</button></div></details></div>"""
 
 def gallery_section(P):
     fs = [f for f in FIT if f["part"] == P["no"]]
