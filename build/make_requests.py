@@ -37,7 +37,7 @@ PAGE = {0: "index.html", 1: "01_six_parts.html", 2: "02_yaw.html", 3: "03_pitch.
 KO = {"하루": "haru", "시아": "sia", "모아": "moa", "작화선생": "teacher"}
 NAME_EN = {"haru": "Haru", "sia": "Sia", "moa": "Moa", "teacher": "the Drawing Teacher"}
 
-PROMPTS, CONV_OF, WHO_OF, CONVS = {}, {}, {}, {}
+PROMPTS, CONV_OF, WHO_OF, CONVS, GS_FULL = {}, {}, {}, {}, {}
 def add(key, no, part, alt, prompt, style, chars, conv, attach_extra=None):
     PROMPTS[key] = (key + ".webp", PAGE[no], part, alt, prompt, style)
     WHO_OF[key] = chars
@@ -106,6 +106,12 @@ for f in FIT:
           f"Character(s): {who_line(chars, outfit)}\nCamera: {cam}.\nPose: {en['p1']}.\nExpression: {en['e1']}.\nScene: {en['scene']}. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.\n{END}")
     p2a = f"Same characters, same outfit, same camera angle and framing as the previous image (keep the same framing). Change only: pose — {en['p2']}. Keep the expression."
     p2 = f"Same image. Change only: expression — {en['e2']}. Keep everything else."
+    base_ = ("Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under 'Change'.\n")
+    def _full(pose, expr, change):
+        return (f"{head}\n{ANI}\n{base_}Change: {change}.\nFitting-model photo shoot (anime style) for an online fashion store.\n"
+                f"Character(s): {who_line(chars, outfit)}\nCamera: {cam}.\nPose: {pose}.\nExpression: {expr}.\nScene: {en['scene']}. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.\n{END}")
+    GS_FULL[f"f{no}_2a"] = _full(en['p2'], en['e1'], "pose only")
+    GS_FULL[f"f{no}_2"] = _full(en['p2'], en['e2'], "expression only")
     conv = f"fit_{no}"
     extra = [] if f["extra"] else [f"ref_{no}.jpg"]
     nm = " + ".join(r["모델"].split("+")).replace("  ", " ")

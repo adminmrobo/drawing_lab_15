@@ -35,6 +35,7 @@ python3 build/build.py            # 페이지 + assets/panels.js
 python3 build/check_numbers.py    # 본문 숫자 검산
 python3 build/make_og.py          # 공유 미리보기
 python3 build/make_requests.py    # 그림 요청 꾸러미(docs/*.zip, checklist.csv) — 참고 그림 폴더를 주면 컨버팅 꾸러미도
+python3 build/make_genspark.py    # Genspark 작업 꾸러미(대화별 전체 프롬프트) — 참고 그림 폴더를 주면 컨버팅 포함 전체판
 python3 build/check_pages.py      # 390px·1280px 넘침·콘솔 오류·깨진 실험 (로컬 서버 8765)
 python3 build/check_missions.py   # 연습장 미션 판정 (로컬 서버 8765)
 ```
