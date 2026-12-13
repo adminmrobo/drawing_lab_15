@@ -311,7 +311,7 @@ P.cross=function(h){var sp=JSON.parse(h.getAttribute('data-spec'));var n=0;var b
       ktxt(s,250,y+12,(k+1)+'. '+t,{size:12.5,fill:lineq?C.red:C.ink,weight:lineq?'bold':'normal'});ktxt(s,580,y+12,st,{size:12,anchor:'end',fill:lineq?C.red:cond?C.orange:C.green,weight:'bold'});}
     var o=out(h);if(n>L)o.innerHTML='<b style="color:#c9302c">'+NM[sp.model]+'</b>: '+sp.scold+'<br><b>촬영기사 박사</b>: '+sp.fix;else if(n===0)o.innerHTML=NM[sp.who]+'의 요청을 하나씩 눌러 보세요. '+NM[sp.model]+'는 '+L+'번까지 받아 줍니다.';else o.innerHTML=n===L?'<b>'+NM[sp.model]+'</b>: 좋아요… 이번이 마지막이에요.':'<b>'+NM[sp.model]+'</b>: OK! 해 볼게요.';
     box.querySelector('[data-go]').disabled=n>L;shots();}
-  var ph=document.createElement('div');ph.className='crossshots';ph.style.cssText='display:flex;flex-wrap:wrap;gap:12px;margin-top:10px';h.appendChild(ph);
+  var ph=document.createElement('div');ph.className='crossshots';ph.style.cssText='display:flex;flex-wrap:wrap;gap:12px;margin:10px 12px 12px';h.parentNode.appendChild(ph);
   function pic(i,cap,red){var k=sp.imgs[i],w='<figure style="margin:0;flex:1 1 220px;max-width:300px">';
     if(sp.have&&sp.have[i]){w+='<div style="position:relative"><img src="'+sp.pre+k+'.webp" alt="'+cap+'" style="width:100%;display:block;border-radius:8px'+(red?';outline:3px solid #c9302c':'')+'">';
       if(red&&sp.marks&&sp.marks.length){w+='<svg viewBox="0 0 100 150" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">';
@@ -323,6 +323,6 @@ P.cross=function(h){var sp=JSON.parse(h.getAttribute('data-spec'));var n=0;var b
     return w+'<figcaption style="font-size:13px;margin-top:4px'+(red?';color:#c9302c;font-weight:bold':'')+'">'+cap+'</figcaption></figure>';}
   function shots(){if(n===0){ph.innerHTML='';return;}
     if(n<=L){ph.innerHTML=pic(n-1,'OK 컷 '+n+' — '+sp.reqs[n-1]);return;}
-    var notes='<div style="flex:1 1 100%;background:#fff1f0;border-left:4px solid #c9302c;padding:8px 12px;border-radius:6px;font-size:14px"><b style="color:#c9302c">빨간펜</b> '+sp.pen.map(function(t,i){return (i+1)+'. '+t;}).join('<br>')+'</div>';
+    var notes='<div style="flex:1 1 100%;background:#fff1f0;border-left:4px solid #c9302c;padding:8px 12px;border-radius:6px;font-size:14px"><b style="color:#c9302c">빨간펜</b> '+sp.pen.map(function(t,i){return (i+1)+'. '+t;}).join('<br>')+(sp.real?'<br><span style="color:#555">실제 결과: '+sp.real+'</span>':'')+'</div>';
     ph.innerHTML=pic(L,'NG 컷 — '+sp.line,true)+pic(L+1,'고친 컷 — 카메라를 옮겨 다시')+notes;}
   box.querySelector('[data-go]').addEventListener('click',function(){n++;draw();});box.querySelector('[data-reset]').addEventListener('click',function(){n=0;draw();});draw();};

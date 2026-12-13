@@ -126,6 +126,9 @@ EN = {
             p1="standing with one hand on her hip", e1="confident smile 15%", p2="walking while brushing her hair back with one hand", e2="relaxed 20%"),
  "61": dict(outfit="gaming home wear: black sweat hoodie set with jogger pants", scene="a gaming desk with a monitor glow",
             p1="sitting in a gaming chair", e1="game focus 15%", p2="turning the chair toward the camera, taking off a headset", e2="startled 20% turning into a smile"),
+ "62": dict(outfit="office casual: a relaxed white button-up shirt fully buttoned to the collar with sleeves rolled to the elbow, a navy pleated skirt reaching the knees, natural modest silhouette", scene="a warm-lit room doorway with a bright window behind her (backlight with a warm rim light on the hair)",
+            p1="leaning on a door frame, holding one forearm with the other hand, head tilted slightly", e1="soft smile 15%",
+            p2="half-opening the door and turning her body toward the camera", e2="pleasant surprise 10%"),
 }
 # 40대 라인 보강(작화선생) — 참고 그림 없이 카메라 값만 정해 새로 만든다
 EXTRA = [

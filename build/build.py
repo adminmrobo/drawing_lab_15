@@ -11,10 +11,7 @@ from content_make import MAKE
 from make_requests import PROMPTS, CONV_OF, attach_of, FIT, GS_FULL
 from img_notes import ALT, MAKE_RES, GAL_RES
 from cross_shots import SHOTS
-try:
-    from img_notes import PEN
-except ImportError:
-    PEN = {}
+from img_notes import PEN, REAL
 from meta15 import CH, COLOR, ABBR, K, KG_EDGES, REFS, FLOW, LIMIT
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -255,7 +252,7 @@ def cross_section(P):
     have = lambda k: os.path.exists(os.path.join(ROOT, "assets", "img", k + ".webp"))
     imgs = [f"cr{no:02d}_{i}" for i in range(1, len(c["reqs"]) + 1)] + [f"cr{no:02d}_ng", f"cr{no:02d}_fix"]
     spec = json.dumps(dict(model=c["model"], who=c["who"], reqs=c["reqs"], line=c["line"], scold=c["scold"], fix=c["fix"],
-                           imgs=imgs, have=[have(k) for k in imgs], pen=pen, marks=PEN.get(no, []), pre="assets/img/"), ensure_ascii=False)
+                           imgs=imgs, have=[have(k) for k in imgs], pen=pen, marks=PEN.get(no, []), real=REAL.get(no, ""), pre="assets/img/"), ensure_ascii=False)
     lim = LIMIT[c["model"]]
     return f"""<section class="room" id="cross"><div class="wrap"><div class="roomno">{P['no']}부 · 쉬어 가기</div><h2>몇 번은 OK, 넘으면 "선 넘었다"</h2>
 {cross_story() if P["no"] == 1 else ""}<div class="cross"><p>{E(CH[c['who']][0])}의 요청이 점점 세집니다. {E(CH[c['model']][0])}는 <b>{lim}번</b>까지 받아 줍니다. 마지막 한 번은 "이번이 마지막이에요". 그 너머는 — 포즈 대신 카메라를 옮깁니다.</p>
