@@ -226,6 +226,22 @@ def quote_section(P):
     return out + "</div></section>"
 
 # ---------------- 선 넘었다
+def cross_story():
+    """'선 넘었다'를 처음 소개하는 1부에만 싣는 짧은 이야기."""
+    lines = [
+        ("fruitfly", "e04", "좋아요, 다음! 이번엔 더 과감하게 가 봅시다!"),
+        ("jupanbot", "e07", "샷 이름은 다 외웠습니다. 남은 건 포즈뿐이에요. 점프하면서 돌고, 뒤로 젖히고…"),
+        ("haru", "e04", "잠깐만요. 계속 받아 주면 끝이 없겠어요. 오늘 규칙부터 정해요."),
+        ("sia", "e01", "저는 세 번까지요. 그다음은 몸이 아니라 카메라가 움직여야 해요."),
+        ("moa", "e01", "저는 네 번이요. 마지막 한 번은 꼭 \"이번이 마지막이에요\"라고 말할게요."),
+        ("teacher", "e01", "저도 네 번. 하루는 다섯 번까지 받아 준대요. 그 너머는 \"선 넘었다\"예요."),
+        ("x2", "e01", "제가 슬레이트에 요청 횟수를 적을게요. 숫자가 넘으면 바로 빨간 줄입니다."),
+        ("doctor", "e01", "선을 넘으면 포즈를 더 세게 하지 말고, 카메라를 옮기자. 같은 느낌을 몸이 아니라 앵글로 만든다."),
+        ("fruitfly", "e08", "…알겠습니다. 그럼 한 번 해 볼까요? 주판봇, 첫 요청!"),
+    ]
+    return ('<h3>이야기 — 촬영장에 생긴 규칙</h3>' + talk(lines)
+            + '<p class="hint"><i>요청이 점점 세지자 모델들이 횟수를 정하고, 박사가 카메라로 대신하자고 말합니다.</i></p>\n')
+
 def cross_section(P):
     c = P.get("cross")
     if not c:
@@ -233,7 +249,7 @@ def cross_section(P):
     spec = json.dumps(dict(model=c["model"], who=c["who"], reqs=c["reqs"], line=c["line"], scold=c["scold"], fix=c["fix"]), ensure_ascii=False)
     lim = LIMIT[c["model"]]
     return f"""<section class="room" id="cross"><div class="wrap"><div class="roomno">{P['no']}부 · 쉬어 가기</div><h2>몇 번은 OK, 넘으면 "선 넘었다"</h2>
-<div class="cross"><p>{E(CH[c['who']][0])}의 요청이 점점 세집니다. {E(CH[c['model']][0])}는 <b>{lim}번</b>까지 받아 줍니다. 마지막 한 번은 "이번이 마지막이에요". 그 너머는 — 포즈 대신 카메라를 옮깁니다.</p>
+{cross_story() if P["no"] == 1 else ""}<div class="cross"><p>{E(CH[c['who']][0])}의 요청이 점점 세집니다. {E(CH[c['model']][0])}는 <b>{lim}번</b>까지 받아 줍니다. 마지막 한 번은 "이번이 마지막이에요". 그 너머는 — 포즈 대신 카메라를 옮깁니다.</p>
 <div class="panel"><div class="ph"><b>요청 횟수 슬레이트</b><small>스텝 X2가 셉니다</small></div><div data-panel="cross" data-spec="{E(spec)}"></div><div class="ctrl"></div><div class="readout" aria-live="polite"></div></div></div>
 {art(c['img'], PROMPTS[c['img']][3], "16/9", "선 넘었다 — 선을 넘은 포즈는 그리지 않고, 말리는 순간만 그립니다")}
 </div></section>"""
@@ -426,7 +442,7 @@ def build_index():
 <p class="hint">모델별: {E(' · '.join(f'{k} {v}' for k, v in models.most_common()))} · 의상 라인별: {E(' · '.join(f'{k} {v}' for k, v in lines.most_common()))}</p></div>
 <details class="code" style="margin-top:12px"><summary>피팅 컷 전체 목록 펼치기 ({len(FIT)}장 × 3컷)</summary><div class="tbl"><table><thead><tr><th>번호</th><th>모델</th><th>의상 라인</th><th>카메라</th><th>컷1 → 컷2 포즈</th><th>부</th></tr></thead><tbody>{fit_rows}</tbody></table></div></details></div></section>
 <section id="cross"><div class="wrap"><h2>몇 번은 OK, 넘으면 "선 넘었다"</h2>
-<div class="cross"><p>감독 초파리와 촬영기사 주판봇은 욕심이 나면 과격한 포즈를 요청합니다. <b>과격하다는 것은 몸에 무리가 가거나 위험한 자세, 지나친 앵글</b>이라는 뜻입니다. 모델들은 처음 몇 번은 OK하고 실제로 해 봅니다 — 이것이 이번 편의 '색다른 포즈'입니다. 허용 횟수에 가까워지면 "이번이 마지막이에요", 넘으면 "선 넘었다!"며 혼냅니다. 그러면 박사가 포즈 대신 카메라를 옮겨 같은 효과를 냅니다.</p>
+{cross_story() if P["no"] == 1 else ""}<div class="cross"><p>감독 초파리와 촬영기사 주판봇은 욕심이 나면 과격한 포즈를 요청합니다. <b>과격하다는 것은 몸에 무리가 가거나 위험한 자세, 지나친 앵글</b>이라는 뜻입니다. 모델들은 처음 몇 번은 OK하고 실제로 해 봅니다 — 이것이 이번 편의 '색다른 포즈'입니다. 허용 횟수에 가까워지면 "이번이 마지막이에요", 넘으면 "선 넘었다!"며 혼냅니다. 그러면 박사가 포즈 대신 카메라를 옮겨 같은 효과를 냅니다.</p>
 <div class="tbl"><table><thead><tr><th>모델</th><th>허용 횟수</th><th>성격</th></tr></thead><tbody><tr><td>하루</td><td>5번</td><td>너그럽다</td></tr><tr><td>모아</td><td>4번</td><td>웃으며 받아 준다</td></tr><tr><td>작화선생</td><td>4번</td><td>그림 쪽 근거를 댄다</td></tr><tr><td>시아</td><td>3번</td><td>칼같다</td></tr></tbody></table></div>
 <p class="hint">교훈: 포즈를 비트는 데는 한계가 있고, 그 너머는 카메라를 옮겨 해결한다. 스텝 X2가 슬레이트에 횟수를 셉니다. 부마다 '선 넘었다' 쉬어 가기가 있습니다.</p></div></div></section>
 <section id="cast"><div class="wrap"><h2>등장인물</h2><div class="cast-grid">{''.join(f'<div class="who">{face(k, "e01" if k in ("haru","sia","moa") else "e13")}<b>{E(CH[k][0])}</b><span>{E(CH[k][1])}</span></div>' for k in ["fruitfly","doctor","jupanbot","x1","x2","x3","haru","sia","moa","teacher"])}</div>
