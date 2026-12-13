@@ -16,7 +16,7 @@ function face2d(s,cx,cy,r,p){p=p||{};var hair={haru:'#f2a7c3',sia:'#22252d',moa:
   el('path',{d:'M'+P2(cx-r*0.9,cy-r*0.25)+' Q'+P2(cx,cy-r*1.1)+' '+P2(cx+r*0.9,cy-r*0.25)+' L'+P2(cx+r*0.9,cy-r*0.55)+' Q'+P2(cx,cy-r*1.25)+' '+P2(cx-r*0.9,cy-r*0.55)+'Z',fill:hair},s);
   if(p.mark==='haru')ln(s,cx,cy-r*0.95,cx,cy-r*0.3,{stroke:'#26306b',w:r*0.1});
   if(p.mark==='moa'){el('path',{d:'M'+P2(cx-r*0.85,cy-r*0.72)+' Q'+P2(cx,cy-r*1.2)+' '+P2(cx+r*0.85,cy-r*0.72),fill:'none',stroke:'#fff','stroke-width':r*0.16},s);el('path',{d:'M'+P2(cx+r*0.95,cy-r*0.3)+' l'+(r*0.3)+','+(-r*0.2)+' l0,'+(r*0.4)+'z M'+P2(cx+r*0.95,cy-r*0.3)+' l'+(-r*0.3)+','+(-r*0.2)+' l0,'+(r*0.4)+'z',fill:'#fff',stroke:BC.line,'stroke-width':1.2},s);}
-  if(p.mark==='teacher')ln(s,cx-r*0.98,cy-r*0.1,cx-r*0.8,cy-r*0.65,{stroke:'#e5b52a',w:r*0.09});
+  if(p.mark==='teacher')ln(s,cx+r*0.98,cy-r*0.1,cx+r*0.8,cy-r*0.65,{stroke:'#e5b52a',w:r*0.09});
   var ey=cy-r*0.05-k*r*0.08,eh=r*0.24*(1+(p.wide||0)/100*0.8)*(1-(p.lid||0)/100*0.7),ex=r*0.38;
   [-1,1].forEach(function(d){var x=cx+d*ex;el('ellipse',{cx:x,cy:ey,rx:r*0.16,ry:Math.max(1.5,eh/2),fill:'#fff',stroke:BC.line,'stroke-width':1.6},s);
     el('circle',{cx:x+(p.gx||0)*r*0.08,cy:ey,r:Math.max(1.2,Math.min(r*0.1,eh/2)),fill:'#2c3550'},s);
@@ -263,13 +263,13 @@ P.p8_name=function(h){panelOf(h,600,200,function(s,v){var parts=[v.proj,v.who,v.
   var name=parts.join('_')+(v.type==='img'?'.webp':v.type==='spec'?'.json':'.md');var all=ok.every(Boolean);ktxt(s,20,140,name,{size:15,fill:all?C.green:C.red,weight:'bold'});
   return all?'<b>규칙에 맞습니다</b>: 영문 소문자·숫자·하이픈만, 컷 번호와 버전 번호가 있습니다.':'<b>규칙에 어긋난 조각</b>: '+lab.filter(function(_,i){return !ok[i];}).join(', ')+'. 띄어쓰기·한글·"final"·"진짜최종"은 검색과 정렬을 깨뜨립니다.';});};
 
-var CHKSET={a:['moa',[{},{ribbon:'R'},{noband:true}],['② 리본이 오른쪽 귀(보는 사람의 왼쪽)','③ 머리띠 프릴이 없음']],b:['teacher',[{},{pencil:'L'},{hair:'#6b4a2b'}],['② 연필이 왼쪽 귀','③ 머리색이 갈색']],c:['haru',[{},{buns:3},{nostreak:true}],['② 번이 세 개','③ 앞머리 남색 줄이 없음']]};
+var CHKSET={a:['moa',[{},{ribbon:'R'},{noband:true}],['② 리본이 오른쪽 귀(보는 사람의 왼쪽)','③ 머리띠 프릴이 없음']],b:['teacher',[{},{pencil:'R'},{hair:'#6b4a2b'}],['② 연필이 오른쪽 귀','③ 머리색이 갈색']],c:['haru',[{},{buns:3},{nostreak:true}],['② 번이 세 개','③ 앞머리 남색 줄이 없음']]};
 function chkFace(s,cx,cy,r,mark,d){var hair={haru:'#f2a7c3',moa:'#d8c7ad',teacher:'#1f2b4d'}[mark];if(d.hair)hair=d.hair;el('ellipse',{cx:cx,cy:cy-r*0.08,rx:r*1.08,ry:r*1.12,fill:hair,stroke:BC.line,'stroke-width':1.6},s);
   if(mark==='haru'){var nb=d.buns||2;for(var i=0;i<nb;i++){var xx=cx+(i-(nb-1)/2)*r*0.6;el('circle',{cx:xx,cy:cy-r*1.05,r:r*0.28,fill:hair,stroke:BC.line,'stroke-width':1.4},s);}}
   el('ellipse',{cx:cx,cy:cy+r*0.06,rx:r*0.9,ry:r,fill:BC.skin,stroke:BC.line,'stroke-width':1.6},s);el('path',{d:'M'+P2(cx-r*0.9,cy-r*0.3)+' Q'+P2(cx,cy-r*1.1)+' '+P2(cx+r*0.9,cy-r*0.3)+' L'+P2(cx+r*0.9,cy-r*0.55)+' Q'+P2(cx,cy-r*1.25)+' '+P2(cx-r*0.9,cy-r*0.55)+'Z',fill:hair},s);
   if(mark==='haru'&&!d.nostreak)ln(s,cx,cy-r*0.95,cx,cy-r*0.3,{stroke:'#26306b',w:r*0.12});
   if(mark==='moa'){if(!d.noband)el('path',{d:'M'+P2(cx-r*0.85,cy-r*0.72)+' Q'+P2(cx,cy-r*1.2)+' '+P2(cx+r*0.85,cy-r*0.72),fill:'none',stroke:'#fff','stroke-width':r*0.16},s);var sd=d.ribbon==='R'?-1:1;el('path',{d:'M'+P2(cx+sd*r*0.95,cy-r*0.3)+' l'+(r*0.3)+','+(-r*0.2)+' l0,'+(r*0.4)+'z M'+P2(cx+sd*r*0.95,cy-r*0.3)+' l'+(-r*0.3)+','+(-r*0.2)+' l0,'+(r*0.4)+'z',fill:'#fff',stroke:BC.line,'stroke-width':1.2},s);}
-  if(mark==='teacher'){var ps=d.pencil==='L'?1:-1;ln(s,cx+ps*r*0.98,cy-r*0.1,cx+ps*r*0.8,cy-r*0.65,{stroke:'#e5b52a',w:r*0.1});}
+  if(mark==='teacher'){var ps=d.pencil==='R'?-1:1;ln(s,cx+ps*r*0.98,cy-r*0.1,cx+ps*r*0.8,cy-r*0.65,{stroke:'#e5b52a',w:r*0.1});}
   [-1,1].forEach(function(e){el('circle',{cx:cx+e*r*0.36,cy:cy,r:r*0.1,fill:'#2c3550'},s);});pth(s,'M'+P2(cx-r*0.25,cy+r*0.45)+' Q'+P2(cx,cy+r*0.55)+' '+P2(cx+r*0.25,cy+r*0.45),{stroke:'#a0505a',w:2});}
 P.p8_check=function(h){panelOf(h,600,260,function(s,v){var S=CHKSET[v.set];var mark=S[0];if(v.side){S[1].forEach(function(d,i){chkFace(s,100+i*170,120,55,mark,d);ktxt(s,100+i*170,215,'컷 '+(i+1),{size:13,anchor:'middle',fill:C.ink,weight:'bold'});});}else{chkFace(s,100,120,55,mark,S[1][1]);ktxt(s,100,215,'컷 2만 따로 보기',{size:13,anchor:'middle',fill:C.ink,weight:'bold'});ktxt(s,220,120,'한 장만 보면 어색함을 알아채기 어렵습니다',{size:13,fill:C.muted,weight:'bold'});}
   return v.side?'<b>나란히 놓고 점검표 순서로</b>(머리색 → 고정 장식 위치 → 옷 → 색값 → 빛): '+S[2].join(' · ')+'. 그 컷만 Change only로 고칩니다.':'한 장씩 보면 통과처럼 보입니다. "나란히 놓기"를 켜 보세요.';});};

@@ -79,8 +79,8 @@ T(8, 1, "f47_1", "기록대로 다시 찍기", "사양서·샷 시트대로 만�
   "New image of the same character (attached). Write only: make the same shot as before.",
   [("A와 B의 카메라 값이 같은가", "#s2"), ("B에서 빈 값이 무엇이었나", "#s2"), ("B의 옷·표정이 달라졌나", "#s4")])
 T(8, 2, "f60_1", "일관성 점검", "기준 전신 A와, 연필 위치만 바꾼 B를 나란히 놓고 점검표로 찾아봅니다.",
-  "B — 점검표 연습: 장식 위치만 바꾸기", "작화선생 — 연필이 왼쪽 귀로 옮겨진 그림(점검 연습용)",
-  "Same image. Change only: move the yellow pencil to her LEFT ear.",
+  "B — 점검표 연습: 장식 위치만 바꾸기", "작화선생 — 연필을 오른쪽 귀로 옮기라고 요청한 그림(점검 연습용)",
+  "Same image. Change only: move the yellow pencil from her LEFT ear to her RIGHT ear (viewer's left side).",
   [("나란히 놓으면 바로 보이는가", "#s4"), ("한 장씩 보면 놓치기 쉬운가", "#s4"), ("나머지 고정값은 그대로인가", None)])
 # 9부
 T(9, 1, "fix7_ribbon", "장식 위치를 적는 법", "'왼쪽 귀(보는 사람 오른쪽)'를 적은 A와, 'white ribbon'만 적은 B를 비교합니다.",

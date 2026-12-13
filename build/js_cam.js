@@ -69,7 +69,7 @@ function drawHead(g,cam,J,mark){var c=cam.pr(J.head),R=cam.F*0.115/c[2];var fwd=
   if(mark==='haru'){[-0.06,0.06].forEach(function(dx){var b=at(dx,0.12,-0.01);el('circle',{cx:b[0],cy:b[1],r:R*0.32,fill:hair,stroke:BC.line,'stroke-width':1.3},g);});if(facing>0){var st=at(0,0.1,0.1),st2=at(0,0.04,0.115);ln(g,st[0],st[1],st2[0],st2[1],{stroke:'#26306b',w:Math.max(1.5,R*0.1)});}}
   if(mark==='moa'){var rb=at(0.115,0.04,0);el('path',{d:'M'+P2(rb[0],rb[1])+' l'+(R*0.35)+','+(-R*0.25)+' l0,'+(R*0.5)+' z M'+P2(rb[0],rb[1])+' l'+(-R*0.35)+','+(-R*0.25)+' l0,'+(R*0.5)+' z',fill:'#fff',stroke:BC.line,'stroke-width':1.2},g);
     var hb1=at(-0.1,0.09,0.02),hb2=at(0.1,0.09,0.02);ln(g,hb1[0],hb1[1],hb2[0],hb2[1],{stroke:'#ffffff',w:Math.max(2,R*0.18)});}
-  if(mark==='teacher'){var pe=at(-0.118,0.02,0.01),pe2=at(-0.118,0.08,-0.04);ln(g,pe[0],pe[1],pe2[0],pe2[1],{stroke:'#e5b52a',w:Math.max(1.5,R*0.1)});}
+  if(mark==='teacher'){var pe=at(0.118,0.02,0.01),pe2=at(0.118,0.08,-0.04);ln(g,pe[0],pe[1],pe2[0],pe2[1],{stroke:'#e5b52a',w:Math.max(1.5,R*0.1)});}
   if(mark==='doctor'&&facing>0){var g1=at(-0.04,0.01,0.11),g2=at(0.04,0.01,0.11);[g1,g2].forEach(function(q){el('rect',{x:q[0]-R*0.2,y:q[1]-R*0.11,width:R*0.4,height:R*0.22,fill:'none',stroke:C.teal,'stroke-width':1.4},g);});}}
 function camTag(s,x,y,o){ktxt(s,x,y,'옆 '+f2(o.yaw||0,0)+'° · 위아래 '+(o.pitch>0?'+':'')+f2(o.pitch||0,0)+'° · 거리 '+f2(o.dist,1)+'m'+(o.roll?' · 기울기 '+f2(o.roll,0)+'°':''),{size:11.5,fill:C.navy,weight:'bold'});}
 /* 작은 카메라 지도: 위에서 본 인물과 카메라 */
