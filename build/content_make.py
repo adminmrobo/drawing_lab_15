@@ -65,6 +65,10 @@ T(6, 2, "cmp_haru_smile", "앵글 보정", "같은 10%가 위아래에서 다르
   "Same image. Change only: in the right (low-angle) frame, raise the smile to about 20% so it reads as gentle from below.",
   [("A의 오른쪽 컷이 덜 웃어 보이나", "#s4"), ("B에서 두 컷이 비슷한 미소로 읽히나", "#s4"), ("왼쪽 컷은 그대로인가", None)])
 # 7부
+T(7, 1, "f28_2", "움직이는 쪽 여백", "달리기 출발 방향 앞이 비어 있는 A와, 같은 동작을 화면 끝에 붙인 B를 비교합니다.",
+  "B — 원리 빼기: 앞 여백 없이", "하루 — 달려가는 방향 바로 앞이 화면 끝에 막힌 그림",
+  "Same image. Change only: shift the framing so she sits at the edge of the frame on the side she is running toward, leaving almost no empty space in front of her and a large empty area behind her. Keep the same pose, outfit and camera height.",
+  [("A에서 앞 여백이 화면의 몇 %인가", "#s3"), ("B에서 답답해 보이는 쪽은 어디인가", "#s3"), ("카메라 높이·포즈는 그대로인가", "#s1")])
 T(7, 2, "f26_1", "스틱맨 키 포즈", "점프 정점 A와, 같은 점프를 스틱맨 키 포즈 세 장으로 그린 B를 비교합니다.",
   "B — 뼈대로 돌아가기", "모아의 점프 — 웅크림·정점·착지를 스틱맨 세 장으로 그린 그림",
   "Same scene. Draw the same jump as three stick-figure key poses side by side (crouch, peak, landing), with a green dot for the center of mass and an orange line of action. Simple lines only.",

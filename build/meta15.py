@@ -31,7 +31,7 @@ ABBR = [("카메라 값", "카메라 위치를 적는 숫자 세 개. 옆 회전
         ("멀티모달 프롬프트", "글과 함께 참고 그림을 넣어 지시하는 방식"),
         ("정규화", "한국어로 편하게 쓴 요청을 정해진 형식(영어 지시문·표·JSON)으로 다시 쓰는 일"),
         ("표정 세기(%)", "감정이 얼마나 강하게 드러나는가를 백분율로 적은 값. 미소 10%처럼"),
-        ("R-T-S-C", "마스코트 기획의 네 기준. 역할·타깃·스타일·제약조건(원고 7.3.3)"),
+        ("앞 여백(리드룸)", "움직이는 사람이 가는 쪽 앞에 남겨 두는 빈 공간"),
         ("스틱맨", "뼈대와 관절만 선으로 그린 동작 밑그림"),
         ("JSON·스키마", "이름표와 값을 짝지어 적는 데이터 형식과, 그 안에 무엇이 들어가야 하는지 정한 규칙서"),
         ("피팅 모델", "옷을 입고 사진에 서서 옷이 어떻게 보이는지 보여 주는 모델. 이 편의 하루·시아·모아·작화선생"),
@@ -63,10 +63,10 @@ K = [
  ("method/intensity", "Method", "표정 세기 %", "Expression intensity", "06_expression.html", "#s2", "표정 = 기본 + 세기 × 변화량"),
  ("concept/micro-matrix", "Concept", "미세 표정 조합", "Micro-expression matrix", "06_expression.html", "#s3", "입꼬리·눈매·눈썹·시선의 조합"),
  ("concept/angle-expression", "Concept", "앵글이 바꾸는 표정", "Angle changes expression", "06_expression.html", "#s4", "내려다보면 입꼬리가 올라 보이고, 올려다보면 내려 보인다"),
- ("method/rtsc", "Method", "R-T-S-C", "Role-Target-Style-Constraint", "07_mascot_motion.html", "#s1", "역할·타깃·스타일·제약을 먼저 정한다"),
- ("method/three-pose", "Method", "정면·측면·액션 3컷", "Three-pose sheet", "07_mascot_motion.html", "#s2", "3포즈 = 카메라 세 위치"),
- ("method/stickman", "Method", "스틱맨 먼저", "Stickman first", "07_mascot_motion.html", "#s3", "외형 전에 동작의 뼈대를 확인"),
- ("method/motion-library", "Method", "동작 라이브러리", "Motion library", "07_mascot_motion.html", "#s4", "동작명·세기·속도·쓰임, 프레임 수 = 초 × fps"),
+ ("method/keypose-camera", "Method", "키 포즈 세 장", "Three key poses", "07_motion.html", "#s1", "시작·정점·끝을 같은 카메라로 찍는다"),
+ ("method/motion-camera", "Method", "동작별 카메라 자리", "Camera position for motion", "07_motion.html", "#s2", "움직이는 방향의 옆에서 본다"),
+ ("method/lead-room", "Method", "앞 여백(리드룸)", "Lead room", "07_motion.html", "#s3", "가는 쪽 앞을 60~75% 비운다"),
+ ("method/motion-library", "Method", "동작 라이브러리", "Motion library", "07_motion.html", "#s4", "동작명·세기·길이·카메라·쓰임, 프레임 수 = 초 × fps"),
  ("method/spec-json", "Method", "캐릭터 사양서", "Character spec", "08_shot_sheet.html", "#s1", "프로필·포즈·표정 규칙·색·점검표를 JSON으로"),
  ("method/shot-sheet", "Method", "샷 시트", "Shot sheet", "08_shot_sheet.html", "#s2", "컷마다 카메라 값·시선·빛·표정을 한 줄로"),
  ("method/file-naming", "Method", "파일 이름 규칙", "File naming", "08_shot_sheet.html", "#s3", "[Project]_[Component]_[Type]_[LOD]_[Version]"),
@@ -79,7 +79,7 @@ K = [
  ("application/fitting", "Application", "피팅 촬영 갤러리", "Fitting gallery", "index.html", "#fitting", "참고 그림 61장을 연구실 모델로 바꾼 두 컷"),
  ("analogy/orbit", "Analogy", "인물 둘레를 도는 카메라", "Camera orbit", "02_yaw.html", "#s1", "인물은 서 있고 카메라가 원을 그린다"),
  ("analogy/volume", "Analogy", "오디오 볼륨", "Volume knob", "06_expression.html", "#s2", "감정을 바꾸지 않고 세기만 돌린다"),
- ("analogy/skeleton", "Analogy", "건물 골조", "Building frame", "07_mascot_motion.html", "#s3", "외벽 전에 골조를 확인한다"),
+ ("analogy/skeleton", "Analogy", "건물 골조", "Building frame", "07_motion.html", "#s3", "외벽 전에 골조를 확인한다"),
 ]
 seq = [k[0] for k in K[:34]]
 KG_EDGES = [(seq[i], "motivates", seq[i + 1]) for i in range(len(seq) - 1)] + [
@@ -88,7 +88,7 @@ KG_EDGES = [(seq[i], "motivates", seq[i + 1]) for i in range(len(seq) - 1)] + [
  ("method/frame-height", "usedIn", "application/fitting"), ("analogy/orbit", "explains", "concept/yaw"), ("analogy/volume", "explains", "method/intensity"), ("analogy/skeleton", "explains", "method/stickman")]
 
 REFS = [
- dict(id="manuscript", title="프롬프트 엔지니어링 도서 원고(교열 01판) — 7장 캐릭터 디자인을 위한 프롬프트(7.1~7.7), 5장 5.7 AI 기반 브랜딩 에셋 생성, 6장 6.5.2 로고·마스코트 생성 프롬프트", author="원고(교열 01판)", year=2026, note="미출간 원고. 캐릭터 디자인 부분만 가져와 예제 프롬프트는 원문 그대로 인용하고, 연구실 버전과 실험을 덧붙였다. 창업 분석·로고·음악·영상 부분은 쓰지 않았다."),
+ dict(id="manuscript", title="프롬프트 엔지니어링 도서 원고(교열 01판) — 7장 캐릭터 디자인을 위한 프롬프트(7.1~7.7)", author="원고(교열 01판)", year=2026, note="미출간 원고. 캐릭터 디자인 부분만 가져와 예제 프롬프트는 원문 그대로 인용하고, 연구실 버전과 실험을 덧붙였다. 창업 분석·로고·음악·영상 부분은 쓰지 않았다."),
  dict(id="mascelli_1965", title="The Five C's of Cinematography", author="Joseph V. Mascelli", year=1965, note="Cine/Grafic — 카메라 앵글·샷 크기·화면 구성의 기본 용어"),
  dict(id="katz_1991", title="Film Directing Shot by Shot", author="Steven D. Katz", year=1991, note="Michael Wiese — 샷 타입과 오버더숄더·시선 방향"),
  dict(id="hecht_2017", title="Optics (5th ed.)", author="Eugene Hecht", year=2017, note="Pearson — 원근의 크기 비(1 ÷ 거리), 화각"),
@@ -109,7 +109,7 @@ FLOW = [
  (4, "거리: 9가지 샷", "각도를 정해도 얼마나 담을지 모르면 장면이 흐려진다", "담기는 높이·미디엄·풀과 롱·오버더숄더와 더치"),
  (5, "시선과 빛", "거리만 정하고 시선과 빛을 빠뜨리면 같은 샷이 전혀 다르게 읽힌다", "나를 보는 눈·비켜 보는 눈·색온도·조명비"),
  (6, "표정 세기 × 앵글", "시선과 빛이 맞아도 표정이 과하거나 앵글이 표정을 바꾼다", "감정 시트·세기 %·조합·앵글이 바꾸는 표정"),
- (7, "마스코트와 움직임", "한 장은 맞췄는데 여러 포즈와 움직임으로 넓히면 흔들린다", "R-T-S-C·3컷·스틱맨·동작 라이브러리"),
+ (7, "움직임을 찍는 카메라", "정지 컷은 맞췄는데 움직이는 컷은 순간과 자리가 흔들린다", "키 포즈·카메라 자리·앞 여백·동작 기록"),
  (8, "샷 시트와 사양서", "컷이 늘면 무엇을 어떻게 찍었는지 잊는다", "사양서 JSON·샷 시트·파일 이름·일관성"),
  (9, "실패 사례 실험실", "기록해도 그림은 틀릴 수 있다", "진단 순서·실패 8종·교복풍과 나이"),
  (10, "실전 연습장", "배운 것을 한 화면에서 함께 다뤄 본다", "촬영 세트장·샷 감별대·샷 문장 공방·진단 데스크"),

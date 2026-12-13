@@ -219,12 +219,23 @@ P.p7_rtsc=function(h){panelOf(h,600,300,function(s,v){var bad=[];
   bar(s,360,50,150,'R-T-S-C 일관성',n,0,4,[3.99,4],n+' / 4');bad.slice(0,4).forEach(function(b,i){wtxt(s,360,100+i*40,'⚠ '+b,30,15,{size:11.5,fill:C.red});});
   return n===4?'<b>네 줄이 서로 맞습니다.</b> 색·표정·의상이 한 방향으로 모입니다. 64px와 흑백에서도 알아볼 수 있습니다.':'<b>부딪히는 줄 '+bad.length+'개.</b> 그리기 전에 그 줄부터 고칩니다.';});};
 
-var THREE={front:['정면',0,0,'아이덴티티 — 얼굴과 색'],side:['측면',90,0,'실루엣 — 옆선'],action:['액션',30,-10,'움직임 — 살짝 로우 앵글']};
-P.p7_three=function(h){var r=rng(5);panelOf(h,600,300,function(s,v){var T=THREE[v.pose];var yaw=v.free?Math.round(r()*120-30):T[1],pitch=v.free?Math.round(r()*40-20):T[2];
-  mascot(s,150,150,90,{view:Math.abs(yaw)>60?'side':'front',action:v.pose==='action'});camMap(s,330,110,60,{yaw:yaw,dist:3});pitchMap(s,330,265,60,{pitch:pitch,dist:3});
-  ktxt(s,420,70,T[0]+' 포즈',{size:16,fill:C.navy,weight:'bold'});ktxt(s,420,98,'카메라: 옆 '+yaw+'° · 위아래 '+pitch+'°',{size:12.5,fill:C.ink,weight:'bold'});wtxt(s,420,126,T[3],18,17,{size:12.5,fill:C.muted});
-  if(v.free)ktxt(s,420,190,'⚠ 카메라 값이 비어 매번 달라짐',{size:12,fill:C.red,weight:'bold'});
-  return v.free?'카메라 값을 비우면 같은 '+T[0]+' 포즈도 그릴 때마다 각도가 달라집니다(지금 옆 '+yaw+'°).':'<b>'+T[0]+'</b> = 옆 '+T[1]+'°, 위아래 '+T[2]+'°. 포즈 옆에 카메라 값을 적으면 굿즈·애니메이션 작업자가 같은 기준으로 그립니다.';});};
+P.p7_three=function(h){panelOf(h,600,300,function(s,v){var y=+v.yaw,p=+v.pitch;var trav=Math.sin(rad(y));var hf=p<0?1+0.02*(-p):1-0.01*p;hf=Math.round(hf*100)/100;
+  var gy=250,x0=70,run=200*trav,top=gy-110*hf;ln(s,30,gy,350,gy,{stroke:'#c9d3df',w:2});
+  pth(s,'M'+P2(x0,gy)+' Q'+P2(x0+run/2,top-60*hf)+' '+P2(x0+run,gy),{stroke:C.orange,w:2,dash:'6 4'});
+  [[x0,gy],[x0+run/2,top],[x0+run,gy]].forEach(function(q,i){var cx=q[0],by=q[1];var hy=i===1?by-60:by-70;el('circle',{cx:cx,cy:hy-14,r:11,fill:'#fff',stroke:C.ink,'stroke-width':3},s);ln(s,cx,hy-3,cx,hy+40,{stroke:C.ink,w:4});ln(s,cx,hy+40,cx-12,hy+70,{stroke:C.ink,w:4});ln(s,cx,hy+40,cx+12,hy+70,{stroke:C.ink,w:4});});
+  ln(s,330,gy,330,top,{stroke:C.green,w:3});ktxt(s,336,(gy+top)/2,'높이 ×'+hf,{size:12,fill:C.green,weight:'bold'});
+  ktxt(s,390,70,'카메라: 옆 '+y+'° · 위아래 '+p+'°',{size:14,fill:C.navy,weight:'bold'});okRow(s,390,105,'앞으로 간 거리가 보임 ('+Math.round(trav*100)+'%)',trav>0.7);okRow(s,390,130,'높이가 살아 보임 (×'+hf+')',hf>=1.1);okRow(s,390,155,'비율이 무너지지 않음(−30°까지)',p>=-30);
+  return '앞으로 간 거리 <b>'+Math.round(trav*100)+'%</b>가 보이고, 높이는 <b>'+hf+'배</b>로 읽힙니다. '+(p<-30?'<b style="color:#c9302c">−30°를 넘어 다리와 턱이 늘어납니다(3부).</b>':y<45?'정면에 가까우면 앞뒤 이동이 사라져 제자리 점프처럼 보입니다.':'옆에서 보면 동작선 전체가 보입니다.');});};
+
+P.p7_lead=function(h){panelOf(h,600,240,function(s,v){var W=420,H=200,x0=20,y0=20,pos=+v.pos,r=v.dir==='right';var ahead=r?100-pos:pos;
+  el('rect',{x:x0,y:y0,width:W,height:H,fill:'#f7f9fb',stroke:C.ink,'stroke-width':2},s);var px=x0+W*pos/100;
+  var ax=r?px:x0,aw=r?x0+W-px:px-x0;el('rect',{x:ax,y:y0,width:aw,height:H,fill:C.green,opacity:0.12},s);
+  [1,2].forEach(function(k){ln(s,x0+W*k/3,y0,x0+W*k/3,y0+H,{stroke:'#c9d3df',w:1,dash:'4 4'});});
+  var d=r?1:-1;el('circle',{cx:px,cy:y0+70,r:13,fill:'#fff',stroke:C.ink,'stroke-width':3},s);ln(s,px,y0+83,px+d*8,y0+135,{stroke:C.ink,w:4});ln(s,px+d*8,y0+135,px+d*30,y0+175,{stroke:C.ink,w:4});ln(s,px+d*8,y0+135,px-d*18,y0+178,{stroke:C.ink,w:4});ln(s,px+d*3,y0+100,px+d*28,y0+115,{stroke:C.ink,w:4});
+  ln(s,px+d*20,y0+40,px+d*60,y0+40,{stroke:C.orange,w:3});
+  var ok=ahead>=60&&ahead<=75,tight=ahead<50;ktxt(s,460,70,'앞 여백 '+ahead+'%',{size:18,fill:ok?C.green:tight?C.red:C.orange,weight:'bold'});
+  wtxt(s,460,100,ok?'움직임이 이어져 보임':tight?'답답함 — 곧 부딪힐 것 같음':ahead<60?'조금 좁음':'뒤가 너무 좁음',10,18,{size:12.5,fill:C.ink});
+  return '가는 쪽 앞 여백 <b>'+ahead+'%</b> — '+(ok?'60~75% 안. 하루가 계속 달려 나갈 것처럼 보입니다.':tight?'50%보다 적어 화면 끝에 막힌 느낌입니다.':ahead<60?'조금 더 뒤로 옮기면 좋습니다.':'뒤쪽이 너무 좁아 쫓기는 느낌이 납니다.');});};
 
 function stickPose(t,bad){var K=bad?[{h:0,kn:0,arm:-10},{h:-60,kn:0,arm:170},{h:0,kn:20,arm:30}]:[{h:30,kn:70,arm:-40},{h:-60,kn:5,arm:170},{h:10,kn:40,arm:40}];
   var a=t<0.5?K[0]:K[1],b=t<0.5?K[1]:K[2],u=t<0.5?t*2:(t-0.5)*2;u=u*u*(3-2*u);return {h:lerp(a.h,b.h,u),kn:lerp(a.kn,b.kn,u),arm:lerp(a.arm,b.arm,u)};}
@@ -242,7 +253,7 @@ var VERB={walk:'walk',wave:'wave',jump:'jump',nod:'nod',turn:'turn back'};var AM
 P.p7_lib=function(h){panelOf(h,600,240,function(s,v){var fps=+v.fps,n=Math.round(v.sec*fps),inb=Math.max(0,n-3);var x0=30,W=520;
   for(var i=0;i<n;i++){var x=x0+i*W/n;var key=i===0||i===n-1||i===Math.round((n-1)/2);el('rect',{x:x,y:60,width:Math.max(1,W/n-1),height:key?50:30,fill:key?C.orange:'#c9d3df'},s);}
   ktxt(s,x0,140,'주황 = 키 포즈 3장 · 회색 = 사이 그림',{size:12,fill:C.muted,weight:'bold'});
-  var line=VERB[v.verb]+', '+AMPK[v.amp]+' amplitude, '+v.sec+' seconds at '+fps+' fps';ktxt(s,x0,180,line,{size:13,fill:C.navy,weight:'bold'});
+  var CAMK={front:'front view, yaw 0°, eye level, medium shot',tq:'three-quarter view, yaw 30°, eye level, medium shot',side:'side view, yaw 90°, eye level, full shot'};var line=VERB[v.verb]+', '+AMPK[v.amp]+', '+v.sec+' s at '+fps+' fps — camera '+CAMK[v.cam||'tq'];wtxt(s,x0,175,line,60,18,{size:12.5,fill:C.navy,weight:'bold'});
   return '프레임 수 = '+v.sec+' × '+fps+' = <b>'+n+'장</b>, 사이 그림 '+n+' − 3 = <b>'+inb+'장</b>. 라이브러리 한 줄: <code>'+line+'</code>';});};
 
 /* ---------- 8부 ---------- */
