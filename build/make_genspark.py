@@ -66,7 +66,7 @@ def build(ref_dir=None, out_dir=None, public=False):
             z.writestr(f"prompts/{fname}", "\n".join(L))
             need.update(info["refs"]); need.update(e for e in info["extra"] if e.startswith("ref_"))
         for r in sorted(need):
-            src = os.path.join(ref_dir, r) if r.startswith("ref_") and ref_dir else os.path.join(REFS_LAB, r)
+            src = os.path.join(ref_dir, r) if (r.startswith("ref_") and r.endswith(".jpg") and ref_dir) else os.path.join(REFS_LAB, r)
             if os.path.exists(src):
                 z.write(src, f"refs/{r}")
         buf = io.StringIO(); w = csv.writer(buf); w.writerow(["저장 이름", "페이지", "쓰는 곳", "화풍", "요청문 파일", "크기", "그림 설명"]); w.writerows(rows)
