@@ -65,10 +65,6 @@ T(6, 2, "cmp_haru_smile", "앵글 보정", "같은 10%가 위아래에서 다르
   "Same image. Change only: in the right (low-angle) frame, raise the smile to about 20% so it reads as gentle from below.",
   [("A의 오른쪽 컷이 덜 웃어 보이나", "#s4"), ("B에서 두 컷이 비슷한 미소로 읽히나", "#s4"), ("왼쪽 컷은 그대로인가", None)])
 # 7부
-T(7, 1, "mascot_3pose", "R-T-S-C의 제약", "평면 2D 마스코트 A와, 제약을 어기고 그라데이션·망토를 더한 B를 비교합니다.",
-  "B — 원리 어기기: S·C 충돌", "초파리 마스코트 — 반짝이 그라데이션과 망토를 더한 3포즈",
-  "Same image. Change only: style — glossy gradients, sparkles and a long cape on every pose.",
-  [("A가 64px로 줄여도 알아보이나", "#s1"), ("B가 줄였을 때 뭉개지나", "#s1"), ("세 포즈의 카메라 값이 A와 같은가", "#s2")])
 T(7, 2, "f26_1", "스틱맨 키 포즈", "점프 정점 A와, 같은 점프를 스틱맨 키 포즈 세 장으로 그린 B를 비교합니다.",
   "B — 뼈대로 돌아가기", "모아의 점프 — 웅크림·정점·착지를 스틱맨 세 장으로 그린 그림",
   "Same scene. Draw the same jump as three stick-figure key poses side by side (crouch, peak, landing), with a green dot for the center of mass and an orange line of action. Simple lines only.",
