@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "drawing_lab_15_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>構造から先に描く 研究室15 · カメラアングル編 10部 — 実践の練習場</title>
+<meta name="description" content="撮影セット（目標カットにカメラの値を合わせる）、ショット判別台（画面を見てショット名を当てる）、ショット文章の工房（カメラ・視線・光・表情の文章を組み立てる）、診断デスク（失敗の原因を当てる）の4か所で、1〜9部をまとめて練習します。">
+<meta property="og:type" content="article"><meta property="og:title" content="構造から先に描く 研究室15 · カメラアングル編 10部 — 実践の練習場"><meta property="og:description" content="撮影セット（目標カットにカメラの値を合わせる）、ショット判別台（画面を見てショット名を当てる）、ショット文章の工房（カメラ・視線・光・表情の文章を組み立てる）、診断デスク（失敗の原因を当てる）の4か所で、1〜9部をまとめて練習します。">
+<meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_15/assets/og/og_10.jpg"><meta property="og:url" content="https://adminmrobo.github.io/drawing_lab_15/practice/index.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Ahn Sangsun">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/lab.css">
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body data-root="../">
+<div id="prog"></div>
+<nav class="top"><div class="row"><a class="logo" href="../index.html">構造から先に描く <i>· カメラアングル編</i></a><div class="links"><a href="#set">撮影セット</a><a href="#guess">ショット判別台</a><a href="#workshop">ショット文章の工房</a><a href="#desk">診断デスク</a><a href="#wrap">まとめ</a></div></div></nav>
+<div class="cover"><div class="frame" data-img="cover_10"><img class="art" src="../assets/img/cover_10.webp" alt="撮影セット · 実践の練習場" width="1600" height="900" fetchpriority="high" decoding="async"></div></div>
+<header class="hero"><div class="wrap"><span class="kicker">10部 · 最後の章</span><h1>Practice range</h1>
+<p class="lead">4つの撮影テーブルを自分で操作します。<span style="color:var(--green)">緑の操作盤</span>は与えられた目標、<span style="color:var(--blue)">青の操作盤</span>は自分の決定です。ミッションは自分で操作して判定されます。</p>
+<p class="byline">文 ・ Ahn Sangsun（株式会社M-Robo 代表） ・ <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a> ・ 2026-12-13 ・ v1.0</p></div></header>
+<section id="practice"><div class="wrap">
+<div class="tabs" role="tablist"><button type="button" data-t="set">撮影セット</button><button type="button" data-t="guess">ショット判別台</button><button type="button" data-t="workshop">ショット文章の工房</button><button type="button" data-t="desk">診断デスク</button></div>
+<div class="scene" id="set"><h2>撮影セット — 目標カットにカメラの値を合わせる</h2><div class="box"><b>状況</b> — 監督ショウジョウバエが目標カットを出します。横回転・上下・距離を動かして、目標の条件をすべて合わせてください。左はカメラの画面、右は上から見たカメラの位置と横から見たカメラの高さです。</div>
+<div class="panel"><div class="ph"><b>操作盤</b><small>緑 = 目標 · 青 = 自分の決定</small></div>
+<div class="ctrl ctl-env"><label>目標カット <select name="target"><option value="power">威圧感のあるフルショット（モア）</option><option value="friendly">親しみやすい3/4ミディアムショット（ハル）</option><option value="profile">横顔がくっきりしたカット（シア）</option><option value="space">空間を見せるロングショット（作画先生）</option></select></label></div><div class="ctrl ctl-me"><label>横回転（°） <input type="range" name="yaw" min="-180" max="180" step="5" value="0"></label><label>上下（°） <input type="range" name="pitch" min="-70" max="80" step="1" value="0"></label><label>距離（m） <input type="range" name="dist" min="0.6" max="12" step="0.1" value="2"></label></div>
+<div class="board" aria-live="polite"></div>
+<div class="pair"><div class="g1"></div><div class="g2"></div></div>
+<div class="talk"></div>
+<h4>ミッション</h4><ol class="missions"><li>「威圧感のあるフルショット」に合わせる — ローアングル10〜25°、あごが重たく見えないように</li><li>「親しみやすい3/4ミディアムショット」に合わせる</li><li>目標の4つを、それぞれ一度ずつ合わせる</li></ol></div>
+<p class="muted">学んだ箇所を見直す：<a href="../02_yaw.html#s1">2部 カメラの軌道</a> · <a href="../03_pitch.html#s2">3部 ローアングル</a> · <a href="../04_shot.html#s1">4部 写る高さ</a> · <a href="../04_shot.html#s3">4部 フルとロング</a></p></div>
+<div class="scene" id="guess"><h2>ショット判別台 — 画面を見てショット名を当てる</h2><div class="box"><b>状況</b> — カメラの画面がランダムに出ます。ショット名を一つ選んでください。人物の大きさ → 地平線 → 顔の向き → 画面の傾き の順に見ます。</div>
+<div class="panel"><div class="ph"><b>操作盤</b><small>緑 = 目標 · 青 = 自分の決定</small></div>
+<div class="ctrl ctl-env"><span class="hint">環境：9種のカメラ設定からランダムに出ます。</span></div><div class="ctrl ctl-me"><div class="gopts" style="width:100%"></div></div>
+<div class="board" aria-live="polite"></div>
+<div class="pair"><div class="g1"></div><div class="g2"></div></div>
+<div class="talk"></div>
+<h4>ミッション</h4><ol class="missions"><li>3問連続で当てる</li><li>ショットを6種以上当てる</li><li>間違えずに5問当てる</li></ol></div>
+<p class="muted">学んだ箇所を見直す：<a href="../02_yaw.html">2部 横に回る</a> · <a href="../03_pitch.html">3部 上下に</a> · <a href="../04_shot.html">4部 9種のショット</a></p></div>
+<div class="scene" id="workshop"><h2>ショット文章の工房 — カメラ・視線・光・表情の文章を組み立てる</h2><div class="box"><b>状況</b> — 目標カットに合わせて、7つのパーツ（横回転・上下・ショット・視線・光・表情・人物と年齢）を埋めます。互いにぶつかるパーツ（許容範囲を超えた角度、クロースアップに強すぎる照明費、服の名前で幼く見える、強さのないsmile）には警告が出ます。</div>
+<div class="panel"><div class="ph"><b>操作盤</b><small>緑 = 目標 · 青 = 自分の決定</small></div>
+<div class="ctrl ctl-env"><label>目標カット <select name="goal"><option value="ad">ショッピングモールの代表カット（モア、制服風ブレザー）</option><option value="memo">回想のカット（シア、ニット）</option></select></label></div><div class="ctrl ctl-me"><div class="ow" style="width:100%"></div></div>
+<div class="board" aria-live="polite"></div>
+<div class="pair"><div class="g1"><div class="promptbox"><b>組み立てたショット文章</b><pre aria-live="polite"></pre><button type="button" class="btn copy">コピー</button></div></div><div class="g2"></div></div>
+<div class="talk"></div>
+<h4>ミッション</h4><ol class="missions"><li>チェック7 / 7 を警告なしで埋める</li><li>「ショッピングモールの代表カット」の文章 — 3/4・目の高さ・カメラを見る・5500K・微笑み10〜15%・成人</li><li>「回想のカット」の文章 — 視線をそらす・3200K・ミディアム・微笑み10%・成人</li></ol></div>
+<p class="muted">学んだ箇所を見直す：<a href="../01_six_parts.html#s4">1部 正規化</a> · <a href="../05_gaze_light.html">5部 視線と光</a> · <a href="../06_expression.html#s2">6部 強さ％</a> · <a href="../09_failure_lab.html#drift">9部 制服風と年齢</a></p></div>
+<div class="scene" id="desk"><h2>診断デスク — 最初に引っかかる行を当てる</h2><div class="box"><b>状況</b> — カメラの絵の失敗の症状が一つずつ入ってきます。診断の5行のうち、最初に引っかかる行を選んでください。① カメラの値 → ② 変形の許容範囲 → ③ 視線 → ④ 光 → ⑤ 固定値。</div>
+<div class="panel"><div class="ph"><b>操作盤</b><small>緑 = 目標 · 青 = 自分の決定</small></div>
+<div class="ctrl ctl-env"><span class="hint">環境：症状はランダムに入ってきます。</span></div><div class="ctrl ctl-me"><div style="width:100%"><p class="sym" style="font-weight:600"></p><div class="opts deskopts"></div></div></div>
+<div class="board" aria-live="polite"></div>
+<div class="pair"><div class="g1"></div><div class="g2"></div></div>
+<div class="talk"></div>
+<h4>ミッション</h4><ol class="missions"><li>3問連続で正解</li><li>症状8種をすべて一度以上当てる</li><li>間違えずに5問当てる</li></ol></div>
+<p class="muted">学んだ箇所を見直す：<a href="../09_failure_lab.html#s1">9部 診断の順序</a> · <a href="../09_failure_lab.html#fails">9部 失敗8種</a></p></div>
+</div></section>
+<section id="wrap"><div class="wrap"><h2>まとめ — 4つのテーブルを一つにまとめると</h2>
+<div class="box"><p>撮影セットで合わせたカメラの値は、ショット文章の工房の①〜③のパーツになります。ショット判別台で見た地平線と人物の大きさは、同じ値を画面から読む練習です。診断デスクで間違えた原因は、ほとんどが前の3か所のどれかで抜けたパーツです。</p>
+<p><b>実際の絵につなげる</b> — ① 自分のキャラクターの基準の全身を先に決めます（1部）。② ショット文章の工房でカットごとに文章を組み立て、ショットシートに一行ずつ書きます（8部）。③ 基準の絵を添えて一カットずつ作り、変えるものは「Same image. Change only: …」で一つずつ変えます。④ できた絵を診断の5行で点検します（9部）。⑤ 依頼が一線を越えたら、ポーズではなくカメラを動かします。</p>
+<p class="hint">ご注意：この練習場の基準値（許容範囲、判定の方法）は原理を示すための例です。実際のツールや画風によって違います。</p></div>
+<div class="next"><a href="../09_failure_lab.html">← 9部 失敗事例の実験室</a><a href="../index.html">目次へ →</a></div></div></section>
+<section id="kg"><div class="wrap"><h2>知識索引 — このページの用語さがし</h2>
+<p class="muted">このページに出てきた概念・方法・たとえ・使いどころをまとめました。検索して、「解説を見る」で本文に戻れます。</p><div id="kg-mount"></div></div></section>
+<section id="export"><div class="wrap"><h2>オントロジー・書誌パッケージをダウンロード</h2>
+<p class="muted">知識索引を出典つきでファイルにダウンロードできます。書誌管理は BibTeX・RIS、オントロジー編集は Turtle、グラフツールは CSV、複数ページの統合は kg.json です。</p><div id="export-mount"></div></div></section>
+<script type="application/json" id="kg-raw">{"version": "1.3", "page": "practice_index", "series": "구조 먼저 그리기 연구실 15 · 카메라 앵글 편", "nodes": [{"id": "lab:application/practice", "type": "Application", "label": {"ko": "실전 연습장", "en": "Practice studio", "ja": "Practice range"}, "page": "practice/index.html", "anchor": "#set", "definition": {"ko": "촬영 세트장·샷 감별대·샷 문장 공방·진단 데스크", "ja": "Shooting set · shot identification board · shot-sentence workshop · diagnosis desk"}, "source": "lab:work/structure_first_drawing_15"}], "edges": []}</script>
+<script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/"}, "@graph": [{"@id": "urn:lab:application/practice", "@type": "Application", "skos:prefLabel": [{"@value": "실전 연습장", "@language": "ko"}, {"@value": "Practice studio", "@language": "en"}], "skos:definition": "촬영 세트장·샷 감별대·샷 문장 공방·진단 데스크", "schema:url": "https://adminmrobo.github.io/drawing_lab_15/practice/index.html#set"}]}</script>
+<script type="application/json" id="refs-csl">[{"id": "manuscript", "title": "프롬프트 엔지니어링 도서 원고(교열 01판) — 7장 캐릭터 디자인을 위한 프롬프트(7.1~7.7)", "author": "원고(교열 01판)", "year": 2026, "note": "미출간 원고. 캐릭터 디자인 부분만 가져와 예제 프롬프트는 원문 그대로 인용하고, 연구실 버전과 실험을 덧붙였다. 창업 분석·로고·음악·영상 부분은 쓰지 않았다."}, {"id": "mascelli_1965", "title": "The Five C's of Cinematography", "author": "Joseph V. Mascelli", "year": 1965, "note": "Cine/Grafic — 카메라 앵글·샷 크기·화면 구성의 기본 용어"}, {"id": "katz_1991", "title": "Film Directing Shot by Shot", "author": "Steven D. Katz", "year": 1991, "note": "Michael Wiese — 샷 타입과 오버더숄더·시선 방향"}, {"id": "hecht_2017", "title": "Optics (5th ed.)", "author": "Eugene Hecht", "year": 2017, "note": "Pearson — 원근의 크기 비(1 ÷ 거리), 화각"}, {"id": "brown_2016", "title": "Motion Picture and Video Lighting (3rd ed.)", "author": "Blain Brown", "year": 2016, "note": "Routledge — 키·필 조명비와 색온도"}, {"id": "ekman_1978", "title": "Facial Action Coding System", "author": "Paul Ekman, Wallace V. Friesen", "year": 1978, "note": "Consulting Psychologists Press — 표정을 부위별 움직임의 조합으로 보는 방식"}, {"id": "williams_2001", "title": "The Animator's Survival Kit", "author": "Richard Williams", "year": 2001, "note": "Faber & Faber — 키 포즈와 사이 그림, 동작 밑그림"}, {"id": "rombach_2022_ldm", "title": "High-Resolution Image Synthesis with Latent Diffusion Models", "author": "Robin Rombach et al.", "year": 2022, "note": "CVPR 2022. arXiv:2112.10752 — 글 지시로 그림을 만드는 확산 모델"}, {"id": "json_schema", "title": "JSON Schema Specification (2020-12)", "author": "JSON Schema Org", "year": 2020, "note": "https://json-schema.org — 사양서 규칙서"}, {"id": "prev_14", "title": "구조 먼저 그리기 연구실 14 · 몸 부품 편", "author": "안상선", "year": 2026, "note": "렌즈와 구도(화각·삼분할)를 다룬 편. https://adminmrobo.github.io/drawing_lab_14/"}, {"id": "prev_12", "title": "구조 먼저 그리기 연구실 12 · 작화선생 교실", "author": "안상선", "year": 2026, "note": "작화선생이 처음 모델로 선 편. https://adminmrobo.github.io/drawing_lab_12/"}, {"id": "prev_cloth", "title": "구조 먼저 그리기 연구실 01 · 옷장 편", "author": "안상선", "year": 2026, "note": "옷 주름·피팅의 깊은 원리. https://adminmrobo.github.io/structure_first_drawing_lab_01/"}]</script>
+<script type="application/json" id="page-meta">{"title": "practice_index", "series": "構造から描く 研究室15 · カメラアングル編", "creator": [{"name": "안상선", "role": "author", "affiliation": "(주)M-Robo"}], "date": "2026-12-13", "version": "v1.0", "license": "캐릭터·그림 무단 사용 금지", "series_ko": "구조 먼저 그리기 연구실 15 · 카메라 앵글 편", "language": ["ja"], "translationOf": "index.html"}</script>
+<footer><div class="wrap">
+<h3>出典・参考</h3>
+<div class="tbl"><table><thead><tr><th>#</th><th>資料</th><th>どこで使ったか</th></tr></thead><tbody><tr><td>[1]</td><td>原稿（校正 01版）(2026). プロンプトエンジニアリング書籍原稿（校正 01版）— 7章 キャラクターデザインのためのプロンプト（7.1〜7.7）</td><td>未刊行の原稿。キャラクターデザインの部分だけを取り入れ、例のプロンプトは原文どおり引用し、研究室版と実験を加えました。起業分析・ロゴ・音楽・映像の部分は使っていません。</td></tr><tr><td>[2]</td><td>Joseph V. Mascelli (1965). The Five C&#x27;s of Cinematography</td><td>Cine/Grafic — カメラアングル・ショットサイズ・画面構成の基本用語</td></tr><tr><td>[3]</td><td>Steven D. Katz (1991). Film Directing Shot by Shot</td><td>Michael Wiese — ショットタイプとオーバーザショルダー・視線の向き</td></tr><tr><td>[4]</td><td>Eugene Hecht (2017). Optics (5th ed.)</td><td>Pearson — 遠近の大きさの比（1 ÷ 距離）、画角</td></tr><tr><td>[5]</td><td>Blain Brown (2016). Motion Picture and Video Lighting (3rd ed.)</td><td>Routledge — キー・フィルの照明比と色温度</td></tr><tr><td>[6]</td><td>Paul Ekman, Wallace V. Friesen (1978). Facial Action Coding System</td><td>Consulting Psychologists Press — 表情を部位ごとの動きの組み合わせとして見る方法</td></tr><tr><td>[7]</td><td>Richard Williams (2001). The Animator&#x27;s Survival Kit</td><td>Faber &amp; Faber — キーポーズと間の絵、動きの下描き</td></tr><tr><td>[8]</td><td>Robin Rombach et al. (2022). High-Resolution Image Synthesis with Latent Diffusion Models</td><td>CVPR 2022. arXiv:2112.10752 — 文章の指示で絵を作る拡散モデル</td></tr><tr><td>[9]</td><td>JSON Schema Org (2020). JSON Schema Specification (2020-12)</td><td>https://json-schema.org — 仕様書のルール</td></tr><tr><td>[10]</td><td>アン・サンソン (2026). 構造から描く 研究室14 · 体のパーツ編</td><td>レンズと構図（画角・三分割）を扱った編。 https://adminmrobo.github.io/drawing_lab_14/</td></tr><tr><td>[11]</td><td>アン・サンソン (2026). 構造から描く 研究室12 · 作画先生の教室</td><td>作画先生が最初にモデルを描く編。 https://adminmrobo.github.io/drawing_lab_12/</td></tr><tr><td>[12]</td><td>アン・サンソン (2026). 構造から描く 研究室01 · 衣装だんす編</td><td>服のしわ・フィッティングの深い原理。 https://adminmrobo.github.io/structure_first_drawing_lab_01/</td></tr></tbody></table></div>
+<h3>例示値・説明用の数字</h3>
+<p>縦の画角35°（実験により30〜60°）、身長1.62m・頭0.23mのマネキン、固定値が合う確率（0.8・0.95）、横の線の情報 sin と前・横の情報の合計、あご÷額・足÷頭の倍率と「2倍」の許容基準、フルショットとロングショットを分ける40%、オーバーザショルダーの肩の比率（20〜35%）と傾き（10〜20°）、直接性 cos、視線側の余白55%、色温度ごとの雰囲気、ショットごとの照明比の上限（1:2・1:3・1:4）、表情の強さ％と角度補正（0.3 × 角度）、R-T-S-C の一貫性スコア、毎秒12枚、大人に見える点数、評価団の点数は、すべて原理を示すための例示値です。実際のカメラ・道具・画風によって異なります。</p>
+<p>登場人物はすべて大人です（ハル・シア・モアは20代、作画先生は30代後半、博士は大人の男性）。制服風（プレッピー）の衣装は今流行している大人のファッションとして扱い、依頼文には大人の年齢も書きます。激しいポーズは体に無理のかかる姿勢のことで、官能的な演出ではありません。絵の露出度はこのプロジェクトの共通基準（19歳未満禁止の成人向け）に従い、露出の強い参考画像は衣装を書き直しました。他の作品のキャラクターに似せた絵は作りません。</p>
+<p>キャラクターの名前・設定・絵は、著作権者アン・サンソンの許可なく使用できません。キャラクターの絵: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>.</p>
+<p>文 ・ Ahn Sangsun（株式会社M-Robo 代表） ・ <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a> ・ 2026-12-13 ・ v1.0</p>
+<p><a href="../index.html">目次</a> · <a href="../01_six_parts.html">1部</a> · <a href="../02_yaw.html">2部</a> · <a href="../03_pitch.html">3部</a> · <a href="../04_shot.html">4部</a> · <a href="../05_gaze_light.html">5部</a> · <a href="../06_expression.html">6部</a> · <a href="../07_motion.html">7部</a> · <a href="../08_shot_sheet.html">8部</a> · <a href="../09_failure_lab.html">9部</a> · <a href="../practice/index.html">10部 実践の練習場</a> · <a href="https://github.com/adminmrobo/drawing_lab_15">リポジトリ</a></p>
+</div></footer>
+<script src="../assets/panels.js"></script>
+</body></html>

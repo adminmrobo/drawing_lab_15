@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "03_pitch.html", "en": "03_pitch.en.html", "zh": "03_pitch.zh.html", "ja": "03_pitch.ja.html", "uz": "03_pitch.uz.html", "ru": "03_pitch.ru.html", "vi": "03_pitch.vi.html"}, "cur": "zh", "auto": true, "key": "drawing_lab_15_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>先画结构 研究室15 · 镜头角度篇 第3部 — 上下俯仰：平视、仰拍、俯拍、虫眼</title>
+<meta name="description" content="改变相机高度（俯仰）会移动地平线，近处的部位会变大（画面大小 ∝ 1 ÷ 距离）。本部实验俯仰角如何让俯拍显得小巧柔弱、仰拍显得高大有力，以及变形的容许范围。">
+<meta property="og:type" content="article"><meta property="og:title" content="先画结构 研究室15 · 镜头角度篇 第3部 — 上下俯仰：平视、仰拍、俯拍、虫眼"><meta property="og:description" content="改变相机高度（俯仰）会移动地平线，近处的部位会变大（画面大小 ∝ 1 ÷ 距离）。本部实验俯仰角如何让俯拍显得小巧柔弱、仰拍显得高大有力，以及变形的容许范围。">
+<meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_15/assets/og/og_03.jpg"><meta property="og:url" content="https://adminmrobo.github.io/drawing_lab_15/03_pitch.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Ahn Sangsun">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<link rel="alternate" hreflang="ko" href="03_pitch.html"><link rel="alternate" hreflang="en" href="03_pitch.en.html"><link rel="alternate" hreflang="zh-CN" href="03_pitch.zh.html"><link rel="alternate" hreflang="ja" href="03_pitch.ja.html"><link rel="alternate" hreflang="uz" href="03_pitch.uz.html"><link rel="alternate" hreflang="ru" href="03_pitch.ru.html"><link rel="alternate" hreflang="vi" href="03_pitch.vi.html"><link rel="alternate" hreflang="x-default" href="03_pitch.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body data-root="">
+<div id="prog"></div>
+<nav class="top"><div class="row"><a class="logo" href="index.html">构图先画 <i>· 镜头角度篇</i></a><div class="links"><a href="#s1">第1步</a><a href="#s2">第2步</a><a href="#s3">第3步</a><a href="#s4">第4步</a><a href="#book">手稿示例</a><a href="#fitting">试穿拍摄画廊</a><a href="#cross">越界了</a><a href="#make">亲手做</a><a href="#judge">评价</a><a href="04_shot.html">下一部 →</a></div></div></nav>
+<div class="cover"><div class="frame" data-img="cover_03"><img class="art" src="assets/img/cover_03.webp" alt="相机从地面到天花板 · 站在吊臂上的博士与趴在地上的算盘宝之间的茉雅" width="1600" height="900" fetchpriority="high" decoding="async"></div></div>
+<header class="hero"><div class="wrap"><span class="kicker">第1关 站到镜头前 · 第3部 · 模特 茉雅</span><h1>上下俯仰 — 平视、仰拍、俯拍、虫眼</h1><p class="lead">模特是茉雅。导演果蝇要求先拍“有压迫感的镜头”，再拍“可爱的镜头”。算盘宝让茉雅把腿伸向镜头上方，博士把相机降到地面。</p>
+<p class="byline">撰文 · 安尚善（M-Robo 公司 CEO） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a> · 2026-12-13 · v1.0</p></div></header>
+<section><div class="wrap"><div class="three"><h2>初次阅读的朋友——三句话概要</h2><ul>
+<li><b>是什么</b>：改变相机高度（平视、低于眼睛的仰拍、高于眼睛的俯拍、地面的虫眼），观察身体比例与印象如何变化。</li><li><b>为什么要懂</b>：镜头角度词是真正改变身体比例的结构指令（手稿7.2.3）。不懂就用，下巴会变大、腿会变长、脸会变形。</li><li><b>用在哪里</b>：仰拍用于有代表性的主角镜头（有气势），俯拍用于可爱亲切的镜头，顶拍用于展示空间，虫眼用于一张极具戏剧性的画面。</li></ul>
+<p>不需要绘画功底、代码或数学。请边点击实验边跟着看。</p>
+<details class="abbr"><summary>术语与缩写解释（展开）</summary><dl><dt>镜头数值</dt><dd>记录镜头位置的三个数字：左右旋转（偏航）、上下角度（俯仰）、距离</dd><dt>左右旋转（偏航，yaw）</dt><dd>镜头绕人物左右旋转的角度。0°正面，45°三分之四侧面，90°侧面，180°背面</dd><dt>上下角度（俯仰，pitch）</dt><dd>镜头高度。+ 为从上往下看（俯拍），− 为从下往上看（仰拍）</dd><dt>视点（POV）</dt><dd>观看者从哪里看角色。第一人称视点即以角色的眼睛所见的画面</dd><dt>俯拍与仰拍</dt><dd>从上往下俯视的构图与从下往上仰视的构图</dd><dt>虫眼视角（worm's eye view）</dt><dd>像虫子的视线那样，从地面极端仰视的构图</dd><dt>顶拍（top-down）</dt><dd>正上方俯视的构图（俯仰约 +80~90°）</dd><dt>景别</dt><dd>画面中容纳人物多少身体。自拍、特写、中景、全景、远景等共9种（稿件表7-7）</dd><dt>过肩镜头（OTS）</dt><dd>从他人肩膀后方看角色的构图</dd><dt>荷兰角（Dutch angle）</dt><dd>刻意倾斜画面的构图。用于表现不安、紧张</dd><dt>视角（焦距感）</dt><dd>画面所容纳的角度。本篇以竖向视角记录</dd><dt>色温（K）</dt><dd>用数字记录光线颜色的值。3200K偏暖，5500K正午，7000K偏冷</dd><dt>照明比</dt><dd>亮侧（主光）÷暗侧（补光）。1:1.5柔和，1:4强烈</dd><dt>多模态提示词</dt><dd>在文字之外附上参考图来下达指令的方式</dd><dt>规范化</dt><dd>将随手写下的韩文请求，改写为固定格式（英文指令、表格、JSON）的过程</dd><dt>表情强度（%）</dt><dd>以百分比记录情绪表现的强弱。如微笑10%</dd><dt>前方留白（引导空间）</dt><dd>在运动中的人物前进方向前面留出的空白空间</dd><dt>火柴人</dt><dd>仅用线条画出骨架与关节的动作草图</dd><dt>JSON·Schema</dt><dd>将名称与值成对记录的数据格式，以及规定其中应包含哪些内容的规则书</dd><dt>试穿模特</dt><dd>穿上服装站在镜头前，展示服装效果的模特。本篇的小夏、小诗、小茉、画师老师</dd><dt>学院风（校服风）</dt><dd>以西装外套、针织背心、格纹短裙搭配的流行穿搭。本篇出镜的模特均为成年人</dd><dt>越界了</dt><dd>超过模特既定允许次数（3~5次）的过激要求。以移动镜头代替摆姿势</dd></dl></details></div>
+</div></section>
+<section><div class="wrap"><h2>今日作业</h2><div class="talk"><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="导演果蝇" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">导演果蝇</b>先要有压迫感的茉雅，再要可爱的茉雅。</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="摄影师算盘宝" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">摄影师算盘宝</b>要压迫感就把腿伸到镜头上方！可爱就蹲下！</div></div><div class="line"><img src="assets/chars/doctor_e08.webp" alt="摄影师博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">摄影师博士</b>茉雅直接站着，只改相机高度。向下15°，向上30°。</div></div><div class="line r"><img src="assets/chars/moa_e19.webp" alt="茉雅" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">茉雅</b>好的，我保持站姿。发带在左耳上方，请一定确认。</div></div></div><div class="flowgrid" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin-top:16px"><a href="01_six_parts.html"><b>第1部</b>提示词六要素</a><a href="02_yaw.html"><b>第2部</b>左右旋转</a><a href="03_pitch.html" style="border-color:var(--orange);background:var(--orange-soft)"><b>第3部</b>上下俯仰</a><a href="04_shot.html"><b>第4部</b>距离：9种镜头</a><a href="05_gaze_light.html"><b>第5部</b>视线与光线</a><a href="06_expression.html"><b>第6部</b>表情强度 × 角度</a><a href="07_motion.html"><b>第7部</b>拍摄运动的相机</a><a href="08_shot_sheet.html"><b>第8部</b>镜头表与规格书</a><a href="09_failure_lab.html"><b>第9部</b>失败案例实验室</a><a href="practice/index.html"><b>第10部</b>实战练习场</a></div></div></section>
+<section class="room" id="s1"><div class="wrap">
+<div class="roomno">第3部 · 第1步</div>
+<h2>相机高度所在处即为地平线</h2><p class="muted">用眼睛高度拍摄时地平线经过眼睛，相机降低时地平线也随之降低</p>
+<div class="tags"><span class="tag how">方法：眼睛高度 = 地平线</span><span class="tag day">日常：蹲下看到的距离</span></div>
+<div style="margin:16px 0"><div class="box why"><h4>为什么这样做</h4><ol><li><b>问题在哪</b> — 不确定相机高度，只写“全身”。</li><li><b>直接做会卡在哪</b> — 高度没定，工具每次选不同高度，背景的地平线与人物的高度对不上，看起来像拼接的。</li><li><b>怎么解决</b> — 先定相机高度。地平线（远处的地面与天空相接的线）总是经过相机高度。眼睛高度的相机，地平线经过人物的眼睛。</li></ol><div class="easy"><b>简单说</b> — 地平线 = 相机高度。相机降低，地平线也降低。</div></div></div>
+<div class="pair"><div class="box"><h4>用日常来比喻</h4><p>在路上蹲下，远处地面与天空的交界会降到你的膝盖高度。站立的人的头顶就在那条线之上。</p></div><div class="box ml"><h4>在绘画与拍摄现场</h4><p>分开画背景和人物时，先对齐地平线高度。透视作画中的“眼睛高度”(eye level)指的就是这条线。</p></div></div>
+<div class="talk"><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="导演果蝇" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">导演果蝇</b>背景和茉雅好像不在一起。</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="摄影师算盘宝" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">摄影师算盘宝</b>背景再华丽一点就好了！</div></div><div class="line"><img src="assets/chars/doctor_e07.webp" alt="摄影师博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">摄影师博士</b>地平线经过茉雅的腰，相机却在眼睛高度。两者对齐。上下0°，相机高度1.5m。</div></div><div class="line r"><img src="assets/chars/moa_e15.webp" alt="茉雅" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">茉雅</b>橙色虚线（地平线）经过我的眼睛，背景和我好像在同一个位置。</div></div></div>
+<div class="panel"><div class="ph"><b>实验 3-1</b><small>改变上下角度，观察地平线（橙色虚线）经过哪里</small></div><div id="pp-p3_eye" data-panel="p3_eye"></div><div class="ctrl"><label>上下（°，+ 向下俯视） <input type="range" name="pitch" min="-30" max="30" step="1" value="0"></label><label>距离（m） <input type="range" name="dist" min="2" max="6" step="0.1" value="3.5"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>说明</h4><p>上下 0°（水平）时地平线经过与相机同高的部位。眼睛高度的相机就是眼睛。</p><p>相机降低，地平线下移，人物看起来高出地平线；相机抬高，地平线上移，人物看起来贴着地面。</p><p>作图时写“相机高度（眼睛·胸口·腰·膝盖）”，并让背景的地平线与之对齐。</p></div>
+<figure class="art tall" data-img="cmp_moa_p0"><img src="assets/img/cmp_moa_p0.webp" alt="茉雅上下0° — 眼睛高度相机，地平线经过眼睛的全身" loading="lazy" decoding="async"><figcaption>茉雅上下0° — 眼睛高度相机，地平线经过眼睛的全身</figcaption></figure>
+<div class="solve"><h4>AI的结果，直接用可以吗？</h4><p>人物是用眼睛高度拍的，背景却是从上往下看的街道。该写什么？</p><details class="code"><summary>查看答案</summary><p>设定一个相机高度，同时写给人物和背景。例如“camera at her eye level, horizon line at her eye height”。</p></details></div>
+<div class="limit"><b>注意</b> — 本实验假设地面平坦。在坡地或台阶上，地面倾斜，地平线看起来会不同。</div>
+<div class="quiz" data-ans="0"><div class="qq">随堂测验 — 用眼睛高度相机拍的全身，地平线经过哪里？</div><div class="opts"><button type="button">眼睛</button><button type="button">脚</button><button type="button">腰</button></div><div class="fb" aria-live="polite"></div><span class="qok" hidden>地平线经过相机高度，所以眼睛高度的相机经过眼睛。</span><span class="qno" hidden>地平线 = 相机高度。</span></div>
+</div></section>
+<section class="room" id="s2"><div class="wrap">
+<div class="roomno">第3部 · 第2步</div>
+<h2>仰拍让近处的下巴变大，远处的额头变小</h2><p class="muted">画面大小与相机距离成反比</p>
+<div class="tags"><span class="tag how">方法：画面大小 ∝ 1 ÷ 距离</span><span class="tag day">日常：仰望高个子朋友</span></div>
+<div class="duo"><div class="box why"><h4>为什么这样做</h4><ol><li><b>问题在哪</b> — 只写“low angle”，以为会得到有气势的画面。</li><li><b>直接做会卡在哪</b> — 仰拍会让下颌线变强、脖子变粗、额头变窄（手稿7.2.3）。不知道角度，脸会变得沉重，腿会无限拉长。</li><li><b>怎么解决</b> — 近的东西大，远的东西小（画面大小 ∝ 1 ÷ 距离）。从下往上看时，下巴、手、腿离镜头近，额头远。因此把角度定在15°左右，并提前预测变形。</li></ol><div class="easy"><b>简单说</b> — 近的变大。仰拍时，下巴和腿离镜头近。</div></div><div class="box mathbox"><h4>公式复杂的话，助手来代为解释</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="晓露" width="96" height="96" loading="lazy"><div><b>助手小晴</b> 相机到下巴1.0m，到额头1.25m，下巴看起来是额头的几倍？</div></div>
+<div class="easy"><b>用话说</b> — 画面中看到的大小与距离成反比。用远处的距离除以近处的距离，就得到倍率。</div>
+<div class="try"><b>用数字算一遍</b><div>下巴1.0m · 额头1.25m → 1.25 ÷ 1.0 = 1.25倍</div><div>下巴2.0m · 额头2.1m → 2.1 ÷ 2.0 = 1.05倍（远拍时差距变小）</div><div>下巴0.5m · 额头0.8m → 0.8 ÷ 0.5 = 1.6倍（越近越大）</div></div>
+<p><b>用初中数学看</b> — 相似三角形的比例。同样大小的东西，距离翻倍，画面里就减半。</p>
+<div class="fx">画面大小 ∝ 1 ÷ 距离，下巴 ÷ 额头 = 额头距离 ÷ 下巴距离</div>
+<table><thead><tr><th>公式部件</th><th>含义</th></tr></thead><tbody><tr><td class='m'>∝</td><td>成正比</td></tr><tr><td class='m'>1 ÷ 距离</td><td>越远越小</td></tr><tr><td class='m'>额头 ÷ 下巴距离</td><td>仰拍时大于1</td></tr></tbody></table>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="晓露" width="96" height="96" loading="lazy"><div><b>助手小晴</b> 远拍时差距变小，所以仰拍在远处也没那么沉重。</div></div></div></div><div class="talk"><div class="line"><img src="assets/chars/doctor_e08.webp" alt="摄影师博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">摄影师博士</b>这里可以先停一下。公式看不懂的话，跳过去直接点下面的实验就行，数字由实验替你算。</div></div></div>
+<div class="pair"><div class="box"><h4>用日常来比喻</h4><p>从正下方仰望高个子朋友，下巴和鼻孔显得大，发顶显得小。</p></div><div class="box ml"><h4>在绘画与拍摄现场</h4><p>广告里的英雄镜头常用10~20°的仰拍。为避免下巴变重，让人稍微低头，并用灯光减少下巴下方的阴影。</p></div></div>
+<div class="talk"><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="导演果蝇" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">导演果蝇</b>要有压迫感，但脸不能崩。</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="摄影师算盘宝" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">摄影师算盘宝</b>low angle、worm's eye view、from below！三个都写，气势加倍！</div></div><div class="line"><img src="assets/chars/doctor_e07.webp" alt="摄影师博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">摄影师博士</b>我们在上下 −15° 时量下巴距离和额头距离。画面大小与距离成反比。</div></div><div class="line r"><img src="assets/chars/moa_e10.webp" alt="茉雅" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">茉雅</b>1m、−15°时下巴是额头的1.12倍；超过−45°就到1.2倍以上，脸会变沉重。</div></div></div>
+<div class="panel"><div class="ph"><b>实验 3-2</b><small>把相机降低，观察下巴与额头的画面倍率</small></div><div id="pp-p3_low" data-panel="p3_low"></div><div class="ctrl"><label>上下（°，− 向上仰视） <input type="range" name="pitch" min="-70" max="0" step="1" value="-15"></label><label>距离（m） <input type="range" name="dist" min="0.7" max="4" step="0.1" value="1.0"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>说明</h4><p>仰拍时，下巴 ÷ 额头的画面倍率大于1。角度越大、相机越近，倍率越大。</p><p>−15°左右时，气势还在，脸也不会崩。超过−45°，下巴和脖子就会盖住脸。</p><p>作图时写“low angle about 15 degrees”之类的角度，并让人稍微低头，减轻下巴变重的问题。</p></div>
+<figure class="art tall" data-img="cmp_moa_m30"><img src="assets/img/cmp_moa_m30.webp" alt="茉雅上下 −30° — 仰拍，下巴和腿变大、额头变小的全身" loading="lazy" decoding="async"><figcaption>茉雅上下 −30° — 仰拍，下巴和腿变大、额头变小的全身</figcaption></figure>
+<div class="solve"><h4>AI的结果，直接用可以吗？</h4><p>我把“low angle, worm's eye view, from below”全写上了，结果只有下巴的画面。该怎么改？</p><details class="code"><summary>查看答案</summary><p>角度词只用一个，角度用数字写。例如“low angle, camera 15 degrees below her eye level, she tilts her head slightly down”。</p></details></div>
+<div class="limit"><b>注意</b> — 下巴 ÷ 额头的倍率是把相机与头部距离简化后的示例模型。实际取决于镜头和脸型。</div>
+<div class="quiz" data-ans="0"><div class="qq">随堂测验 — 仰拍时下巴比额头显得大，原因是？</div><div class="opts"><button type="button">下巴离相机更近</button><button type="button">下巴本来就更大</button><button type="button">灯光的原因</button></div><div class="fb" aria-live="polite"></div><span class="qok" hidden>画面大小与距离成反比，所以近的下巴变大。</span><span class="qno" hidden>从下方的相机看，下巴和额头哪个更近？</span></div>
+</div></section>
+<section class="room" id="s3"><div class="wrap">
+<div class="roomno">第3部 · 第3步</div>
+<h2>俯拍让头部变大、腿变短 — 小巧亲切</h2><p class="muted">从上往下看，离相机近的头部变大，脚远了变小</p>
+<div class="tags"><span class="tag how">方法：俯拍 = 显得弱小 · 俯瞰</span><span class="tag day">日常：站在台阶上往下看</span></div>
+<div style="margin:16px 0"><div class="box why"><h4>为什么这样做</h4><ol><li><b>问题在哪</b> — 为了显得可爱，让人蹲下或把身体缩小。</li><li><b>直接做会卡在哪</b> — 用姿势缩小身体会让衣服的形状崩坏，在试穿镜头里衣服也看不清。手稿写道：俯拍用于“以小巧柔弱的存在描绘，或展示环境”。</li><li><b>怎么解决</b> — 模特直接站着，抬高相机。头部变大、腿变短，画面中的身高比例变小。但抬得太高会有偏向年幼的问题（第9部），因此要写明是成年人的年龄。</li></ol><div class="easy"><b>简单说</b> — 从上往下看，身高比例变小。可爱靠相机高度来做。</div></div></div>
+<div class="pair"><div class="box"><h4>用日常来比喻</h4><p>从台阶上往下看下面的朋友，脸显得大，脚显得小。朋友的身高没有变。</p></div><div class="box ml"><h4>在绘画与拍摄现场</h4><p>自拍从上往下拍，脸变大、身体变小，也是同样的道理。角色周边图常用20~30°的俯拍。</p></div></div>
+<div class="talk"><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="导演果蝇" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">导演果蝇</b>可爱的茉雅。但衣服要全都看得见。</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="摄影师算盘宝" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">摄影师算盘宝</b>蹲下，双手托脸颊！</div></div><div class="line"><img src="assets/chars/doctor_e07.webp" alt="摄影师博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">摄影师博士</b>茉雅站着，只把相机抬高30°。看看画面中的身高比例如何变化。</div></div><div class="line r"><img src="assets/chars/moa_e15.webp" alt="茉雅" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">茉雅</b>+30°时，画面中的身高比例从7.3降到5.5。衣服也全都看得见。</div></div></div>
+<div class="panel"><div class="ph"><b>实验 3-3</b><small>抬高相机，观察画面中的身高比例如何变小</small></div><div id="pp-p3_high" data-panel="p3_high"></div><div class="ctrl"><label>上下（°，+ 向下俯视） <input type="range" name="pitch" min="0" max="80" step="1" value="30"></label><label>距离（m） <input type="range" name="dist" min="2" max="6" step="0.1" value="3"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>说明</h4><p>俯拍时头离相机近、脚离得远，画面中的身高比例（身高 ÷ 头部）变小。</p><p>+20~30°是亲切可爱的印象，+60°以上就变成俯瞰空间的全景镜头。</p><p>作图时同时写角度与年龄，例如“high angle about 30 degrees, adult woman in her twenties”。</p></div>
+<figure class="art tall" data-img="cmp_moa_p30"><img src="assets/img/cmp_moa_p30.webp" alt="茉雅上下 +30° — 俯拍，头部大、腿显得短的全身" loading="lazy" decoding="async"><figcaption>茉雅上下 +30° — 俯拍，头部大、腿显得短的全身</figcaption></figure>
+<div class="solve"><h4>AI的结果，直接用可以吗？</h4><p>俯拍后，茉雅看起来比设定年轻得多。该写什么？</p><details class="code"><summary>查看答案</summary><p>写年龄和比例。例如“adult woman in her twenties, adult proportions, high angle about 25 degrees”，并把角度控制在30°以内。</p></details></div>
+<div class="limit"><b>注意</b> — 画面中的身高比例很大程度上取决于相机距离和视角。实验数字基于3m、视角35°的假设。</div>
+<div class="quiz" data-ans="0"><div class="qq">随堂测验 — 俯拍时，画面中的身高比例？</div><div class="opts"><button type="button">变小</button><button type="button">变大</button><button type="button">不变</button></div><div class="fb" aria-live="polite"></div><span class="qok" hidden>头部变大、腿显得短，身高比例变小。</span><span class="qno" hidden>俯视时，离相机近的是头还是脚？</span></div>
+</div></section>
+<section class="room" id="s4"><div class="wrap">
+<div class="roomno">第3部 · 第4步</div>
+<h2>虫眼戏剧性强，但要用数字定容许范围</h2><p class="muted">测量从地面仰视时脚是头的几倍大，超过就停</p>
+<div class="tags"><span class="tag how">方法：变形容许范围</span><span class="tag day">日常：蚂蚁的视角</span></div>
+<div style="margin:16px 0"><div class="box why"><h4>为什么这样做</h4><ol><li><b>问题在哪</b> — 为了最戏剧性的镜头，把相机放到地面，写上“worm's eye view”。</li><li><b>直接做会卡住的地方</b> — 超过 −60° 后脚和腿会占满画面，脸只剩下巴以下。试穿图里衣服的版型也看不出来。</li><li><b>怎么解决</b> — 用数字定容许范围。本部的示例标准是“脚 ÷ 头的画面倍率在2倍以下，脸上的眼睛要看得见”。超过就把相机稍微抬高或放远。</li></ol><div class="easy"><b>简单说</b> — 戏剧性的角度也要在容许范围内。</div></div></div>
+<div class="pair"><div class="box"><h4>用日常来比喻</h4><p>从蚂蚁的眼睛高度看人，鞋子像房子一样大，脸小得在天边。有趣，但很难认出是谁。</p></div><div class="box ml"><h4>在绘画与拍摄现场</h4><p>手稿指出，“worm's eye view”对于表现规模感和戏剧性的透视很有效，但应具体写明想要的心理效果以及身体变形的容许范围。</p></div></div>
+<div class="talk"><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="导演果蝇" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">导演果蝇</b>就一张，最戏剧性的镜头。</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="摄影师算盘宝" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">摄影师算盘宝</b>把相机放倒在地上，让茉雅从镜头上方走过去！</div></div><div class="line"><img src="assets/chars/doctor_e07.webp" alt="摄影师博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">摄影师博士</b>边看脚 ÷ 头的倍率边往下降。超过2倍就停。</div></div><div class="line r"><img src="assets/chars/moa_e10.webp" alt="茉雅" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">茉雅</b>1.8m、−45°时是1.9倍，−50°就超过2倍了。我在−45°附近停下。</div></div></div>
+<div class="panel"><div class="ph"><b>实验 3-4</b><small>把相机向地面降低，检查脚 ÷ 头的倍率和脸是否可见 · 超过2倍即越界（示例）</small></div><div id="pp-p3_worm" data-panel="p3_worm"></div><div class="ctrl"><label>上下（°，− 向上仰视） <input type="range" name="pitch" min="-80" max="0" step="1" value="-45"></label><label>距离（m） <input type="range" name="dist" min="1.2" max="6" step="0.1" value="1.8"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>说明</h4><p>相机越接近地面，脚 ÷ 头的画面倍率增长越快。</p><p>倍率超过 2 倍，或眼睛被下巴遮住，就无法分辨“这是谁”。本篇把这个界线定为“线”。</p><p>作图时，角度越戏剧性，越要用数字写下角度和距离，并先检查结果中脸是否能辨认。</p></div>
+<figure class="art tall" data-img="f42_1"><img src="assets/img/f42_1.webp" alt="茉雅试穿镜头 — 运动休闲装，从公园小路走来的虫眼全身（参考图42改编）" loading="lazy" decoding="async"><figcaption>茉雅试穿镜头 — 运动休闲装，从公园小路走来的虫眼全身（参考图42改编）</figcaption></figure>
+<div class="solve"><h4>AI的结果，直接用可以吗？</h4><p>虫眼镜头里脸只剩下巴下面。该怎么改？</p><details class="code"><summary>查看答案</summary><p>把相机稍微抬高、放远。写“low angle about 45 degrees from near the ground, 4 m away, her face and eyes clearly visible”，明确脸要看得见。</p></details></div>
+<div class="limit"><b>注意</b> — 2倍标准是本部设定的示例值。根据作品意图，有时会故意越界，但那时也要确认脸是否仍能辨认。</div>
+<div class="quiz" data-ans="0"><div class="qq">随堂测验 — 虫眼镜头中，首先要确认什么？</div><div class="opts"><button type="button">脸和眼睛是否可见</button><button type="button">背景是否华丽</button><button type="button">脚是否越大越好</button></div><div class="fb" aria-live="polite"></div><span class="qok" hidden>戏剧性的镜头也必须能认出是谁。</span><span class="qno" hidden>回想一下容许范围的两个标准。</span></div>
+</div></section>
+<section class="room" id="book"><div class="wrap"><div class="roomno">第3部 · 手稿示例</div><h2>稿件示例与实验室版</h2>
+<p class="muted">原样收录稿件（校对第01版）中的示例提示词，并附上本部学到的镜头数值所写的实验室版。</p><div class="quote"><b>[提示词示例 7-09] 元数据整理提示词</b> <span class="chip">手稿7.6.3</span><p><b>① 提示词原文</b></p><pre>Original student character with rose-pink long hair and midnight-blue accent streaks tied in twin loose buns, sapphire-blue eyes, lavender oversized hoodie; medium shot, looking up (low angle), subtle smile 10%, eyelid relax 5%. Use palette: #F1F5F9 #3B82F6 #FACC15 #111827. Clean background, no headphones, no logos, no text. // repo: https://github.com/org/repo/releases/tag/v0.3</pre></div><div class="promptbox"><b>实验室版 — 加入本篇镜头数值后重新写的句子</b><pre>Moa, adult in her twenties (fixed look as attached: one white frilled headband, one white ribbon over her LEFT ear). Camera: medium shot, three-quarter view (yaw 20°), low angle 15° below her eye level, 2 m. She looks slightly down at the camera. Expression: subtle smile 10%, eyelids relaxed 5%. Light: soft key from upper left, 5500K, ratio 1:1.5. Background: clean white. No logos, no text. // shot: moa_pitch_m15_v0.3</pre><button type="button" class="btn copy">复制</button></div><p class="hint">在手稿的“looking up (low angle)”后面加上了角度（15°）。没有角度的话，可能会滑向虫眼。结尾的标签（// shot: …）是第8部镜头表的名称。</p></div></section><section class="room" id="fitting"><div class="wrap"><div class="roomno">第3部 · 试穿拍摄画廊</div><h2>试穿拍摄画廊 —— 镜头不动，只改姿势和表情的两张照片</h2>
+<p class="muted">运用本部原理的13张试穿镜头（共39张镜头）。参考图中只取相机数值、姿势和光线氛围，脸、头发、固定饰品都换成研究室模特的。镜头2是在同一段对话中按姿势 → 表情的顺序各改一项做出的。</p><div class="failcard" id="fit04"><h3>小晴 · 身体前倾向镜头靠近 → 蹲下双手捧脸</h3><div class="cam"><span>侧 20°</span><span>上下 25°</span><span>全身</span><span>基本服装</span></div>
+<div style="background:#f4f8fc;border-left:4px solid var(--c-doc, #2b6cb0);padding:8px 12px;border-radius:6px;margin:8px 0"><b>本图的镜头角度</b><ul style="margin:4px 0 0 18px;padding:0"><li>左右旋转：3/4视角（左右旋转20°）— 脸宽缩小为 cos 20° ≈ 0.94倍，正面与侧轮廓同时可见。<a href="02_yaw.html#s4">第2部 第4步</a></li><li><b>上下：仰拍（上下 +25°）— 头显得大，腿显得短，显得小巧亲切。</b> ← 本部原理 <a href="03_pitch.html#s3">第3部 第3步</a></li><li>景别：全景 — 从头到脚，衣服和姿势都清楚可见。<a href="04_shot.html#s3">第4部 第3步</a></li></ul></div><div class="gal"><figure class="art " data-img="f04_1"><img src="assets/img/f04_1.webp" alt="小晴试穿镜头1 — 基本服装，身体前倾向镜头靠近（表情开心微笑 40%）" loading="lazy" decoding="async"><figcaption>镜头1 · 开心微笑 40%</figcaption></figure><figure class="art " data-img="f04_2a"><img src="assets/img/f04_2a.webp" alt="小晴试穿镜头2（仅姿势）— 同样的衣服、同样的相机，蹲下双手捧脸" loading="lazy" decoding="async"><figcaption>第 2 张 仅姿势</figcaption></figure><figure class="art " data-img="f04_2"><img src="assets/img/f04_2.webp" alt="小晴试穿镜头2 — 同样的衣服、同样的相机，蹲下双手捧脸（表情害羞 25%）" loading="lazy" decoding="async"><figcaption>镜头2 · 害羞 25%</figcaption></figure></div><p class="hint">服装·构图调整：裤子长度加长 · 体型调为普通</p>
+<details class="code" open><summary>生成这张照片的提示词（第 1 张 → 第 2 张姿势 → 第 2 张表情，在同一对话中依次进行）</summary>
+<p class="hint">仅取参考图04的相机与姿势的改编 · 附件：haru_anime_base.png, haru_sheet.png, ref_04.jpg</p>
+<div class="promptbox"><b>第 1 张</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Composition reference: the attached image ref_04.jpg. Copy ONLY its camera angle, framing, pose and lighting mood. Do NOT copy its character&#x27;s face, hair, outfit design, any text, names, halos or logos.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Haru (adult lab assistant in her twenties, long straight pink hair with navy streaks and EXACTLY ONE thick navy streak down the CENTER of the bangs, EXACTLY TWO round hair buns on top, small ahoge, big blue eyes). Outfit: lavender hoodie with white drawstrings under an open white lab coat, dark straight trousers.
+Camera: three-quarter view from her left side (yaw about 20°), high angle looking down about 25°, full shot, head to toe fully inside the frame.
+Pose: leaning forward toward the camera on one knee, one hand reaching out.
+Expression: happy smile 40%.
+Scene: plain white studio background. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅姿势</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: pose only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Haru (adult lab assistant in her twenties, long straight pink hair with navy streaks and EXACTLY ONE thick navy streak down the CENTER of the bangs, EXACTLY TWO round hair buns on top, small ahoge, big blue eyes). Outfit: lavender hoodie with white drawstrings under an open white lab coat, dark straight trousers.
+Camera: three-quarter view from her left side (yaw about 20°), high angle looking down about 25°, full shot, head to toe fully inside the frame.
+Pose: crouching with both hands cupping her cheeks.
+Expression: happy smile 40%.
+Scene: plain white studio background. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅表情</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: expression only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Haru (adult lab assistant in her twenties, long straight pink hair with navy streaks and EXACTLY ONE thick navy streak down the CENTER of the bangs, EXACTLY TWO round hair buns on top, small ahoge, big blue eyes). Outfit: lavender hoodie with white drawstrings under an open white lab coat, dark straight trousers.
+Camera: three-quarter view from her left side (yaw about 20°), high angle looking down about 25°, full shot, head to toe fully inside the frame.
+Pose: crouching with both hands cupping her cheeks.
+Expression: shy 25%.
+Scene: plain white studio background. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div></details></div><div class="failcard" id="fit10"><h3>西娅 · 办公椅上翘腿坐 → 站起拿文件走过去</h3><div class="cam"><span>侧 30°</span><span>上下 -40°</span><span>全身</span><span>30岁办公西装套装</span></div>
+<div style="background:#f4f8fc;border-left:4px solid var(--c-doc, #2b6cb0);padding:8px 12px;border-radius:6px;margin:8px 0"><b>本图的镜头角度</b><ul style="margin:4px 0 0 18px;padding:0"><li>左右旋转：3/4视角（左右旋转30°）— 脸宽缩小为 cos 30° ≈ 0.87倍，正面与侧轮廓同时可见。<a href="02_yaw.html#s4">第2部 第4步</a></li><li><b>上下：强仰拍（上下 -40°）— 接近虫眼，腿与下巴显得很大。确认是否在容许范围内。</b> ← 本部原理 <a href="03_pitch.html#s4">第3部 第4步</a></li><li>景别：全景 — 从头到脚，衣服和姿势都清楚可见。<a href="04_shot.html#s3">第4部 第3步</a></li></ul></div><div class="gal"><figure class="art " data-img="f10_1"><img src="assets/img/f10_1.webp" alt="西娅试穿镜头1 — 30岁办公西装套装，办公椅上翘腿坐（表情认真的面无表情）" loading="lazy" decoding="async"><figcaption>镜头1 · 认真的面无表情</figcaption></figure><figure class="art " data-img="f10_2a"><img src="assets/img/f10_2a.webp" alt="西娅试穿镜头2（仅姿势）— 同样的衣服、同样的相机，站起拿文件走过去" loading="lazy" decoding="async"><figcaption>第 2 张 仅姿势</figcaption></figure><figure class="art " data-img="f10_2"><img src="assets/img/f10_2.webp" alt="西娅试穿镜头2 — 同样的衣服、同样的相机，站起拿文件走过去（表情忙碌 · 抿嘴专注 20%）" loading="lazy" decoding="async"><figcaption>镜头2 · 忙碌 · 抿嘴专注 20%</figcaption></figure></div><p class="hint">服装·构图调整：裙子 → 西裤 · 极端仰拍改为 -15° 缓和版本一并提供</p>
+<details class="code" open><summary>生成这张照片的提示词（第 1 张 → 第 2 张姿势 → 第 2 张表情，在同一对话中依次进行）</summary>
+<p class="hint">仅取参考图10的相机与姿势的改编 · 附件：sia_anime_base.png, sia_sheet.png, ref_10.jpg</p>
+<div class="promptbox"><b>第 1 张</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Composition reference: the attached image ref_10.jpg. Copy ONLY its camera angle, framing, pose and lighting mood. Do NOT copy its character&#x27;s face, hair, outfit design, any text, names, halos or logos.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Sia (adult intern in her twenties, long straight jet-black hair, NO hair accessories at all, gray eyes, small silver earrings). Outfit: a dark office trouser suit with a white blouse and black pumps.
+Camera: three-quarter view from her left side (yaw about 30°), low angle about 40° below eye level, full shot, head to toe fully inside the frame.
+Pose: sitting in an office chair with legs crossed.
+Expression: serious neutral face.
+Scene: a bright office with a city view. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅姿势</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: pose only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Sia (adult intern in her twenties, long straight jet-black hair, NO hair accessories at all, gray eyes, small silver earrings). Outfit: a dark office trouser suit with a white blouse and black pumps.
+Camera: three-quarter view from her left side (yaw about 30°), low angle about 40° below eye level, full shot, head to toe fully inside the frame.
+Pose: standing up and walking off holding documents.
+Expression: serious neutral face.
+Scene: a bright office with a city view. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅表情</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: expression only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Sia (adult intern in her twenties, long straight jet-black hair, NO hair accessories at all, gray eyes, small silver earrings). Outfit: a dark office trouser suit with a white blouse and black pumps.
+Camera: three-quarter view from her left side (yaw about 30°), low angle about 40° below eye level, full shot, head to toe fully inside the frame.
+Pose: standing up and walking off holding documents.
+Expression: busy, focused 20%.
+Scene: a bright office with a city view. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div></details></div><details class="code"><summary>展开其余 11 张试穿镜头 (共33张镜头)</summary><div class="failcard" id="fit13"><h3>茉雅 · 躺在垫子上往上看（俯拍）→ 坐在垫子上抱膝</h3><div class="cam"><span>侧 0°</span><span>上下 80°</span><span>全身</span><span>20岁亚麻套装</span></div>
+<div style="background:#f4f8fc;border-left:4px solid var(--c-doc, #2b6cb0);padding:8px 12px;border-radius:6px;margin:8px 0"><b>本图的镜头角度</b><ul style="margin:4px 0 0 18px;padding:0"><li>水平旋转：正面（侧转 0°）—— 脸的宽度完整可见，左右对称。<a href="02_yaw.html#s1">第 2 部分 步骤 1</a></li><li><b>上下：俯拍（上下 +80°）— 头显得大，腿显得短，显得小巧亲切。</b> ← 本部原理 <a href="03_pitch.html#s3">第3部 第3步</a></li><li>景别：全景 — 从头到脚，衣服和姿势都清楚可见。<a href="04_shot.html#s3">第4部 第3步</a></li></ul></div><div class="gal"><figure class="art " data-img="f13_1"><img src="assets/img/f13_1.webp" alt="茉雅试穿镜头1 — 20岁亚麻套装，躺在垫子上往上看（俯拍）（表情放松的微笑 15%）" loading="lazy" decoding="async"><figcaption>镜头1 · 放松的微笑 15%</figcaption></figure><figure class="art " data-img="f13_2a"><img src="assets/img/f13_2a.webp" alt="茉雅试穿镜头2（仅姿势）— 同样的衣服、同样的相机，坐在垫子上抱膝" loading="lazy" decoding="async"><figcaption>第 2 张 仅姿势</figcaption></figure><figure class="art " data-img="f13_2"><img src="assets/img/f13_2.webp" alt="茉雅试穿镜头2 — 同样的衣服、同样的相机，坐在垫子上抱膝（表情发呆 10%）" loading="lazy" decoding="async"><figcaption>镜头2 · 发呆 10%</figcaption></figure></div><p class="hint">服装·构图调整：透视的衬衫 → 不透明 · 床 → 野餐垫</p>
+<details class="code" open><summary>生成这张照片的提示词（第 1 张 → 第 2 张姿势 → 第 2 张表情，在同一对话中依次进行）</summary>
+<p class="hint">仅取参考图13的相机与姿势的改编 · 附件：moa_anime_base.png, moa_sheet.png, ref_13.jpg</p>
+<div class="promptbox"><b>第 1 张</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Composition reference: the attached image ref_13.jpg. Copy ONLY its camera angle, framing, pose and lighting mood. Do NOT copy its character&#x27;s face, hair, outfit design, any text, names, halos or logos.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Moa (adult intern in her twenties, long ash-beige wavy hair, EXACTLY ONE white frilled headband and ONE white ribbon over her LEFT ear (viewer&#x27;s right side), amber eyes). Outfit: an opaque white linen blouse and a light-blue linen long skirt.
+Camera: front view (yaw 0°), top-down view from directly above (pitch about +80°), full shot, head to toe fully inside the frame.
+Pose: lying on her back on the picnic mat looking up at the camera.
+Expression: relaxed smile 15%.
+Scene: a picnic mat on a lawn, seen from directly above. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅姿势</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: pose only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Moa (adult intern in her twenties, long ash-beige wavy hair, EXACTLY ONE white frilled headband and ONE white ribbon over her LEFT ear (viewer&#x27;s right side), amber eyes). Outfit: an opaque white linen blouse and a light-blue linen long skirt.
+Camera: front view (yaw 0°), top-down view from directly above (pitch about +80°), full shot, head to toe fully inside the frame.
+Pose: sitting on the mat hugging her knees.
+Expression: relaxed smile 15%.
+Scene: a picnic mat on a lawn, seen from directly above. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅表情</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: expression only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Moa (adult intern in her twenties, long ash-beige wavy hair, EXACTLY ONE white frilled headband and ONE white ribbon over her LEFT ear (viewer&#x27;s right side), amber eyes). Outfit: an opaque white linen blouse and a light-blue linen long skirt.
+Camera: front view (yaw 0°), top-down view from directly above (pitch about +80°), full shot, head to toe fully inside the frame.
+Pose: sitting on the mat hugging her knees.
+Expression: dreamy blank face 10%.
+Scene: a picnic mat on a lawn, seen from directly above. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div></details></div><div class="failcard" id="fit20"><h3>西娅 · 霓虹街头站立 → 甩包边走边看</h3><div class="cam"><span>侧 0°</span><span>上下 -25°</span><span>全身</span><span>20岁 女孩风街头（格纹裙 + 连裤袜）</span></div>
+<div style="background:#f4f8fc;border-left:4px solid var(--c-doc, #2b6cb0);padding:8px 12px;border-radius:6px;margin:8px 0"><b>本图的镜头角度</b><ul style="margin:4px 0 0 18px;padding:0"><li>水平旋转：正面（侧转 0°）—— 脸的宽度完整可见，左右对称。<a href="02_yaw.html#s1">第 2 部分 步骤 1</a></li><li><b>上下：仰拍（上下 -25°）— 近处的下巴和腿略微变大，显得有气势。</b> ← 本部原理 <a href="03_pitch.html#s2">第3部 第2步</a></li><li>景别：全景 — 从头到脚，衣服和姿势都清楚可见。<a href="04_shot.html#s3">第4部 第3步</a></li></ul></div><div class="gal"><figure class="art " data-img="f20_1"><img src="assets/img/f20_1.webp" alt="西娅试穿镜头1 — 20岁女孩风街头（格纹裙 + 连裤袜），霓虹街头站立（表情得意的微笑 10%）" loading="lazy" decoding="async"><figcaption>镜头1 · 得意的微笑 10%</figcaption></figure><figure class="art " data-img="f20_2a"><img src="assets/img/f20_2a.webp" alt="西娅试穿镜头2（仅姿势）— 同样的衣服、同样的相机，甩包边走边看" loading="lazy" decoding="async"><figcaption>第 2 张 仅姿势</figcaption></figure><figure class="art " data-img="f20_2"><img src="assets/img/f20_2.webp" alt="西娅试穿镜头2 — 同样的衣服、同样的相机，甩包边走边看（表情兴奋 40%）" loading="lazy" decoding="async"><figcaption>镜头2 · 兴奋 40%</figcaption></figure></div><p class="hint">服装·构图调整：去掉蝴蝶结（西娅头上无饰品）</p>
+<details class="code" open><summary>生成这张照片的提示词（第 1 张 → 第 2 张姿势 → 第 2 张表情，在同一对话中依次进行）</summary>
+<p class="hint">参考图20的相机与姿势转换 · 附件：sia_anime_base.png、sia_sheet.png、ref_20.jpg</p>
+<div class="promptbox"><b>第 1 张</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Composition reference: the attached image ref_20.jpg. Copy ONLY its camera angle, framing, pose and lighting mood. Do NOT copy its character&#x27;s face, hair, outfit design, any text, names, halos or logos.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Sia (adult intern in her twenties, long straight jet-black hair, NO hair accessories at all, gray eyes, small silver earrings). Outfit: a girly street look: black knit top, purple plaid skirt, black tights and loafers, small shoulder bag.
+Camera: front view (yaw 0°), low angle about 25° below eye level, full shot, head to toe fully inside the frame.
+Pose: standing in the street.
+Expression: cool smile 10%.
+Scene: a neon shopping street at dusk. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅姿势</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: pose only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Sia (adult intern in her twenties, long straight jet-black hair, NO hair accessories at all, gray eyes, small silver earrings). Outfit: a girly street look: black knit top, purple plaid skirt, black tights and loafers, small shoulder bag.
+Camera: front view (yaw 0°), low angle about 25° below eye level, full shot, head to toe fully inside the frame.
+Pose: walking and swinging her bag.
+Expression: cool smile 10%.
+Scene: a neon shopping street at dusk. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅表情</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: expression only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Sia (adult intern in her twenties, long straight jet-black hair, NO hair accessories at all, gray eyes, small silver earrings). Outfit: a girly street look: black knit top, purple plaid skirt, black tights and loafers, small shoulder bag.
+Camera: front view (yaw 0°), low angle about 25° below eye level, full shot, head to toe fully inside the frame.
+Pose: walking and swinging her bag.
+Expression: excited 40%.
+Scene: a neon shopping street at dusk. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div></details></div><div class="failcard" id="fit21"><h3>茉雅 · 躺着向上看（俯拍）→ 躺着举起手机（保持俯拍）</h3><div class="cam"><span>侧 20°</span><span>上下 80°</span><span>中景</span><span>30代居家服（长袖套装）</span></div>
+<div style="background:#f4f8fc;border-left:4px solid var(--c-doc, #2b6cb0);padding:8px 12px;border-radius:6px;margin:8px 0"><b>本图的镜头角度</b><ul style="margin:4px 0 0 18px;padding:0"><li>左右旋转：3/4视角（左右旋转20°）— 脸宽缩小为 cos 20° ≈ 0.94倍，正面与侧轮廓同时可见。<a href="02_yaw.html#s4">第2部 第4步</a></li><li><b>上下：俯拍（上下 +80°）— 头显得大，腿显得短，显得小巧亲切。</b> ← 本部原理 <a href="03_pitch.html#s3">第3部 第3步</a></li><li>景别：中景 — 同时说明是谁和穿了什么。<a href="04_shot.html#s2">第4部 第2步</a></li></ul></div><div class="gal"><figure class="art " data-img="f21_1"><img src="assets/img/f21_1.webp" alt="茉雅 试穿镜头1 — 30代居家服（长袖套装），躺着向上看（俯拍）（表情 慵懒微笑 10%）" loading="lazy" decoding="async"><figcaption>镜头1 · 慵懒微笑 10%</figcaption></figure><figure class="art " data-img="f21_2a"><img src="assets/img/f21_2a.webp" alt="茉雅 试穿镜头2（仅姿势） — 同衣服·同相机，躺着举起手机（保持俯拍）" loading="lazy" decoding="async"><figcaption>第 2 张 仅姿势</figcaption></figure><figure class="art " data-img="f21_2"><img src="assets/img/f21_2.webp" alt="茉雅 试穿镜头2 — 同衣服·同相机，躺着举起手机（保持俯拍）（表情 忍笑 25%）" loading="lazy" decoding="async"><figcaption>镜头2 · 忍笑 25%</figcaption></figure></div><p class="hint">服装·构图调整：吊带睡裙 → 长袖居家服 · 去掉强调胸部</p>
+<details class="code" open><summary>生成这张照片的提示词（第 1 张 → 第 2 张姿势 → 第 2 张表情，在同一对话中依次进行）</summary>
+<p class="hint">参考图21的相机与姿势转换 · 附件：moa_anime_base.png、moa_sheet.png、ref_21.jpg</p>
+<div class="promptbox"><b>第 1 张</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Composition reference: the attached image ref_21.jpg. Copy ONLY its camera angle, framing, pose and lighting mood. Do NOT copy its character&#x27;s face, hair, outfit design, any text, names, halos or logos.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Moa (adult intern in her twenties, long ash-beige wavy hair, EXACTLY ONE white frilled headband and ONE white ribbon over her LEFT ear (viewer&#x27;s right side), amber eyes). Outfit: long-sleeved soft blue lounge wear (top and long pants).
+Camera: three-quarter view from her left side (yaw about 20°), top-down view from directly above (pitch about +80°), medium shot (head to waist).
+Pose: lying on her back seen from directly above, one arm resting above her head.
+Expression: drowsy smile 10%.
+Scene: a bed-like soft blue mat seen from directly above. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅姿势</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: pose only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Moa (adult intern in her twenties, long ash-beige wavy hair, EXACTLY ONE white frilled headband and ONE white ribbon over her LEFT ear (viewer&#x27;s right side), amber eyes). Outfit: long-sleeved soft blue lounge wear (top and long pants).
+Camera: three-quarter view from her left side (yaw about 20°), top-down view from directly above (pitch about +80°), medium shot (head to waist).
+Pose: lying the same way, holding a phone up above her face.
+Expression: drowsy smile 10%.
+Scene: a bed-like soft blue mat seen from directly above. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅表情</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: expression only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Moa (adult intern in her twenties, long ash-beige wavy hair, EXACTLY ONE white frilled headband and ONE white ribbon over her LEFT ear (viewer&#x27;s right side), amber eyes). Outfit: long-sleeved soft blue lounge wear (top and long pants).
+Camera: three-quarter view from her left side (yaw about 20°), top-down view from directly above (pitch about +80°), medium shot (head to waist).
+Pose: lying the same way, holding a phone up above her face.
+Expression: holding back a laugh 25%.
+Scene: a bed-like soft blue mat seen from directly above. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div></details></div><div class="failcard" id="fit29"><h3>茉雅 · 雪地走来（蚂蚁视角）→ 雪地里张开双臂转圈</h3><div class="cam"><span>侧 0°</span><span>上下 -60°</span><span>全身</span><span>20代冬季长大衣 + 长裤 + 长靴</span></div>
+<div style="background:#f4f8fc;border-left:4px solid var(--c-doc, #2b6cb0);padding:8px 12px;border-radius:6px;margin:8px 0"><b>本图的镜头角度</b><ul style="margin:4px 0 0 18px;padding:0"><li>水平旋转：正面（侧转 0°）—— 脸的宽度完整可见，左右对称。<a href="02_yaw.html#s1">第 2 部分 步骤 1</a></li><li><b>上下：强仰拍（上下 -60°）——接近蚂蚁视角，腿与下巴会明显放大。确认是否在允许范围内。</b> ← 本部原理 <a href="03_pitch.html#s4">第3部 步骤4</a></li><li>景别：全景 — 从头到脚，衣服和姿势都清楚可见。<a href="04_shot.html#s3">第4部 第3步</a></li></ul></div><div class="gal"><figure class="art " data-img="f29_1"><img src="assets/img/f29_1.webp" alt="茉雅 试穿镜头1 — 20代冬季长大衣 + 长裤 + 长靴，雪地走来（蚂蚁视角）（表情 被风吹得眯眼 15%）" loading="lazy" decoding="async"><figcaption>镜头1 · 被风吹得眯眼 15%</figcaption></figure><figure class="art " data-img="f29_2a"><img src="assets/img/f29_2a.webp" alt="茉雅 试穿镜头2（仅姿势） — 同衣服·同相机，雪地里张开双臂转圈" loading="lazy" decoding="async"><figcaption>第 2 张 仅姿势</figcaption></figure><figure class="art " data-img="f29_2"><img src="assets/img/f29_2.webp" alt="茉雅 试穿镜头2 — 同衣服·同相机，雪地里张开双臂转圈（表情 兴奋 45%）" loading="lazy" decoding="async"><figcaption>镜头2 · 兴奋 45%</figcaption></figure></div><p class="hint">服装·构图调整：裙子 → 长裤 · 去掉裙下构图</p>
+<details class="code" open><summary>生成这张照片的提示词（第 1 张 → 第 2 张姿势 → 第 2 张表情，在同一对话中依次进行）</summary>
+<p class="hint">参考图29的相机与姿势转换 · 附件：moa_anime_base.png、moa_sheet.png、ref_29.jpg</p>
+<div class="promptbox"><b>第 1 张</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Composition reference: the attached image ref_29.jpg. Copy ONLY its camera angle, framing, pose and lighting mood. Do NOT copy its character&#x27;s face, hair, outfit design, any text, names, halos or logos.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Moa (adult intern in her twenties, long ash-beige wavy hair, EXACTLY ONE white frilled headband and ONE white ribbon over her LEFT ear (viewer&#x27;s right side), amber eyes). Outfit: a long white winter coat with fur trim, white wide trousers and long fur-lined boots.
+Camera: front view (yaw 0°), worm&#x27;s-eye view from near the ground, about 60° below eye level, her face and eyes still clearly visible, full shot, head to toe fully inside the frame.
+Pose: walking through the snow toward the camera.
+Expression: squinting at the wind 15%.
+Scene: a snowy forest at night. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅姿势</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: pose only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Moa (adult intern in her twenties, long ash-beige wavy hair, EXACTLY ONE white frilled headband and ONE white ribbon over her LEFT ear (viewer&#x27;s right side), amber eyes). Outfit: a long white winter coat with fur trim, white wide trousers and long fur-lined boots.
+Camera: front view (yaw 0°), worm&#x27;s-eye view from near the ground, about 60° below eye level, her face and eyes still clearly visible, full shot, head to toe fully inside the frame.
+Pose: spinning with both arms open in the snow.
+Expression: squinting at the wind 15%.
+Scene: a snowy forest at night. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅表情</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: expression only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Moa (adult intern in her twenties, long ash-beige wavy hair, EXACTLY ONE white frilled headband and ONE white ribbon over her LEFT ear (viewer&#x27;s right side), amber eyes). Outfit: a long white winter coat with fur trim, white wide trousers and long fur-lined boots.
+Camera: front view (yaw 0°), worm&#x27;s-eye view from near the ground, about 60° below eye level, her face and eyes still clearly visible, full shot, head to toe fully inside the frame.
+Pose: spinning with both arms open in the snow.
+Expression: excited 45%.
+Scene: a snowy forest at night. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div></details></div><div class="failcard" id="fit32"><h3>茉雅 · 仰视着靠近（俯仰视角）→ 用围巾遮住嘴</h3><div class="cam"><span>侧 0°</span><span>上下 45°</span><span>全身</span><span>基础服装 + 格纹围巾</span></div>
+<div style="background:#f4f8fc;border-left:4px solid var(--c-doc, #2b6cb0);padding:8px 12px;border-radius:6px;margin:8px 0"><b>本图的镜头角度</b><ul style="margin:4px 0 0 18px;padding:0"><li>水平旋转：正面（侧转 0°）—— 脸的宽度完整可见，左右对称。<a href="02_yaw.html#s1">第 2 部分 步骤 1</a></li><li><b>上下：俯拍（上下 +45°）——头显得大，腿显得短，看起来小巧亲切。</b> ← 本部原理 <a href="03_pitch.html#s3">第3部 步骤3</a></li><li>景别：全景 — 从头到脚，衣服和姿势都清楚可见。<a href="04_shot.html#s3">第4部 第3步</a></li></ul></div><div class="gal"><figure class="art " data-img="f32_1"><img src="assets/img/f32_1.webp" alt="茉雅 试穿镜头1 — 基础服装 + 格纹围巾，仰视着靠近（俯拍）（表情 害羞微笑 20%）" loading="lazy" decoding="async"><figcaption>镜头1 · 害羞微笑 20%</figcaption></figure><figure class="art " data-img="f32_2a"><img src="assets/img/f32_2a.webp" alt="茉雅 试穿镜头2（仅姿势） — 同衣服·同相机，用围巾遮住嘴" loading="lazy" decoding="async"><figcaption>第 2 张 仅姿势</figcaption></figure><figure class="art " data-img="f32_2"><img src="assets/img/f32_2.webp" alt="茉雅 试穿镜头2 — 同衣服·同相机，用围巾遮住嘴（表情 冷得缩起身子 25%）" loading="lazy" decoding="async"><figcaption>镜头2 · 冷得缩起身子 25%</figcaption></figure></div><p class="hint">服装·构图调整：短裤 → 长裙</p>
+<details class="code" open><summary>生成这张照片的提示词（第 1 张 → 第 2 张姿势 → 第 2 张表情，在同一对话中依次进行）</summary>
+<p class="hint">参考图32的相机与姿势转换 · 附件：moa_anime_base.png、moa_sheet.png、ref_32.jpg</p>
+<div class="promptbox"><b>第 1 张</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Composition reference: the attached image ref_32.jpg. Copy ONLY its camera angle, framing, pose and lighting mood. Do NOT copy its character&#x27;s face, hair, outfit design, any text, names, halos or logos.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Moa (adult intern in her twenties, long ash-beige wavy hair, EXACTLY ONE white frilled headband and ONE white ribbon over her LEFT ear (viewer&#x27;s right side), amber eyes). Outfit: camel knit cardigan over a white blouse, brown below-the-knee skirt with a checked scarf.
+Camera: front view (yaw 0°), high angle looking down about 45°, full shot, head to toe fully inside the frame.
+Pose: stepping toward the camera and looking up at it.
+Expression: shy smile 20%.
+Scene: a white hallway. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅姿势</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: pose only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Moa (adult intern in her twenties, long ash-beige wavy hair, EXACTLY ONE white frilled headband and ONE white ribbon over her LEFT ear (viewer&#x27;s right side), amber eyes). Outfit: camel knit cardigan over a white blouse, brown below-the-knee skirt with a checked scarf.
+Camera: front view (yaw 0°), high angle looking down about 45°, full shot, head to toe fully inside the frame.
+Pose: covering her mouth with the scarf.
+Expression: shy smile 20%.
+Scene: a white hallway. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅表情</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: expression only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Moa (adult intern in her twenties, long ash-beige wavy hair, EXACTLY ONE white frilled headband and ONE white ribbon over her LEFT ear (viewer&#x27;s right side), amber eyes). Outfit: camel knit cardigan over a white blouse, brown below-the-knee skirt with a checked scarf.
+Camera: front view (yaw 0°), high angle looking down about 45°, full shot, head to toe fully inside the frame.
+Pose: covering her mouth with the scarf.
+Expression: huddling from the cold 25%.
+Scene: a white hallway. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div></details></div><div class="failcard" id="fit37"><h3>小春 · 靠墙抱臂 → 离开墙面，双手插兜</h3><div class="cam"><span>侧 10°</span><span>上下 -30°</span><span>全身</span><span>20代针织 + 牛仔裙 + 打底裤</span></div>
+<div style="background:#f4f8fc;border-left:4px solid var(--c-doc, #2b6cb0);padding:8px 12px;border-radius:6px;margin:8px 0"><b>本图的镜头角度</b><ul style="margin:4px 0 0 18px;padding:0"><li>左右转向：3/4 视角（左右转 10°）——脸宽按 cos 10° ≈ 0.98 倍缩小，正面与侧轮廓同时可见。<a href="02_yaw.html#s4">第2部 步骤4</a></li><li><b>上下：强仰拍（上下 -30°）——接近蚂蚁视角，腿与下巴会明显放大。确认是否在允许范围内。</b> ← 本部原理 <a href="03_pitch.html#s4">第3部 步骤4</a></li><li>景别：全景 — 从头到脚，衣服和姿势都清楚可见。<a href="04_shot.html#s3">第4部 第3步</a></li></ul></div><div class="gal"><figure class="art " data-img="f37_1"><img src="assets/img/f37_1.webp" alt="小春 试穿镜头1 — 20代针织 + 牛仔裙 + 打底裤，靠墙抱臂（表情 不耐烦 15%）" loading="lazy" decoding="async"><figcaption>镜头1 · 不耐烦 15%</figcaption></figure><figure class="art " data-img="f37_2a"><img src="assets/img/f37_2a.webp" alt="小春 试穿镜头2（仅姿势） — 同衣服·同相机，离开墙面，双手插兜" loading="lazy" decoding="async"><figcaption>第 2 张 仅姿势</figcaption></figure><figure class="art " data-img="f37_2"><img src="assets/img/f37_2.webp" alt="小春 试穿镜头2 — 同衣服·同相机，离开墙面，双手插兜（表情 漫不经心 10% → 轻笑）" loading="lazy" decoding="async"><figcaption>镜头2 · 漫不经心 10% → 轻笑</figcaption></figure></div><p class="hint">服装·构图调整：加长裙摆 · 打底裤</p>
+<details class="code" open><summary>生成这张照片的提示词（第 1 张 → 第 2 张姿势 → 第 2 张表情，在同一对话中依次进行）</summary>
+<p class="hint">参考图37的相机与姿势转换 · 附件：haru_anime_base.png、haru_sheet.png、ref_37.jpg</p>
+<div class="promptbox"><b>第 1 张</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Composition reference: the attached image ref_37.jpg. Copy ONLY its camera angle, framing, pose and lighting mood. Do NOT copy its character&#x27;s face, hair, outfit design, any text, names, halos or logos.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Haru (adult lab assistant in her twenties, long straight pink hair with navy streaks and EXACTLY ONE thick navy streak down the CENTER of the bangs, EXACTLY TWO round hair buns on top, small ahoge, big blue eyes). Outfit: a gray oversized knit sweater, denim skirt to the knee with black leggings and white sneakers.
+Camera: three-quarter view from her left side (yaw about 10°), low angle about 30° below eye level, full shot, head to toe fully inside the frame.
+Pose: leaning against the wall with arms crossed.
+Expression: pouting 15%.
+Scene: an orange brick wall with autumn leaves. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅姿势</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: pose only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Haru (adult lab assistant in her twenties, long straight pink hair with navy streaks and EXACTLY ONE thick navy streak down the CENTER of the bangs, EXACTLY TWO round hair buns on top, small ahoge, big blue eyes). Outfit: a gray oversized knit sweater, denim skirt to the knee with black leggings and white sneakers.
+Camera: three-quarter view from her left side (yaw about 10°), low angle about 30° below eye level, full shot, head to toe fully inside the frame.
+Pose: pushing off the wall, both hands in pockets.
+Expression: pouting 15%.
+Scene: an orange brick wall with autumn leaves. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅表情</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: expression only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Haru (adult lab assistant in her twenties, long straight pink hair with navy streaks and EXACTLY ONE thick navy streak down the CENTER of the bangs, EXACTLY TWO round hair buns on top, small ahoge, big blue eyes). Outfit: a gray oversized knit sweater, denim skirt to the knee with black leggings and white sneakers.
+Camera: three-quarter view from her left side (yaw about 10°), low angle about 30° below eye level, full shot, head to toe fully inside the frame.
+Pose: pushing off the wall, both hands in pockets.
+Expression: indifferent 10% turning into a smirk.
+Scene: an orange brick wall with autumn leaves. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div></details></div><div class="failcard" id="fit39"><h3>西娅 · 靠着沙发扶手伸手（第一人称视角）→ 坐在沙发上抱着抱枕</h3><div class="cam"><span>侧 0°</span><span>上下 35°</span><span>中景</span><span>10代学院风西装外套（校服风）</span></div>
+<div style="background:#f4f8fc;border-left:4px solid var(--c-doc, #2b6cb0);padding:8px 12px;border-radius:6px;margin:8px 0"><b>本图的镜头角度</b><ul style="margin:4px 0 0 18px;padding:0"><li>水平旋转：正面（侧转 0°）—— 脸的宽度完整可见，左右对称。<a href="02_yaw.html#s1">第 2 部分 步骤 1</a></li><li><b>上下：俯拍（上下 +35°）——头显得大，腿显得短，看起来小巧亲切。</b> ← 本部原理 <a href="03_pitch.html#s3">第3部 步骤3</a></li><li>景别：中景 — 同时说明是谁和穿了什么。<a href="04_shot.html#s2">第4部 第2步</a></li></ul></div><div class="gal"><figure class="art " data-img="f39_1"><img src="assets/img/f39_1.webp" alt="西娅 试穿镜头1 — 10代学院风西装外套（校服风），靠着沙发扶手伸手（第一人称视角）（表情 调皮微笑 20%）" loading="lazy" decoding="async"><figcaption>镜头1 · 调皮微笑 20%</figcaption></figure><figure class="art " data-img="f39_2a"><img src="assets/img/f39_2a.webp" alt="西娅 试穿镜头2（仅姿势） — 同衣服·同相机，坐在沙发上抱着抱枕" loading="lazy" decoding="async"><figcaption>第 2 张 仅姿势</figcaption></figure><figure class="art " data-img="f39_2"><img src="assets/img/f39_2.webp" alt="西娅 试穿镜头2 — 同衣服·同相机，坐在沙发上抱着抱枕（表情 闹别扭 20%）" loading="lazy" decoding="async"><figcaption>镜头2 · 闹别扭 20%</figcaption></figure></div><p class="hint">服装·构图调整：从床上爬行的姿势 → 靠在沙发上</p>
+<details class="code" open><summary>生成这张照片的提示词（第 1 张 → 第 2 张姿势 → 第 2 张表情，在同一对话中依次进行）</summary>
+<p class="hint">参考图39的相机与姿势转换 · 附件：sia_anime_base.png、sia_sheet.png、ref_39.jpg</p>
+<div class="promptbox"><b>第 1 张</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Composition reference: the attached image ref_39.jpg. Copy ONLY its camera angle, framing, pose and lighting mood. Do NOT copy its character&#x27;s face, hair, outfit design, any text, names, halos or logos.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Sia (adult intern in her twenties, long straight jet-black hair, NO hair accessories at all, gray eyes, small silver earrings). Outfit: a preppy navy blazer with a plaid bow and skirt.
+Camera: front view (yaw 0°), high angle looking down about 35°, medium shot (head to waist).
+Pose: leaning on the sofa armrest and reaching a hand toward the viewer.
+Expression: playful smile 20%.
+Scene: a living room with a sofa, first-person point of view. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅姿势</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: pose only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Sia (adult intern in her twenties, long straight jet-black hair, NO hair accessories at all, gray eyes, small silver earrings). Outfit: a preppy navy blazer with a plaid bow and skirt.
+Camera: front view (yaw 0°), high angle looking down about 35°, medium shot (head to waist).
+Pose: sitting on the sofa hugging a cushion.
+Expression: playful smile 20%.
+Scene: a living room with a sofa, first-person point of view. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅表情</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: expression only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Sia (adult intern in her twenties, long straight jet-black hair, NO hair accessories at all, gray eyes, small silver earrings). Outfit: a preppy navy blazer with a plaid bow and skirt.
+Camera: front view (yaw 0°), high angle looking down about 35°, medium shot (head to waist).
+Pose: sitting on the sofa hugging a cushion.
+Expression: sulking 20%.
+Scene: a living room with a sofa, first-person point of view. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div></details></div><div class="failcard" id="fit42"><h3>茉雅 · 走过公园（蚂蚁视角）→ 长凳上抬一只脚系鞋带</h3><div class="cam"><span>侧 10°</span><span>上下 -60°</span><span>全身</span><span>20代运动休闲（连帽 + 慢跑裤）</span></div>
+<div style="background:#f4f8fc;border-left:4px solid var(--c-doc, #2b6cb0);padding:8px 12px;border-radius:6px;margin:8px 0"><b>本图的镜头角度</b><ul style="margin:4px 0 0 18px;padding:0"><li>左右转向：3/4 视角（左右转 10°）——脸宽按 cos 10° ≈ 0.98 倍缩小，正面与侧轮廓同时可见。<a href="02_yaw.html#s4">第2部 步骤4</a></li><li><b>上下：强仰拍（上下 -60°）——接近蚂蚁视角，腿与下巴会明显放大。确认是否在允许范围内。</b> ← 本部原理 <a href="03_pitch.html#s4">第3部 步骤4</a></li><li>景别：全景 — 从头到脚，衣服和姿势都清楚可见。<a href="04_shot.html#s3">第4部 第3步</a></li></ul></div><div class="gal"><figure class="art " data-img="f42_1"><img src="assets/img/f42_1.webp" alt="茉雅 试穿镜头1 — 20代运动休闲（连帽 + 慢跑裤），走过公园（蚂蚁视角）（表情 兴奋 35%）" loading="lazy" decoding="async"><figcaption>镜头1 · 兴奋 35%</figcaption></figure><figure class="art " data-img="f42_2a"><img src="assets/img/f42_2a.webp" alt="茉雅 试穿镜头2（仅姿势） — 同衣服·同相机，长凳上抬一只脚系鞋带" loading="lazy" decoding="async"><figcaption>第 2 张 仅姿势</figcaption></figure><figure class="art " data-img="f42_2"><img src="assets/img/f42_2.webp" alt="茉雅 试穿镜头2 — 同衣服·同相机，长凳上抬一只脚系鞋带（表情 专注 15%）" loading="lazy" decoding="async"><figcaption>镜头2 · 专注 15%</figcaption></figure></div><p class="hint">服装·构图调整：短裤 → 慢跑裤</p>
+<details class="code" open><summary>生成这张照片的提示词（第 1 张 → 第 2 张姿势 → 第 2 张表情，在同一对话中依次进行）</summary>
+<p class="hint">参考图42的相机与姿势转换 · 附件：moa_anime_base.png、moa_sheet.png、ref_42.jpg</p>
+<div class="promptbox"><b>第 1 张</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Composition reference: the attached image ref_42.jpg. Copy ONLY its camera angle, framing, pose and lighting mood. Do NOT copy its character&#x27;s face, hair, outfit design, any text, names, halos or logos.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Moa (adult intern in her twenties, long ash-beige wavy hair, EXACTLY ONE white frilled headband and ONE white ribbon over her LEFT ear (viewer&#x27;s right side), amber eyes). Outfit: an athleisure look: gray hoodie, black jogger pants, white socks and pink sneakers.
+Camera: three-quarter view from her left side (yaw about 10°), worm&#x27;s-eye view from near the ground, about 60° below eye level, her face and eyes still clearly visible, full shot, head to toe fully inside the frame.
+Pose: walking toward the camera.
+Expression: excited 35%.
+Scene: an autumn park with a blue sky. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅姿势</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: pose only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Moa (adult intern in her twenties, long ash-beige wavy hair, EXACTLY ONE white frilled headband and ONE white ribbon over her LEFT ear (viewer&#x27;s right side), amber eyes). Outfit: an athleisure look: gray hoodie, black jogger pants, white socks and pink sneakers.
+Camera: three-quarter view from her left side (yaw about 10°), worm&#x27;s-eye view from near the ground, about 60° below eye level, her face and eyes still clearly visible, full shot, head to toe fully inside the frame.
+Pose: one foot on a bench tying her shoelace.
+Expression: excited 35%.
+Scene: an autumn park with a blue sky. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅表情</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: expression only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Moa (adult intern in her twenties, long ash-beige wavy hair, EXACTLY ONE white frilled headband and ONE white ribbon over her LEFT ear (viewer&#x27;s right side), amber eyes). Outfit: an athleisure look: gray hoodie, black jogger pants, white socks and pink sneakers.
+Camera: three-quarter view from her left side (yaw about 10°), worm&#x27;s-eye view from near the ground, about 60° below eye level, her face and eyes still clearly visible, full shot, head to toe fully inside the frame.
+Pose: one foot on a bench tying her shoelace.
+Expression: concentrating 15%.
+Scene: an autumn park with a blue sky. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div></details></div><div class="failcard" id="fit43"><h3>西娅 · 躺在地上双臂上举（俯拍）→ 从地上撑起上身坐起</h3><div class="cam"><span>侧 0°</span><span>上下 85°</span><span>中景</span><span>20代衬衫 + 马甲 + 西裤（校服风上衣）</span></div>
+<div style="background:#f4f8fc;border-left:4px solid var(--c-doc, #2b6cb0);padding:8px 12px;border-radius:6px;margin:8px 0"><b>本图的镜头角度</b><ul style="margin:4px 0 0 18px;padding:0"><li>水平旋转：正面（侧转 0°）—— 脸的宽度完整可见，左右对称。<a href="02_yaw.html#s1">第 2 部分 步骤 1</a></li><li><b>上下：俯拍（上下 +85°）——头显得大，腿显得短，看起来小巧亲切。</b> ← 本部原理 <a href="03_pitch.html#s3">第3部 步骤3</a></li><li>景别：中景 — 同时说明是谁和穿了什么。<a href="04_shot.html#s2">第4部 第2步</a></li></ul></div><div class="gal"><figure class="art " data-img="f43_1"><img src="assets/img/f43_1.webp" alt="西娅 试穿镜头1 — 20代衬衫 + 马甲 + 西裤（校服风上衣），躺在地上双臂上举（俯拍）（表情 舒适微笑 15%）" loading="lazy" decoding="async"><figcaption>镜头1 · 放松的微笑 15%</figcaption></figure><figure class="art " data-img="f43_2a"><img src="assets/img/f43_2a.webp" alt="西娅 试穿镜头2（仅姿势） — 同衣服·同相机，从地上撑起上身坐起" loading="lazy" decoding="async"><figcaption>第 2 张 仅姿势</figcaption></figure><figure class="art " data-img="f43_2"><img src="assets/img/f43_2.webp" alt="西娅 试穿镜头2 — 同衣服·同相机，从地上撑起上身坐起（表情 打哈欠 30%）" loading="lazy" decoding="async"><figcaption>镜头2 · 打哈欠 30%</figcaption></figure></div><p class="hint">服装·构图调整：书桌 → 地垫 · 裙子/吊袜带 → 西裤</p>
+<details class="code" open><summary>生成这张照片的提示词（第 1 张 → 第 2 张姿势 → 第 2 张表情，在同一对话中依次进行）</summary>
+<p class="hint">参考图43的相机与姿势转换 · 附件：sia_anime_base.png、sia_sheet.png、ref_43.jpg</p>
+<div class="promptbox"><b>第 1 张</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Composition reference: the attached image ref_43.jpg. Copy ONLY its camera angle, framing, pose and lighting mood. Do NOT copy its character&#x27;s face, hair, outfit design, any text, names, halos or logos.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Sia (adult intern in her twenties, long straight jet-black hair, NO hair accessories at all, gray eyes, small silver earrings). Outfit: a white shirt with a blue bow, gray knit vest and gray slacks.
+Camera: front view (yaw 0°), top-down view from directly above (pitch about +85°), medium shot (head to waist).
+Pose: lying on her back with both arms raised above her head.
+Expression: easy smile 15%.
+Scene: a light wooden floor with scattered papers, seen from directly above. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅姿势</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: pose only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Sia (adult intern in her twenties, long straight jet-black hair, NO hair accessories at all, gray eyes, small silver earrings). Outfit: a white shirt with a blue bow, gray knit vest and gray slacks.
+Camera: front view (yaw 0°), top-down view from directly above (pitch about +85°), medium shot (head to waist).
+Pose: sitting up from the floor.
+Expression: easy smile 15%.
+Scene: a light wooden floor with scattered papers, seen from directly above. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅表情</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: expression only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Sia (adult intern in her twenties, long straight jet-black hair, NO hair accessories at all, gray eyes, small silver earrings). Outfit: a white shirt with a blue bow, gray knit vest and gray slacks.
+Camera: front view (yaw 0°), top-down view from directly above (pitch about +85°), medium shot (head to waist).
+Pose: sitting up from the floor.
+Expression: yawning 30%.
+Scene: a light wooden floor with scattered papers, seen from directly above. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div></details></div><div class="failcard" id="fit45"><h3>茉雅 · 躺在花田里向上看 → 拿起一朵花闻（坐着）</h3><div class="cam"><span>侧 0°</span><span>上下 85°</span><span>特写</span><span>基础服装</span></div>
+<div style="background:#f4f8fc;border-left:4px solid var(--c-doc, #2b6cb0);padding:8px 12px;border-radius:6px;margin:8px 0"><b>本图的镜头角度</b><ul style="margin:4px 0 0 18px;padding:0"><li>水平旋转：正面（侧转 0°）—— 脸的宽度完整可见，左右对称。<a href="02_yaw.html#s1">第 2 部分 步骤 1</a></li><li><b>上下：俯拍（上下 +85°）——头显得大，腿显得短，看起来小巧亲切。</b> ← 本部原理 <a href="03_pitch.html#s3">第3部 步骤3</a></li><li>景别：特写——脸与表情占满画面。<a href="04_shot.html#s1">第4部 步骤1</a></li></ul></div><div class="gal"><figure class="art " data-img="f45_1"><img src="assets/img/f45_1.webp" alt="茉雅 试穿镜头1 — 基础服装，躺在花田里向上看（表情 发呆 10%）" loading="lazy" decoding="async"><figcaption>镜头1 · 发呆 10%</figcaption></figure><figure class="art " data-img="f45_2a"><img src="assets/img/f45_2a.webp" alt="茉雅 试穿镜头2（仅姿势） — 同衣服·同相机，拿起一朵花闻（坐着）" loading="lazy" decoding="async"><figcaption>第 2 张 仅姿势</figcaption></figure><figure class="art " data-img="f45_2"><img src="assets/img/f45_2.webp" alt="茉雅 试穿镜头2 — 同衣服·同相机，拿起一朵花闻（坐着）（表情 幸福 30% · 闭眼）" loading="lazy" decoding="async"><figcaption>镜头2 · 幸福 30% · 闭眼</figcaption></figure></div>
+<details class="code" open><summary>生成这张照片的提示词（第 1 张 → 第 2 张姿势 → 第 2 张表情，在同一对话中依次进行）</summary>
+<p class="hint">参考图45的相机与姿势转换 · 附件：moa_anime_base.png、moa_sheet.png、ref_45.jpg</p>
+<div class="promptbox"><b>第 1 张</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Composition reference: the attached image ref_45.jpg. Copy ONLY its camera angle, framing, pose and lighting mood. Do NOT copy its character&#x27;s face, hair, outfit design, any text, names, halos or logos.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Moa (adult intern in her twenties, long ash-beige wavy hair, EXACTLY ONE white frilled headband and ONE white ribbon over her LEFT ear (viewer&#x27;s right side), amber eyes). Outfit: camel knit cardigan over a white blouse, brown below-the-knee skirt.
+Camera: front view (yaw 0°), top-down view from directly above (pitch about +85°), close-up (head and shoulders).
+Pose: lying among the flowers looking up.
+Expression: dreamy face 10%.
+Scene: a bed of white flowers seen from above. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅姿势</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: pose only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Moa (adult intern in her twenties, long ash-beige wavy hair, EXACTLY ONE white frilled headband and ONE white ribbon over her LEFT ear (viewer&#x27;s right side), amber eyes). Outfit: camel knit cardigan over a white blouse, brown below-the-knee skirt.
+Camera: front view (yaw 0°), top-down view from directly above (pitch about +85°), close-up (head and shoulders).
+Pose: sitting up and smelling a single flower.
+Expression: dreamy face 10%.
+Scene: a bed of white flowers seen from above. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅表情</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: expression only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Moa (adult intern in her twenties, long ash-beige wavy hair, EXACTLY ONE white frilled headband and ONE white ribbon over her LEFT ear (viewer&#x27;s right side), amber eyes). Outfit: camel knit cardigan over a white blouse, brown below-the-knee skirt.
+Camera: front view (yaw 0°), top-down view from directly above (pitch about +85°), close-up (head and shoulders).
+Pose: sitting up and smelling a single flower.
+Expression: happy 30%, eyes closed.
+Scene: a bed of white flowers seen from above. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div></details></div><div class="failcard" id="fitt2"><h3>画师老师 · 抱臂站立（仰视）→ 放下手臂，伸出一只手引导</h3><div class="cam"><span>侧 0°</span><span>上下 -15°</span><span>半身</span><span>40代羊绒针织 + 中长百褶裙</span></div>
+<div style="background:#f4f8fc;border-left:4px solid var(--c-doc, #2b6cb0);padding:8px 12px;border-radius:6px;margin:8px 0"><b>本图的镜头角度</b><ul style="margin:4px 0 0 18px;padding:0"><li>水平旋转：正面（侧转 0°）—— 脸的宽度完整可见，左右对称。<a href="02_yaw.html#s1">第 2 部分 步骤 1</a></li><li><b>上下：仰视（上下 -15°）——近处的下巴与腿略放大，显得从容有气势。</b> ← 本部原理 <a href="03_pitch.html#s2">第3部 步骤2</a></li><li>景别：半身——同时说明是谁与穿了什么。<a href="04_shot.html#s2">第4部 步骤2</a></li></ul></div><div class="gal"><figure class="art " data-img="ft2_1"><img src="assets/img/ft2_1.webp" alt="画师老师 试穿镜头1 — 40代羊绒针织 + 中长百褶裙，抱臂站立（仰视）（表情 自信 20%）" loading="lazy" decoding="async"><figcaption>镜头1 · 自信 20%</figcaption></figure><figure class="art " data-img="ft2_2a"><img src="assets/img/ft2_2a.webp" alt="画师老师 试穿镜头2（仅姿势） — 同衣服·同相机，放下手臂，伸出一只手引导" loading="lazy" decoding="async"><figcaption>第 2 张 仅姿势</figcaption></figure><figure class="art " data-img="ft2_2"><img src="assets/img/ft2_2.webp" alt="画师老师 试穿镜头2 — 同衣服·同相机，放下手臂，伸出一只手引导（表情 欢迎 30%）" loading="lazy" decoding="async"><figcaption>镜头2 · 欢迎 30%</figcaption></figure></div>
+<details class="code" open><summary>生成这张照片的提示词（第 1 张 → 第 2 张姿势 → 第 2 张表情，在同一对话中依次进行）</summary>
+<p class="hint">未使用参考图，新绘制的40代版型镜头 · 附件：ref_teacher_sheet.png</p>
+<div class="promptbox"><b>第 1 张</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): the Drawing Teacher (woman in her late thirties, dark navy straight bob, a yellow pencil tucked behind her RIGHT ear (viewer&#x27;s left side), no glasses, calm confident face). Outfit: a soft gray cashmere knit and a navy midi pleated skirt, low heels.
+Camera: front view (yaw 0°), low angle about 15° below eye level, knee shot (head to just below the knees).
+Pose: standing with arms crossed.
+Expression: confident 20%.
+Scene: a bright gallery hall with white walls. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅姿势</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: pose only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): the Drawing Teacher (woman in her late thirties, dark navy straight bob, a yellow pencil tucked behind her RIGHT ear (viewer&#x27;s left side), no glasses, calm confident face). Outfit: a soft gray cashmere knit and a navy midi pleated skirt, low heels.
+Camera: front view (yaw 0°), low angle about 15° below eye level, knee shot (head to just below the knees).
+Pose: uncrossing her arms and gesturing forward with one open hand.
+Expression: confident 20%.
+Scene: a bright gallery hall with white walls. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div class="promptbox"><b>第 2 张 —— 仅表情</b><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Base image: the previous image in this conversation. Keep the same character(s), outfit, camera angle, framing, scene and light; change only what is listed under &#x27;Change&#x27;.
+Change: expression only.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): the Drawing Teacher (woman in her late thirties, dark navy straight bob, a yellow pencil tucked behind her RIGHT ear (viewer&#x27;s left side), no glasses, calm confident face). Outfit: a soft gray cashmere knit and a navy midi pleated skirt, low heels.
+Camera: front view (yaw 0°), low angle about 15° below eye level, knee shot (head to just below the knees).
+Pose: uncrossing her arms and gesturing forward with one open hand.
+Expression: welcoming 30%.
+Scene: a bright gallery hall with white walls. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div></details></div></details></div></section><section class="room" id="cross"><div class="wrap"><div class="roomno">第3部 · 休息一下</div><h2>几次可以，超过就是“越界了”</h2>
+<div class="cross"><p>导演果蝇的要求越来越多。茉雅接受到<b>第4次</b>。最后一次说“这次是最后一次哦”。再往后——不换姿势，而是换相机。</p>
+<div class="panel"><div class="ph"><b>请求次数记分板</b><small>场记 X2 在计数</small></div><div data-panel="cross" data-spec="{&quot;model&quot;: &quot;moa&quot;, &quot;who&quot;: &quot;fruitfly&quot;, &quot;reqs&quot;: [&quot;쪼그려 앉아 봐!&quot;, &quot;앞으로 숙여!&quot;, &quot;바닥에 누워! 위에서 찍게!&quot;, &quot;벽에 기대 팔짱!&quot;], &quot;line&quot;: &quot;위압감 내려고 다리를 카메라 위로 쭉 뻗어 내리찍어!&quot;, &quot;scold&quot;: &quot;감독님, 선 넘었어요! 네 번까지는 다 했어요. 다리를 카메라 위로 뻗으면 넘어지고, 옷도 안 보여요.&quot;, &quot;fix&quot;: &quot;모아는 바로 서고 카메라만 바닥 쪽으로, 위아래 −15°. 위압감은 카메라 높이로 낸다.&quot;, &quot;imgs&quot;: [&quot;cr03_1&quot;, &quot;cr03_2&quot;, &quot;cr03_3&quot;, &quot;cr03_4&quot;, &quot;cr03_ng&quot;, &quot;cr03_fix&quot;], &quot;have&quot;: [true, true, true, true, true, true], &quot;pen&quot;: [&quot;버티는 무릎이 꺾여 균형이 무너짐&quot;, &quot;위압감은 다리를 뻗는 포즈가 아니라 카메라 높이로 냄&quot;], &quot;marks&quot;: [{&quot;t&quot;: &quot;o&quot;, &quot;x&quot;: 53, &quot;y&quot;: 112, &quot;r&quot;: 10}, {&quot;t&quot;: &quot;a&quot;, &quot;x&quot;: 35, &quot;y&quot;: 128, &quot;x2&quot;: 20, &quot;y2&quot;: 132}], &quot;real&quot;: &quot;한 다리를 바닥 카메라 쪽으로 뻗다 균형을 잃은 모습이 그대로 나왔습니다(재현됨).&quot;, &quot;pre&quot;: &quot;assets/img/&quot;}"></div><div class="ctrl"></div><div class="readout" aria-live="polite"></div></div></div>
+<figure class="art " data-img="x_cross_03"><img src="assets/img/x_cross_03.webp" alt="第3部 越界了 场景 — 超过要求次数时，模特阻止的喜剧镜头" loading="lazy" decoding="async"><figcaption>越界了 —— 阻止的那一刻</figcaption></figure>
+</div></section><section class="room" id="make"><div class="wrap"><div class="roomno">第3部 · 亲手制作</div><h2>用提示词亲手做一做</h2>
+<div class="box"><p>用生成式 AI（Genspark 等）亲自验证本部学到的原理。<b>A</b>是生成本页图片的提示词（图片已放入，就用生成该图的那段文字原样），<b>B</b>是去掉或改动一个原理的对比提示词。</p>
+<ol style="margin:6px 0 0;padding-left:20px"><li>打开新对话，把下面“附件”里列出的参考图上传。</li><li>粘贴 A 生成图片，并用核对表检查结果。</li><li>B 接在<b>同一对话</b>之后（“Same image. Change only: …”）。如果构图晃动，就加上“keep the same framing”；如果差异不明显，就附上 A 的图片，在新对话中重新尝试。</li><li>每次结果都会不同。核对表都对上，就算成功。</li></ol>
+<p class="hint" style="margin-top:8px">下载参考图：<a href="assets/refs/haru_anime_base.png" download>haru_anime_base</a> · <a href="assets/refs/sia_anime_base.png" download>sia_anime_base</a> · <a href="assets/refs/moa_anime_base.png" download>moa_anime_base</a> · <a href="assets/refs/ref_teacher_sheet.png" download>ref_teacher_sheet</a> · <a href="assets/refs/haru_sheet.png" download>haru_sheet</a> · <a href="assets/refs/sia_sheet.png" download>sia_sheet</a> · <a href="assets/refs/moa_sheet.png" download>moa_sheet</a> · <a href="assets/refs/doctor_sheet.png" download>doctor_sheet</a> · <a href="assets/refs/fruitfly_sprites_6.png" download>fruitfly_sprites_6</a> · <a href="assets/refs/jupanbot_ref_genspark_v0.png" download>jupanbot_ref_genspark_v0</a></p></div><div class="failcard" id="make1"><h3>练习1 · 仰拍角度</h3><p>对比 −30° 仰拍 A 与减至 −15° 的 B。</p>
+<div class="pair"><div class="promptbox"><b>A —— 生成本页图片的提示词</b><p class="hint">附件：moa_anime_base.png、moa_sheet.png</p><pre>Same character, same outfit, same pose, same light and the same plaza as the previous image. Change only: camera — three-quarter view from her left side (yaw about 20°), low angle about 30° below eye level, full shot, head to toe fully inside the frame. She keeps standing straight; only the camera height changes. Adult proportions.</pre><button type="button" class="btn copy">复制</button></div>
+<div><figure class="art " data-img="cmp_moa_m30"><img src="assets/img/cmp_moa_m30.webp" alt="茉雅 上下仰拍 −30° —— 同位置、同衣服，只改相机高度" loading="lazy" decoding="async"><figcaption>A 结果 —— 用 Genspark 生成的图片</figcaption></figure></div></div>
+<div class="pair"><div class="promptbox"><b>B — 减小角度：−15°</b><p class="hint">附上 A 结果（cmp_moa_m30.webp），并在同一对话中</p><pre>Same image. Change only: camera — low angle about 15° below her eye level (instead of 30°), keep the same framing.</pre><button type="button" class="btn copy">复制</button></div><div><figure class="art " data-img="m3_1b"><img src="assets/img/m3_1b.webp" alt="茉雅 —— 同一场景，仰拍减至 15° 的画面" loading="lazy" decoding="async"><figcaption>B 结果</figcaption></figure></div></div>
+<h4>在结果中检查什么</h4><ol><li>A 中下巴和腿是否变大了？ <a href="#s2">查看原理</a></li><li>B 中脸是否没那么沉重？ <a href="#s2">查看原理</a></li><li>两张图中蝴蝶结是否都在左耳（观者右侧）？</li></ol></div><div class="failcard" id="make2"><h3>练习2 · 蚂蚁视角的允许范围</h3><p>对比贴近地面仰视的 A 与抬高 45°、拉远的 B。</p>
+<div class="pair"><div class="promptbox"><b>A —— 生成本页图片的提示词</b><p class="hint">附件：moa_anime_base.png、moa_sheet.png、ref_42.jpg</p><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions (about 7 heads tall).
+Match the attached character reference images exactly (face, hair, colors, fixed accessories). Everyone is an adult.
+Composition reference: the attached image ref_42.jpg. Copy ONLY its camera angle, framing, pose and lighting mood. Do NOT copy its character&#x27;s face, hair, outfit design, any text, names, halos or logos.
+Fitting-model photo shoot (anime style) for an online fashion store.
+Character(s): Moa (adult intern in her twenties, long ash-beige wavy hair, EXACTLY ONE white frilled headband and ONE white ribbon over her LEFT ear (viewer&#x27;s right side), amber eyes). Outfit: an athleisure look: gray hoodie, black jogger pants, white socks and pink sneakers.
+Camera: three-quarter view from her left side (yaw about 10°), worm&#x27;s-eye view from near the ground, about 60° below eye level, her face and eyes still clearly visible, full shot, head to toe fully inside the frame.
+Pose: walking toward the camera.
+Expression: excited 35%.
+Scene: an autumn park with a blue sky. Light: 5500K neutral daylight, key-to-fill ratio 1:1.5 unless the scene says otherwise.
+Content rating: below adult content; no nudity, no sexual content, no lingerie, no see-through clothing, no camera angle looking up a skirt; modest fitting-model photo. Adult proportions, not childlike; preppy outfits are worn as adult fashion (no school setting, no school name, no school bag logo). No text, no letters, no numbers, no logos, no watermark. Correct hands with five fingers. Not resembling any real person or any existing anime/game character.</pre><button type="button" class="btn copy">复制</button></div>
+<div><figure class="art " data-img="f42_1"><img src="assets/img/f42_1.webp" alt="茉雅 试穿镜头1 — 20代运动休闲（连帽 + 慢跑裤），走过公园（蚂蚁视角）（表情 兴奋 35%）" loading="lazy" decoding="async"><figcaption>A 结果 —— 用 Genspark 生成的图片</figcaption></figure></div></div>
+<div class="pair"><div class="promptbox"><b>B — 回到允许范围内</b><p class="hint">附上 A 结果（f42_1.webp），并在同一对话中</p><pre>Same image. Change only: camera — low angle about 45° from near the ground, 4 m away; her face and eyes clearly visible.</pre><button type="button" class="btn copy">复制</button></div><div><figure class="art " data-img="m3_2b"><img src="assets/img/m3_2b.webp" alt="茉雅 —— 相机抬高 45°、拉远到 4m 的画面" loading="lazy" decoding="async"><figcaption>B 结果</figcaption></figure></div></div>
+<h4>在结果中检查什么</h4><ol><li>A 中 脚÷头 是否超过 2 倍？ <a href="#s4">查看原理</a></li><li>B 中脸和眼睛是否可见？ <a href="#s4">查看原理</a></li><li>服装（连帽·慢跑裤）是否保持不变？</li></ol></div><p style="background:#fff7ec;border-left:4px solid var(--orange);padding:8px 12px;border-radius:6px">实际结果：还没有收到图片。A·B 图片到达后，每个实习都并排放置，记录实际变化了什么（或没有变化什么）。</p></div></section><section class="room" id="judge"><div class="wrap"><div class="roomno">场记评分</div><h2>第3部评价 —— 是用姿势放大，还是用相机放大？</h2>
+<div class="talk"><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="导演果蝇" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">导演果蝇</b>算盘宝用姿势，博士用相机高度，做出了压迫感与可爱感。</div></div><div class="line"><img src="assets/chars/x1_e13.webp" alt="场记 X1" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-x)">助理X1</b>光线、记录、连续性各满分10分。</div></div></div>
+<div class="judge"><h4>场记 X1（光线）·X2（记录）·X3（连续性）评分</h4>
+<div class="score"><span></span><b>算盘宝</b><b>博士</b><span>光（下巴下方阴影是否沉重）</span><span class="bar" title="算盘宝 4"><i style="width:40%"></i></span><span class="bar" title="博士 8"><i style="width:80%;background:var(--teal)"></i></span><span>记录（是否写下角度）</span><span class="bar" title="算盘宝 2"><i style="width:20%"></i></span><span class="bar" title="博士 9"><i style="width:90%;background:var(--teal)"></i></span><span>连续性（是否仍是同一个茉雅）</span><span class="bar" title="算盘宝 4"><i style="width:40%"></i></span><span class="bar" title="博士 8"><i style="width:80%;background:var(--teal)"></i></span></div>
+<div class="tbl" style="margin-top:10px"><table><thead><tr><th>项目</th><th>算盘宝</th><th>博士</th></tr></thead><tbody><tr><td>光（下巴下方阴影是否沉重）</td><td>4</td><td>8</td></tr><tr><td>记录（角度是否写明）</td><td>2</td><td>9</td></tr><tr><td>连续性（是否仍是同一个茉雅）</td><td>4</td><td>8</td></tr><tr><th>合计</th><th>10</th><th>25</th></tr></tbody></table></div>
+<div class="talk"><div class="line"><img src="assets/chars/x1_e09.webp" alt="场记 X1" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-x)">助理X1</b>−15° 的画面下巴下方明亮，不沉重。</div></div><div class="line"><img src="assets/chars/x2_e16.webp" alt="场记 X2" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-x)">助理X2</b>−15°、0°、+30° 都已记录在场记板上。</div></div><div class="line"><img src="assets/chars/x3_e04.webp" alt="场记 X3" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-x)">助理X3</b>蚂蚁视角画面中蝴蝶结仍在左侧。</div></div></div><div class="talk"><div class="line r"><img src="assets/chars/teacher_e01.webp" alt="作画老师" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-teach)">画师老师</b>画师老师点评 —— 俯拍画面可爱，但没有显得太小，在30°停下是好判断。</div></div></div></div>
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e19.webp" alt="摄影师博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">摄影师博士</b>博士 25 : 算盘宝 10。大小与力度靠相机高度。</div></div><div class="line"><img src="assets/chars/jupanbot_e20.webp" alt="摄影师算盘宝" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">摄影师算盘宝</b>我应该趴到地上去的……</div></div></div>
+<p class="hint">分数是故事中的示例，并非实际评价画面所得。</p>
+</div></section>
+<section id="sum"><div class="wrap"><h2>第3部 总结</h2>
+<div class="tbl"><table><thead><tr><th>主题</th><th>一句话</th><th>在工作中</th></tr></thead><tbody><tr><td>1级 视线高度</td><td>地平线 = 相机高度</td><td>相机高度 → 背景地平线</td></tr><tr><td>2级 仰拍</td><td>画面大小 ∝ 1 ÷ 距离，下巴 ÷ 额头 &gt; 1</td><td>约 15°，头略低</td></tr><tr><td>3级 俯拍</td><td>画面中人物比例缩小</td><td>30° 以内 + 注明成年年龄</td></tr><tr><td>4级 蚂蚁视角</td><td>脚 ÷ 头 ≤ 2 倍（示例标准）</td><td>先确认脸与眼睛是否可见</td></tr></tbody></table></div></div></section>
+<section id="outro"><div class="wrap"><h2>接下来</h2><div class="talk"><div class="line"><img src="assets/chars/doctor_e08.webp" alt="摄影师博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">摄影师博士</b>角度定好了。接下来决定拍多近，即距离。</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="导演果蝇" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">导演果蝇</b>从自拍到远景，共九种。</div></div><div class="line r"><img src="assets/chars/haru_e15.webp" alt="晓露" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-asst)">西娅</b>又轮到我了！我们进入第4部。</div></div></div>
+<div class="next"><a href="02_yaw.html">← 第2部 左右转向</a><a href="04_shot.html">第4部 距离：9种景别 →</a></div></div></section>
+<section id="kg"><div class="wrap"><h2>知识索引 —— 在本页查找词语</h2>
+<p class="muted">汇集了本页出现的概念、方法、比喻与用途。可搜索，并通过“查看说明”返回正文。</p><div id="kg-mount"></div></div></section>
+<section id="export"><div class="wrap"><h2>下载本体·文献包</h2>
+<p class="muted">将知识索引连同出处下载为文件。文献管理用 BibTeX·RIS，本体编辑用 Turtle，图谱工具用 CSV，合并多页用 kg.json。</p><div id="export-mount"></div></div></section>
+<script type="application/json" id="kg-raw">{"version": "1.3", "page": "03_pitch", "series": "구조 먼저 그리기 연구실 15 · 카메라 앵글 편", "nodes": [{"id": "lab:concept/eye-level", "type": "Concept", "label": {"ko": "눈높이와 지평선", "en": "Eye level and horizon", "zh": "视线高度与地平线"}, "page": "03_pitch.html", "anchor": "#s1", "definition": {"ko": "카메라 높이에 지평선이 지난다", "zh": "相机高度所在处即为地平线"}, "source": "lab:work/structure_first_drawing_15"}, {"id": "lab:method/low-angle", "type": "Method", "label": {"ko": "로우 앵글의 몸 변형", "en": "Low-angle distortion", "zh": "仰拍的身体变形"}, "page": "03_pitch.html", "anchor": "#s2", "definition": {"ko": "화면 크기 ∝ 1 ÷ 거리, 턱이 이마보다 커진다", "zh": "画面大小 ∝ 1 ÷ 距离，下巴比额头大"}, "source": "lab:work/structure_first_drawing_15"}, {"id": "lab:concept/high-angle", "type": "Concept", "label": {"ko": "하이 앵글의 위축", "en": "High-angle shrink", "zh": "俯拍的收缩感"}, "page": "03_pitch.html", "anchor": "#s3", "definition": {"ko": "머리는 크고 다리는 짧게, 작고 연약해 보인다", "zh": "头大腿短，显得小而柔弱"}, "source": "lab:work/structure_first_drawing_15"}, {"id": "lab:method/worm-limit", "type": "Method", "label": {"ko": "웜즈아이와 허용 범위", "en": "Worm's-eye limit", "zh": "蚂蚁视角与允许范围"}, "page": "03_pitch.html", "anchor": "#s4", "definition": {"ko": "변형 허용 범위를 숫자로 정한다", "zh": "用数字确定变形允许范围"}, "source": "lab:work/structure_first_drawing_15"}], "edges": [{"s": "lab:concept/eye-level", "p": "motivates", "o": "lab:method/low-angle"}, {"s": "lab:method/low-angle", "p": "motivates", "o": "lab:concept/high-angle"}, {"s": "lab:concept/high-angle", "p": "motivates", "o": "lab:method/worm-limit"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/"}, "@graph": [{"@id": "urn:lab:concept/eye-level", "@type": "Concept", "skos:prefLabel": [{"@value": "눈높이와 지평선", "@language": "ko"}, {"@value": "Eye level and horizon", "@language": "en"}], "skos:definition": "카메라 높이에 지평선이 지난다", "schema:url": "https://adminmrobo.github.io/drawing_lab_15/03_pitch.html#s1"}, {"@id": "urn:lab:method/low-angle", "@type": "Method", "skos:prefLabel": [{"@value": "로우 앵글의 몸 변형", "@language": "ko"}, {"@value": "Low-angle distortion", "@language": "en"}], "skos:definition": "화면 크기 ∝ 1 ÷ 거리, 턱이 이마보다 커진다", "schema:url": "https://adminmrobo.github.io/drawing_lab_15/03_pitch.html#s2"}, {"@id": "urn:lab:concept/high-angle", "@type": "Concept", "skos:prefLabel": [{"@value": "하이 앵글의 위축", "@language": "ko"}, {"@value": "High-angle shrink", "@language": "en"}], "skos:definition": "머리는 크고 다리는 짧게, 작고 연약해 보인다", "schema:url": "https://adminmrobo.github.io/drawing_lab_15/03_pitch.html#s3"}, {"@id": "urn:lab:method/worm-limit", "@type": "Method", "skos:prefLabel": [{"@value": "웜즈아이와 허용 범위", "@language": "ko"}, {"@value": "Worm's-eye limit", "@language": "en"}], "skos:definition": "변형 허용 범위를 숫자로 정한다", "schema:url": "https://adminmrobo.github.io/drawing_lab_15/03_pitch.html#s4"}]}</script>
+<script type="application/json" id="refs-csl">[{"id": "manuscript", "title": "프롬프트 엔지니어링 도서 원고(교열 01판) — 7장 캐릭터 디자인을 위한 프롬프트(7.1~7.7)", "author": "원고(교열 01판)", "year": 2026, "note": "미출간 원고. 캐릭터 디자인 부분만 가져와 예제 프롬프트는 원문 그대로 인용하고, 연구실 버전과 실험을 덧붙였다. 창업 분석·로고·음악·영상 부분은 쓰지 않았다."}, {"id": "mascelli_1965", "title": "The Five C's of Cinematography", "author": "Joseph V. Mascelli", "year": 1965, "note": "Cine/Grafic — 카메라 앵글·샷 크기·화면 구성의 기본 용어"}, {"id": "katz_1991", "title": "Film Directing Shot by Shot", "author": "Steven D. Katz", "year": 1991, "note": "Michael Wiese — 샷 타입과 오버더숄더·시선 방향"}, {"id": "hecht_2017", "title": "Optics (5th ed.)", "author": "Eugene Hecht", "year": 2017, "note": "Pearson — 원근의 크기 비(1 ÷ 거리), 화각"}, {"id": "brown_2016", "title": "Motion Picture and Video Lighting (3rd ed.)", "author": "Blain Brown", "year": 2016, "note": "Routledge — 키·필 조명비와 색온도"}, {"id": "ekman_1978", "title": "Facial Action Coding System", "author": "Paul Ekman, Wallace V. Friesen", "year": 1978, "note": "Consulting Psychologists Press — 표정을 부위별 움직임의 조합으로 보는 방식"}, {"id": "williams_2001", "title": "The Animator's Survival Kit", "author": "Richard Williams", "year": 2001, "note": "Faber & Faber — 키 포즈와 사이 그림, 동작 밑그림"}, {"id": "rombach_2022_ldm", "title": "High-Resolution Image Synthesis with Latent Diffusion Models", "author": "Robin Rombach et al.", "year": 2022, "note": "CVPR 2022. arXiv:2112.10752 — 글 지시로 그림을 만드는 확산 모델"}, {"id": "json_schema", "title": "JSON Schema Specification (2020-12)", "author": "JSON Schema Org", "year": 2020, "note": "https://json-schema.org — 사양서 규칙서"}, {"id": "prev_14", "title": "구조 먼저 그리기 연구실 14 · 몸 부품 편", "author": "안상선", "year": 2026, "note": "렌즈와 구도(화각·삼분할)를 다룬 편. https://adminmrobo.github.io/drawing_lab_14/"}, {"id": "prev_12", "title": "구조 먼저 그리기 연구실 12 · 작화선생 교실", "author": "안상선", "year": 2026, "note": "작화선생이 처음 모델로 선 편. https://adminmrobo.github.io/drawing_lab_12/"}, {"id": "prev_cloth", "title": "구조 먼저 그리기 연구실 01 · 옷장 편", "author": "안상선", "year": 2026, "note": "옷 주름·피팅의 깊은 원리. https://adminmrobo.github.io/structure_first_drawing_lab_01/"}]</script>
+<script type="application/json" id="page-meta">{"title": "03_pitch", "series": "先画结构 实验室 15 · 镜头角度篇", "creator": [{"name": "안상선", "role": "author", "affiliation": "(주)M-Robo"}], "date": "2026-12-13", "version": "v1.0", "license": "캐릭터·그림 무단 사용 금지", "series_ko": "구조 먼저 그리기 연구실 15 · 카메라 앵글 편", "language": ["zh"], "translationOf": "03_pitch.html"}</script>
+<footer><div class="wrap">
+<h3>出处·参考</h3>
+<div class="tbl"><table><thead><tr><th>#</th><th>资料</th><th>用在哪里</th></tr></thead><tbody><tr><td>[1]</td><td>原稿（校对第 01 版）(2026)。提示词工程图书原稿（校对第 01 版）—— 第 7 章 角色设计的提示词（7.1~7.7）</td><td>未出版的原稿。只取角色设计部分，示例提示词按原文引用，并补充了实验室版本与实验。未使用创业分析、logo、音乐、视频部分。</td></tr><tr><td>[2]</td><td>Joseph V. Mascelli (1965). The Five C&#x27;s of Cinematography</td><td>Cine/Grafic —— 镜头角度、景别与画面构成的基本术语</td></tr><tr><td>[3]</td><td>Steven D. Katz (1991). Film Directing Shot by Shot</td><td>Michael Wiese —— 景别类型与过肩构图、视线方向</td></tr><tr><td>[4]</td><td>Eugene Hecht (2017). Optics (5th ed.)</td><td>Pearson —— 透视的大小比（1 ÷ 距离）、视角</td></tr><tr><td>[5]</td><td>Blain Brown (2016). Motion Picture and Video Lighting (3rd ed.)</td><td>Routledge —— 主光与补光比及色温</td></tr><tr><td>[6]</td><td>Paul Ekman, Wallace V. Friesen (1978). Facial Action Coding System</td><td>Consulting Psychologists Press —— 将表情看作各部位运动组合的方式</td></tr><tr><td>[7]</td><td>Richard Williams (2001). The Animator&#x27;s Survival Kit</td><td>Faber &amp; Faber —— 关键姿势与中间画、动作草稿</td></tr><tr><td>[8]</td><td>Robin Rombach et al. (2022). High-Resolution Image Synthesis with Latent Diffusion Models</td><td>CVPR 2022. arXiv:2112.10752 —— 通过文字指令生成图像的扩散模型</td></tr><tr><td>[9]</td><td>JSON Schema Org (2020). JSON Schema Specification (2020-12)</td><td>https://json-schema.org —— 规格说明书的规则</td></tr><tr><td>[10]</td><td>安尚宣 (2026). 先画结构 实验室 14 · 身体部件篇</td><td>涉及镜头与构图（视角、三分法）的篇章。https://adminmrobo.github.io/drawing_lab_14/</td></tr><tr><td>[11]</td><td>安尚宣 (2026). 先画结构 实验室 12 · 作画老师教室</td><td>作画老师第一次以模特为例画线的篇章。https://adminmrobo.github.io/drawing_lab_12/</td></tr><tr><td>[12]</td><td>安尚宣 (2026). 先画结构 实验室 01 · 衣柜篇</td><td>衣服褶皱与贴合的深层原理。https://adminmrobo.github.io/structure_first_drawing_lab_01/</td></tr></tbody></table></div>
+<h3>示例数值与说明用数字</h3>
+<p>竖向视角 35°（实验中为 30~60°），身高 1.62m · 头高 0.23m 的人体模型，固定值正确的概率（0.8·0.95），侧边信息 sin 与正面、侧面信息之和，下巴 ÷ 额头、脚 ÷ 头的比例与“2 倍”容许标准，区分全身与远景的 40%，过肩的肩部比例（20~35%）与倾斜角（10~20°），直接性 cos，视线一侧留白 55%，各色温对应的氛围，各景别的光比上限（1:2·1:3·1:4），表情强度 % 与角度修正（0.3 × 角），R-T-S-C 一致性分数，每秒 12 帧，被读作成人的分数，评审团分数，均为用于说明原理的示例数值。实际相机、工具和画风各不相同。</p>
+<p>登场人物均为成年人（小晗、西娅、茉雅为 20 多岁，作画老师为 30 岁后半，博士为成年男性）。学院风（preppy）服装按当下流行的成人穿搭处理，请求文本中同样注明成年年龄。激烈姿势指对身体有负担的姿态，并非性感的表现。画面尺度遵循本项目的统一尺度标准（未满 19 岁不得涉及成人内容），露骨的参考图已修改服装。不生成与其他作品角色相似的画面。</p>
+<p>角色名称、设定与画面未经著作权人安尚宣许可不得使用。角色画：<a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>。</p>
+<p>撰文 · 安尚善（M-Robo 公司 CEO） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a> · 2026-12-13 · v1.0</p>
+<p><a href="index.html">目录</a> · <a href="01_six_parts.html">第 1 部分</a> · <a href="02_yaw.html">第 2 部分</a> · <a href="03_pitch.html">第 3 部分</a> · <a href="04_shot.html">第 4 部分</a> · <a href="05_gaze_light.html">第 5 部分</a> · <a href="06_expression.html">第 6 部分</a> · <a href="07_motion.html">第 7 部分</a> · <a href="08_shot_sheet.html">第 8 部分</a> · <a href="09_failure_lab.html">第 9 部分</a> · <a href="practice/index.html">第 10 部分 实战练习场</a> · <a href="https://github.com/adminmrobo/drawing_lab_15">仓库</a></p>
+</div></footer>
+<script src="assets/panels.js"></script>
+</body></html>

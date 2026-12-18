@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "drawing_lab_15_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>先画结构 实验室15 · 摄影机角度篇 第10部分 — 实战练习场</title>
+<meta name="description" content="在拍摄片场（用机位数值对准目标镜头）、镜头辨别台（看画面猜镜头名）、镜头句子工坊（组装机位·视线·光线·表情句子）、诊断台（猜失败原因）四处，一起练习第1~9部分。">
+<meta property="og:type" content="article"><meta property="og:title" content="先画结构 实验室15 · 摄影机角度篇 第10部分 — 实战练习场"><meta property="og:description" content="在拍摄片场（用机位数值对准目标镜头）、镜头辨别台（看画面猜镜头名）、镜头句子工坊（组装机位·视线·光线·表情句子）、诊断台（猜失败原因）四处，一起练习第1~9部分。">
+<meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_15/assets/og/og_10.jpg"><meta property="og:url" content="https://adminmrobo.github.io/drawing_lab_15/practice/index.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Ahn Sangsun">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/lab.css">
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body data-root="../">
+<div id="prog"></div>
+<nav class="top"><div class="row"><a class="logo" href="../index.html">先画结构 <i>· 摄影机角度篇</i></a><div class="links"><a href="#set">拍摄片场</a><a href="#guess">镜头辨别台</a><a href="#workshop">镜头句子工坊</a><a href="#desk">诊断台</a><a href="#wrap">结语</a></div></div></nav>
+<div class="cover"><div class="frame" data-img="cover_10"><img class="art" src="../assets/img/cover_10.webp" alt="拍摄片场 · 实战练习场" width="1600" height="900" fetchpriority="high" decoding="async"></div></div>
+<header class="hero"><div class="wrap"><span class="kicker">第10部分 · 最后一章</span><h1>实战练习场</h1>
+<p class="lead">亲自操作四张拍摄台。<span style="color:var(--green)">绿色操作板</span>是给定的目标，<span style="color:var(--blue)">蓝色操作板</span>是我的决定。任务必须亲自操作才会判定。</p>
+<p class="byline">撰文 · 安尚善（M-Robo 公司 CEO） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a> · 2026-12-13 · v1.0</p></div></header>
+<section id="practice"><div class="wrap">
+<div class="tabs" role="tablist"><button type="button" data-t="set">拍摄片场</button><button type="button" data-t="guess">镜头辨别台</button><button type="button" data-t="workshop">镜头句子工坊</button><button type="button" data-t="desk">诊断台</button></div>
+<div class="scene" id="set"><h2>拍摄片场 — 用机位数值对准目标镜头</h2><div class="box"><b>情境</b> — 导演果蝇给出目标镜头。移动水平旋转·上下·距离，使目标条件全部达成。左边是摄影机画面，右边是从上方看的机位和从侧面看的机位高度。</div>
+<div class="panel"><div class="ph"><b>操作板</b><small>绿色 = 目标 · 蓝色 = 我的决定</small></div>
+<div class="ctrl ctl-env"><label>目标镜头 <select name="target"><option value="power">有压迫感的全景（茉雅）</option><option value="friendly">亲切的3/4中景（Haru）</option><option value="profile">侧脸轮廓清晰的镜头（西娅）</option><option value="space">展示空间的远景（作画老师）</option></select></label></div><div class="ctrl ctl-me"><label>水平旋转（°） <input type="range" name="yaw" min="-180" max="180" step="5" value="0"></label><label>上下（°） <input type="range" name="pitch" min="-70" max="80" step="1" value="0"></label><label>距离（m） <input type="range" name="dist" min="0.6" max="12" step="0.1" value="2"></label></div>
+<div class="board" aria-live="polite"></div>
+<div class="pair"><div class="g1"></div><div class="g2"></div></div>
+<div class="talk"></div>
+<h4>任务</h4><ol class="missions"><li>对准“有压迫感的全景” — 仰拍10~25°，下巴不要显得沉重</li><li>对准“亲切的3/4中景”</li><li>四个目标各对准一次</li></ol></div>
+<p class="muted">回顾所学：<a href="../02_yaw.html#s1">第2部分 摄影机轨道</a> · <a href="../03_pitch.html#s2">第3部分 仰拍</a> · <a href="../04_shot.html#s1">第4部分 收纳的高度</a> · <a href="../04_shot.html#s3">第4部分 全景与远景</a></p></div>
+<div class="scene" id="guess"><h2>镜头辨别台 — 看画面猜镜头名</h2><div class="box"><b>情境</b> — 摄影机画面随机出现。选一个镜头名。按人物大小 → 地平线 → 脸的朝向 → 画面倾斜的顺序观察。</div>
+<div class="panel"><div class="ph"><b>操作板</b><small>绿色 = 目标 · 蓝色 = 我的决定</small></div>
+<div class="ctrl ctl-env"><span class="hint">环境：从九种摄影机设置中随机出现。</span></div><div class="ctrl ctl-me"><div class="gopts" style="width:100%"></div></div>
+<div class="board" aria-live="polite"></div>
+<div class="pair"><div class="g1"></div><div class="g2"></div></div>
+<div class="talk"></div>
+<h4>任务</h4><ol class="missions"><li>连续3次猜中</li><li>猜中6种以上镜头</li><li>不错猜5次</li></ol></div>
+<p class="muted">回顾所学：<a href="../02_yaw.html">第2部分 左右环绕</a> · <a href="../03_pitch.html">第3部分 上下移动</a> · <a href="../04_shot.html">第4部分 九种镜头</a></p></div>
+<div class="scene" id="workshop"><h2>镜头句子工坊 — 组装机位·视线·光线·表情句子</h2><div class="box"><b>情境</b> — 对照目标镜头，填入七个部件（水平旋转·上下·镜头·视线·光线·表情·人物和年龄）。互相冲突的部件（超出允许范围的角度、特写下的强灯光费用、用服装名称显得年轻、没有强度的smile）会弹出警告。</div>
+<div class="panel"><div class="ph"><b>操作板</b><small>绿色 = 目标 · 蓝色 = 我的决定</small></div>
+<div class="ctrl ctl-env"><label>目标镜头 <select name="goal"><option value="ad">商城代表镜头（茉雅，校服风西装外套）</option><option value="memo">回忆的镜头（西娅，针织衫）</option></select></label></div><div class="ctrl ctl-me"><div class="ow" style="width:100%"></div></div>
+<div class="board" aria-live="polite"></div>
+<div class="pair"><div class="g1"><div class="promptbox"><b>组装好的镜头句子</b><pre aria-live="polite"></pre><button type="button" class="btn copy">复制</button></div></div><div class="g2"></div></div>
+<div class="talk"></div>
+<h4>任务</h4><ol class="missions"><li>在无警告的情况下填满检查 7 / 7</li><li>“商城代表镜头”句子 — 3/4·视线高度·看向摄影机·5500K·微笑10~15%·成年</li><li>“回忆的镜头”句子 — 侧视·3200K·中景·微笑10%·成年</li></ol></div>
+<p class="muted">回顾所学：<a href="../01_six_parts.html#s4">第1部分 规范化</a> · <a href="../05_gaze_light.html">第5部分 视线与光线</a> · <a href="../06_expression.html#s2">第6部分 强度%</a> · <a href="../09_failure_lab.html#drift">第9部分 校服风与年龄</a></p></div>
+<div class="scene" id="desk"><h2>诊断台 — 猜出最先出错的那一行</h2><div class="box"><b>情境</b> — 摄影机画面失败的症状逐一出现。从诊断的五行中选出最先出错的那一行。① 机位数值 → ② 变形允许范围 → ③ 视线 → ④ 光线 → ⑤ 固定值。</div>
+<div class="panel"><div class="ph"><b>操作板</b><small>绿色 = 目标 · 蓝色 = 我的决定</small></div>
+<div class="ctrl ctl-env"><span class="hint">环境：症状随机出现。</span></div><div class="ctrl ctl-me"><div style="width:100%"><p class="sym" style="font-weight:600"></p><div class="opts deskopts"></div></div></div>
+<div class="board" aria-live="polite"></div>
+<div class="pair"><div class="g1"></div><div class="g2"></div></div>
+<div class="talk"></div>
+<h4>任务</h4><ol class="missions"><li>连续3次答对</li><li>8种症状各猜中一次</li><li>不错猜5次</li></ol></div>
+<p class="muted">回顾所学：<a href="../09_failure_lab.html#s1">第9部分 诊断顺序</a> · <a href="../09_failure_lab.html#fails">第9部分 八种失败</a></p></div>
+</div></section>
+<section id="wrap"><div class="wrap"><h2>结语 — 把四张台子合成一个</h2>
+<div class="box"><p>在拍摄片场对准的机位数值，会成为镜头句子工坊中①~③的部件。在镜头辨别台看到的地平线和人物大小，是从画面读取同一数值的练习。在诊断台猜错的原因，大多是前三处中缺失的某个部件。</p>
+<p><b>接着做真正的图</b> — ① 先确定我角色的基准全身（第1部分）。② 在镜头句子工坊为每个镜头组装句子，并在镜头表中逐行记录（第8部分）。③ 附上基准图，逐个镜头生成，用“Same image. Change only: …”逐个修改。④ 用诊断的五行检查生成图（第9部分）。⑤ 要求超出界限时，不换姿势而是移动摄影机。</p>
+<p class="hint">注意：本练习场的基准值（允许范围、判定方式）只是为展示原理的示例，实际工具和画风各不相同。</p></div>
+<div class="next"><a href="../09_failure_lab.html">← 第9部分 失败案例实验室</a><a href="../index.html">返回目录 →</a></div></div></section>
+<section id="kg"><div class="wrap"><h2>知识索引 —— 在本页查找词语</h2>
+<p class="muted">汇集了本页出现的概念、方法、比喻与用途。可搜索，并通过“查看说明”返回正文。</p><div id="kg-mount"></div></div></section>
+<section id="export"><div class="wrap"><h2>下载本体·文献包</h2>
+<p class="muted">将知识索引连同出处下载为文件。文献管理用 BibTeX·RIS，本体编辑用 Turtle，图谱工具用 CSV，合并多页用 kg.json。</p><div id="export-mount"></div></div></section>
+<script type="application/json" id="kg-raw">{"version": "1.3", "page": "practice_index", "series": "구조 먼저 그리기 연구실 15 · 카메라 앵글 편", "nodes": [{"id": "lab:application/practice", "type": "Application", "label": {"ko": "실전 연습장", "en": "Practice studio", "zh": "实战练习场"}, "page": "practice/index.html", "anchor": "#set", "definition": {"ko": "촬영 세트장·샷 감별대·샷 문장 공방·진단 데스크", "zh": "拍摄棚·镜头辨别台·镜头句子工坊·诊断台"}, "source": "lab:work/structure_first_drawing_15"}], "edges": []}</script>
+<script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/"}, "@graph": [{"@id": "urn:lab:application/practice", "@type": "Application", "skos:prefLabel": [{"@value": "실전 연습장", "@language": "ko"}, {"@value": "Practice studio", "@language": "en"}], "skos:definition": "촬영 세트장·샷 감별대·샷 문장 공방·진단 데스크", "schema:url": "https://adminmrobo.github.io/drawing_lab_15/practice/index.html#set"}]}</script>
+<script type="application/json" id="refs-csl">[{"id": "manuscript", "title": "프롬프트 엔지니어링 도서 원고(교열 01판) — 7장 캐릭터 디자인을 위한 프롬프트(7.1~7.7)", "author": "원고(교열 01판)", "year": 2026, "note": "미출간 원고. 캐릭터 디자인 부분만 가져와 예제 프롬프트는 원문 그대로 인용하고, 연구실 버전과 실험을 덧붙였다. 창업 분석·로고·음악·영상 부분은 쓰지 않았다."}, {"id": "mascelli_1965", "title": "The Five C's of Cinematography", "author": "Joseph V. Mascelli", "year": 1965, "note": "Cine/Grafic — 카메라 앵글·샷 크기·화면 구성의 기본 용어"}, {"id": "katz_1991", "title": "Film Directing Shot by Shot", "author": "Steven D. Katz", "year": 1991, "note": "Michael Wiese — 샷 타입과 오버더숄더·시선 방향"}, {"id": "hecht_2017", "title": "Optics (5th ed.)", "author": "Eugene Hecht", "year": 2017, "note": "Pearson — 원근의 크기 비(1 ÷ 거리), 화각"}, {"id": "brown_2016", "title": "Motion Picture and Video Lighting (3rd ed.)", "author": "Blain Brown", "year": 2016, "note": "Routledge — 키·필 조명비와 색온도"}, {"id": "ekman_1978", "title": "Facial Action Coding System", "author": "Paul Ekman, Wallace V. Friesen", "year": 1978, "note": "Consulting Psychologists Press — 표정을 부위별 움직임의 조합으로 보는 방식"}, {"id": "williams_2001", "title": "The Animator's Survival Kit", "author": "Richard Williams", "year": 2001, "note": "Faber & Faber — 키 포즈와 사이 그림, 동작 밑그림"}, {"id": "rombach_2022_ldm", "title": "High-Resolution Image Synthesis with Latent Diffusion Models", "author": "Robin Rombach et al.", "year": 2022, "note": "CVPR 2022. arXiv:2112.10752 — 글 지시로 그림을 만드는 확산 모델"}, {"id": "json_schema", "title": "JSON Schema Specification (2020-12)", "author": "JSON Schema Org", "year": 2020, "note": "https://json-schema.org — 사양서 규칙서"}, {"id": "prev_14", "title": "구조 먼저 그리기 연구실 14 · 몸 부품 편", "author": "안상선", "year": 2026, "note": "렌즈와 구도(화각·삼분할)를 다룬 편. https://adminmrobo.github.io/drawing_lab_14/"}, {"id": "prev_12", "title": "구조 먼저 그리기 연구실 12 · 작화선생 교실", "author": "안상선", "year": 2026, "note": "작화선생이 처음 모델로 선 편. https://adminmrobo.github.io/drawing_lab_12/"}, {"id": "prev_cloth", "title": "구조 먼저 그리기 연구실 01 · 옷장 편", "author": "안상선", "year": 2026, "note": "옷 주름·피팅의 깊은 원리. https://adminmrobo.github.io/structure_first_drawing_lab_01/"}]</script>
+<script type="application/json" id="page-meta">{"title": "practice_index", "series": "先画结构 实验室 15 · 镜头角度篇", "creator": [{"name": "안상선", "role": "author", "affiliation": "(주)M-Robo"}], "date": "2026-12-13", "version": "v1.0", "license": "캐릭터·그림 무단 사용 금지", "series_ko": "구조 먼저 그리기 연구실 15 · 카메라 앵글 편", "language": ["zh"], "translationOf": "index.html"}</script>
+<footer><div class="wrap">
+<h3>出处·参考</h3>
+<div class="tbl"><table><thead><tr><th>#</th><th>资料</th><th>用在哪里</th></tr></thead><tbody><tr><td>[1]</td><td>原稿（校对第 01 版）(2026)。提示词工程图书原稿（校对第 01 版）—— 第 7 章 角色设计的提示词（7.1~7.7）</td><td>未出版的原稿。只取角色设计部分，示例提示词按原文引用，并补充了实验室版本与实验。未使用创业分析、logo、音乐、视频部分。</td></tr><tr><td>[2]</td><td>Joseph V. Mascelli (1965). The Five C&#x27;s of Cinematography</td><td>Cine/Grafic —— 镜头角度、景别与画面构成的基本术语</td></tr><tr><td>[3]</td><td>Steven D. Katz (1991). Film Directing Shot by Shot</td><td>Michael Wiese —— 景别类型与过肩构图、视线方向</td></tr><tr><td>[4]</td><td>Eugene Hecht (2017). Optics (5th ed.)</td><td>Pearson —— 透视的大小比（1 ÷ 距离）、视角</td></tr><tr><td>[5]</td><td>Blain Brown (2016). Motion Picture and Video Lighting (3rd ed.)</td><td>Routledge —— 主光与补光比及色温</td></tr><tr><td>[6]</td><td>Paul Ekman, Wallace V. Friesen (1978). Facial Action Coding System</td><td>Consulting Psychologists Press —— 将表情看作各部位运动组合的方式</td></tr><tr><td>[7]</td><td>Richard Williams (2001). The Animator&#x27;s Survival Kit</td><td>Faber &amp; Faber —— 关键姿势与中间画、动作草稿</td></tr><tr><td>[8]</td><td>Robin Rombach et al. (2022). High-Resolution Image Synthesis with Latent Diffusion Models</td><td>CVPR 2022. arXiv:2112.10752 —— 通过文字指令生成图像的扩散模型</td></tr><tr><td>[9]</td><td>JSON Schema Org (2020). JSON Schema Specification (2020-12)</td><td>https://json-schema.org —— 规格说明书的规则</td></tr><tr><td>[10]</td><td>安尚宣 (2026). 先画结构 实验室 14 · 身体部件篇</td><td>涉及镜头与构图（视角、三分法）的篇章。https://adminmrobo.github.io/drawing_lab_14/</td></tr><tr><td>[11]</td><td>安尚宣 (2026). 先画结构 实验室 12 · 作画老师教室</td><td>作画老师第一次以模特为例画线的篇章。https://adminmrobo.github.io/drawing_lab_12/</td></tr><tr><td>[12]</td><td>安尚宣 (2026). 先画结构 实验室 01 · 衣柜篇</td><td>衣服褶皱与贴合的深层原理。https://adminmrobo.github.io/structure_first_drawing_lab_01/</td></tr></tbody></table></div>
+<h3>示例数值与说明用数字</h3>
+<p>竖向视角 35°（实验中为 30~60°），身高 1.62m · 头高 0.23m 的人体模型，固定值正确的概率（0.8·0.95），侧边信息 sin 与正面、侧面信息之和，下巴 ÷ 额头、脚 ÷ 头的比例与“2 倍”容许标准，区分全身与远景的 40%，过肩的肩部比例（20~35%）与倾斜角（10~20°），直接性 cos，视线一侧留白 55%，各色温对应的氛围，各景别的光比上限（1:2·1:3·1:4），表情强度 % 与角度修正（0.3 × 角），R-T-S-C 一致性分数，每秒 12 帧，被读作成人的分数，评审团分数，均为用于说明原理的示例数值。实际相机、工具和画风各不相同。</p>
+<p>登场人物均为成年人（小晗、西娅、茉雅为 20 多岁，作画老师为 30 岁后半，博士为成年男性）。学院风（preppy）服装按当下流行的成人穿搭处理，请求文本中同样注明成年年龄。激烈姿势指对身体有负担的姿态，并非性感的表现。画面尺度遵循本项目的统一尺度标准（未满 19 岁不得涉及成人内容），露骨的参考图已修改服装。不生成与其他作品角色相似的画面。</p>
+<p>角色名称、设定与画面未经著作权人安尚宣许可不得使用。角色画：<a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>。</p>
+<p>撰文 · 安尚善（M-Robo 公司 CEO） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a> · 2026-12-13 · v1.0</p>
+<p><a href="../index.html">目录</a> · <a href="../01_six_parts.html">第1部分</a> · <a href="../02_yaw.html">第2部分</a> · <a href="../03_pitch.html">第3部分</a> · <a href="../04_shot.html">第4部分</a> · <a href="../05_gaze_light.html">第5部分</a> · <a href="../06_expression.html">第6部分</a> · <a href="../07_motion.html">第7部分</a> · <a href="../08_shot_sheet.html">第8部分</a> · <a href="../09_failure_lab.html">第9部分</a> · <a href="../practice/index.html">第10部分 实战练习场</a> · <a href="https://github.com/adminmrobo/drawing_lab_15">仓库</a></p>
+</div></footer>
+<script src="../assets/panels.js"></script>
+</body></html>
