@@ -53,7 +53,7 @@
 
 프롬프트 엔지니어링 도서 원고(교열 01판) 가운데 캐릭터 디자인 부분만 가져왔습니다 — 7장(7.1~7.7)의 캐릭터 부분. 마스코트 기획(7.3.3)은 카메라 앵글 주제와 맞지 않아 쓰지 않았습니다. 예제 프롬프트는 원문 그대로 인용하고 연구실 버전을 덧붙였습니다. 5장·6장의 창업 분석·로고·마스코트·음악·영상 부분은 쓰지 않았습니다. 수식 모형과 숫자는 모두 설명용 예시값입니다.
 
-피팅 컷은 참고 그림 61장의 카메라 값·포즈·빛만 가져와 연구실 모델로 바꾼 것입니다(참고 그림 자체는 저장소에 넣지 않음). 피팅몰 의상은 10대~40대 타깃 라인으로 나눴고, 입는 모델은 모두 성인입니다(하루·시아·모아 20대, 작화선생 20대 후반). 교복풍 의상은 유행 패션으로 다루며 요청문에 성인 나이를 함께 적습니다. 그림 수위는 프로젝트 공통 수위 기준(19세 성인물 미만)을 따르고, 노출이 심한 참고 그림은 의상을 고쳐 썼습니다.
+피팅 컷은 참고 그림 61장의 카메라 값·포즈·빛만 가져와 연구실 모델로 바꾼 것입니다(참고 그림 자체는 저장소에 넣지 않음). 피팅몰 의상은 10대~40대 타깃 라인으로 나눴고, 입는 모델은 모두 성인입니다(하루·시아·모아 20대 초반, 작화선생 20대 후반). 교복풍 의상은 유행 패션으로 다루며 요청문에 성인 나이를 함께 적습니다. 그림 수위는 프로젝트 공통 수위 기준(19세 성인물 미만)을 따르고, 노출이 심한 참고 그림은 의상을 고쳐 썼습니다.
 
 ## 빌드와 점검
 
@@ -124,7 +124,7 @@ Each part includes the manuscript's example, the lab version, the fitting shoot 
 
 Only the character design portion of the prompt-engineering book manuscript (proofread draft 01) was used — the character-related parts of Chapter 7 (7.1–7.7). The mascot planning (7.3.3) was not used because it does not fit the camera-angle topic. Example prompts are quoted verbatim with lab versions added. The business analysis, logo, mascot, music, and video portions of Chapters 5 and 6 were not used. All formula models and numbers are illustrative example values.
 
-The fitting shots use only the camera values, poses, and lighting from 61 reference images, remade with lab models (the reference images themselves are not included in the repository). The fitting-mall outfits are split into target lines for ages 10s to 40s, and all models wearing them are adults (Haru, Sia, and Moa in their 20s; Artist Teacher in her late 20s). School-style outfits are treated as fashion, and the request prompts state the adult age. Image content follows the project-wide content standard (under 19 adult content), and reference images with heavy exposure had their outfits revised.
+The fitting shots use only the camera values, poses, and lighting from 61 reference images, remade with lab models (the reference images themselves are not included in the repository). The fitting-mall outfits are split into target lines for ages 10s to 40s, and all models wearing them are adults (Haru, Sia, and Moa in their early 20s; Artist Teacher in her late 20s). School-style outfits are treated as fashion, and the request prompts state the adult age. Image content follows the project-wide content standard (under 19 adult content), and reference images with heavy exposure had their outfits revised.
 
 ## Build and checks
 
@@ -195,7 +195,7 @@ The character names, settings, and images may not be used without the permission
 
 仅从提示词工程书稿（校对第01版）中摘取角色设计部分 — 第7章（7.1~7.7）的角色部分。吉祥物企划（7.3.3）与摄影机角度主题不符，未采用。示例提示词按原文引用并附上实验室版本。第5、6章的创业分析·标志·吉祥物·音乐·视频部分未采用。公式模型和数字均为说明用的示例值。
 
-试穿镜头仅从61张参考图中取出摄影机数值·姿势·光线，替换为实验室模特（参考图本身未放入仓库）。试穿服装按10~40岁目标线划分，穿着的模特均为成年人（Haru·西娅·茉雅为20岁，作画老师为20多岁后半）。校服风服装作为流行穿搭处理，请求文中附上成年年龄。画面的露骨程度遵循项目通用标准（19岁以下成人向内容不允许），暴露较多的参考图已修改服装。
+试穿镜头仅从61张参考图中取出摄影机数值·姿势·光线，替换为实验室模特（参考图本身未放入仓库）。试穿服装按10~40岁目标线划分，穿着的模特均为成年人（Haru·西娅·茉雅为20 岁出头，作画老师为20多岁后半）。校服风服装作为流行穿搭处理，请求文中附上成年年龄。画面的露骨程度遵循项目通用标准（19岁以下成人向内容不允许），暴露较多的参考图已修改服装。
 
 ## 构建与检查
 
@@ -266,7 +266,7 @@ python3 build/check_missions.py   # 연습장 미션 판정 (로컬 서버 8765)
 
 プロンプトエンジニアリングの書籍原稿（校閲01版）のうち、キャラクターデザインの部分だけを取り出しました — 7章（7.1〜7.7）のキャラクター部分。マスコットの企画（7.3.3）はカメラアングルのテーマに合わないため使いませんでした。例示プロンプトは原文のまま引用し、研究室版を添えました。5章・6章の起業分析・ロゴ・マスコット・音楽・動画の部分は使っていません。数式モデルと数字はすべて説明用の例示値です。
 
-フィッティングのカットは、参考の絵61枚からカメラの値・ポーズ・光だけを取り出し、研究室のモデルに置き換えたものです（参考の絵そのものはリポジトリに入れていません）。フィッティングモールの衣装は10代〜40代のターゲットラインに分けました。着るモデルはすべて成人です（ハル・シア・モア20代、作画先生20代後半）。制服風の衣装は流行のファッションとして扱い、依頼文には成人の年齢も一緒に書きます。絵の露出の基準はプロジェクト共通の基準（19歳未満の性的表現なし）に従い、露出の強い参考の絵は衣装を描き直しました。
+フィッティングのカットは、参考の絵61枚からカメラの値・ポーズ・光だけを取り出し、研究室のモデルに置き換えたものです（参考の絵そのものはリポジトリに入れていません）。フィッティングモールの衣装は10代〜40代のターゲットラインに分けました。着るモデルはすべて成人です（ハル・シア・モア20代前半、作画先生20代後半）。制服風の衣装は流行のファッションとして扱い、依頼文には成人の年齢も一緒に書きます。絵の露出の基準はプロジェクト共通の基準（19歳未満の性的表現なし）に従い、露出の強い参考の絵は衣装を描き直しました。
 
 ## ビルドと点検
 
@@ -337,7 +337,7 @@ Har bo‘limda asl matndagi namunalar, laboratoriya varianti, kiyim suratga olis
 
 Prompt muhandisligi kitobi qo‘lyozmasidan faqat personaj dizayni qismi olindi — 7-bob (7.1–7.7) personaj qismi. Brend rejalashtirish (7.3.3) kamera burchagi mavzusiga mos kelmagani uchun olinmadi. Namunaviy promptlar asl matnda keltirilgan va laboratoriya varianti qo‘shilgan. 5- va 6-boblardagi startap tahlili, logotip, talisman, musiqa va video qismlari olinmadi. Barcha formula modellari va sonlar tushuntirish uchun misol qiymatlar.
 
-Kiyim suratlari 61 ta mos rasmdan faqat kamera qiymatlari, poza va yorug‘lik olinib, laboratoriya modellariga almashtirilgan (asl rasmlar repozitoriyga kiritilmagan). Kiyim do‘koni 10–40 yoshli maqsadli liniyalarga bo‘lingan, kiyim modellari hammasi kattalar (Haru, Sia, Moa — 20 yoshda, Chizmachi ustoz — 20 yoshlarning oxirida). Maktab uslubidagi kiyim moda sifatida ko‘rib chiqiladi va so‘rovda kattalik yoshi yoziladi. Rasm darajasi loyiha umumiy me’yoriga (19 yoshgacha bo‘lgan voyaga yetmaganlar uchun ochiq bo‘lmagan) mos keladi; kuchli ochiq ko‘ringan namuna rasmlarning kiyimi o‘zgartirilgan.
+Kiyim suratlari 61 ta mos rasmdan faqat kamera qiymatlari, poza va yorug‘lik olinib, laboratoriya modellariga almashtirilgan (asl rasmlar repozitoriyga kiritilmagan). Kiyim do‘koni 10–40 yoshli maqsadli liniyalarga bo‘lingan, kiyim modellari hammasi kattalar (Haru, Sia, Moa — 20 yoshlar boshida, Chizmachi ustoz — 20 yoshlarning oxirida). Maktab uslubidagi kiyim moda sifatida ko‘rib chiqiladi va so‘rovda kattalik yoshi yoziladi. Rasm darajasi loyiha umumiy me’yoriga (19 yoshgacha bo‘lgan voyaga yetmaganlar uchun ochiq bo‘lmagan) mos keladi; kuchli ochiq ko‘ringan namuna rasmlarning kiyimi o‘zgartirilgan.
 
 ## Yig‘ish va tekshiruv
 
@@ -408,7 +408,7 @@ Personaj ismlari, sozlamalari va rasmlari huquq egasi Ahn Sangsunning ruxsatisiz
 
 Из рукописи книги о промпт-инжиниринге (редакция 01) взята только часть о дизайне персонажей — части 7.1–7.7 главы 7. Планирование талисманов (7.3.3) в тему ракурсов камеры не вошло, поэтому его не использовали. Примеры промптов приведены дословно, с добавлением лабораторной версии. Части 5 и 6 — анализ стартапа, логотипы, талисманы, музыка и видео — не использовались. Все математические модели и цифры — примеры для пояснения.
 
-Кадры примерки созданы на основе значений камеры, поз и света из 61 справочного снимка, переделанного в модели лаборатории (сами справочные снимки в репозиторий не включены). Одежда в магазине разделена по линиям для возраста от 10 до 40 лет, все модели в одежде — взрослые (Хару, Сия и Моа — в возрасте 20 лет, Учитель Жаксо — конец 20-х). Одежда в школьном стиле рассматривается как модный наряд, и в запросах указывается взрослый возраст. Уровень откровенности изображений соответствует общему стандарту проекта (не для лиц младше 19 лет), а откровенные справочные снимки переделаны с изменением одежды.
+Кадры примерки созданы на основе значений камеры, поз и света из 61 справочного снимка, переделанного в модели лаборатории (сами справочные снимки в репозиторий не включены). Одежда в магазине разделена по линиям для возраста от 10 до 40 лет, все модели в одежде — взрослые (Хару, Сия и Моа — 20 с небольшим, Учитель Жаксо — конец 20-х). Одежда в школьном стиле рассматривается как модный наряд, и в запросах указывается взрослый возраст. Уровень откровенности изображений соответствует общему стандарту проекта (не для лиц младше 19 лет), а откровенные справочные снимки переделаны с изменением одежды.
 
 ## Сборка и проверка
 
@@ -479,7 +479,7 @@ Mỗi phần đều có ví dụ từ bản thảo, phiên bản của phòng th
 
 Chỉ lấy phần thiết kế nhân vật từ bản thảo sách về kỹ thuật prompt (bản hiệu đính 01) — phần nhân vật của chương 7 (7.1–7.7). Phần lập kế hoạch linh vật (7.3.3) không hợp với chủ đề góc máy nên không dùng. Prompt mẫu được trích nguyên văn và thêm phiên bản của phòng thí nghiệm. Phần chương 5 và 6 về phân tích khởi nghiệp, logo, linh vật, nhạc và video không được dùng. Mọi mô hình công thức và con số đều là giá trị ví dụ để giải thích.
 
-Các khung hình thử đồ chỉ lấy giá trị máy, dáng và ánh sáng từ 61 hình tham khảo rồi đổi sang người mẫu của phòng thí nghiệm (không đưa hình tham khảo gốc vào kho mã). Trang phục của cửa hàng được chia theo dòng cho khách 10 đến 40 tuổi, và các người mẫu mặc đồ đều là người lớn (Haru, Sia, Moa 20 tuổi, Thầy Jakhwa cuối 20). Trang phục kiểu đồng phục được xử lý như thời trang thịnh hành, và yêu cầu luôn ghi kèm tuổi người lớn. Mức độ hình ảnh tuân theo chuẩn chung của dự án (dưới mức dành cho người trưởng thành 19+), và các hình tham khảo lộ nhiều được sửa lại trang phục.
+Các khung hình thử đồ chỉ lấy giá trị máy, dáng và ánh sáng từ 61 hình tham khảo rồi đổi sang người mẫu của phòng thí nghiệm (không đưa hình tham khảo gốc vào kho mã). Trang phục của cửa hàng được chia theo dòng cho khách 10 đến 40 tuổi, và các người mẫu mặc đồ đều là người lớn (Haru, Sia, Moa đầu tuổi 20, Thầy Jakhwa cuối 20). Trang phục kiểu đồng phục được xử lý như thời trang thịnh hành, và yêu cầu luôn ghi kèm tuổi người lớn. Mức độ hình ảnh tuân theo chuẩn chung của dự án (dưới mức dành cho người trưởng thành 19+), và các hình tham khảo lộ nhiều được sửa lại trang phục.
 
 ## Xây dựng và kiểm tra
 
