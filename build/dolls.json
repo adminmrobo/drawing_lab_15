@@ -52,7 +52,33 @@
     "w": 270,
     "h": 360
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "The pose and camera are fixed; only the person and clothes change. It is like changing only the subject part of a prompt.",
+    "In the color labels below, press a camera color and see which words describe the framing."
+   ],
+   "zh": [
+    "姿势和镜头不变，只换人物和服装的七张图。如同只改变提示词中的主题部分。",
+    "在下方文字的颜色标签中点击镜头，看构图部分用哪些词写成。"
+   ],
+   "ja": [
+    "ポーズとカメラはそのままで、人物と服だけを変えた七枚です。プロンプトで主題の部分だけを変えたのと同じです。",
+    "下の文の色の名札でカメラを押し、構図の部分がどんな言葉で書かれるか見てください。"
+   ],
+   "uz": [
+    "Poza va kamera oʻzgarmagan, faqat personaj va kiyim almashgan. Bu promptning faqat mavzu qismini oʻzgartirish bilan bir xil.",
+    "Pastdagi matnning rang yorliqlaridan kamerani bosib, kompozitsiya qaysi soʻzlar bilan yozilishini koʻring."
+   ],
+   "ru": [
+    "Поза и камера те же, меняются только персонаж и одежда. Это как заменить в промпте лишь часть о герое.",
+    "Нажмите цвет камеры в метках под текстом и посмотрите, какими словами описан ракурс."
+   ],
+   "vi": [
+    "Tư thế và máy quay giữ nguyên, chỉ đổi nhân vật và trang phục. Giống như chỉ đổi phần chủ thể trong câu lệnh.",
+    "Trong các nhãn màu của câu bên dưới, bấm màu máy quay và xem phần bố cục được viết bằng từ nào."
+   ]
+  }
  },
  "02_yaw.html": {
   "see": "옆으로 45도 돌아가 본 모습입니다. 앞얼굴과 옆선이 함께 보입니다.",
@@ -107,7 +133,33 @@
     "w": 270,
     "h": 270
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "Seen after moving 45 degrees to the side. The front of the face and the profile line both show.",
+    "Set \"Side turn\" to 0, 45 and 90 degrees and watch the face get narrower."
+   ],
+   "zh": [
+    "绕到侧面 45 度看的样子。正脸和侧脸线条同时可见。",
+    "把“水平旋转”设为 0、45、90 度，看脸的宽度变窄。"
+   ],
+   "ja": [
+    "横へ45度回って見た姿です。顔の正面と横の線が一緒に見えます。",
+    "「横回転」を0度、45度、90度に変えて、顔の幅が狭くなるのを見てください。"
+   ],
+   "uz": [
+    "Yonga 45 daraja aylanib koʻrilgan. Yuzning oldi va yon chizigʻi birga koʻrinadi.",
+    "«Yonga aylanish»ni 0, 45 va 90 darajaga qoʻyib, yuz torayishini koʻring."
+   ],
+   "ru": [
+    "Вид сбоку под 45 градусов. Видны и лицо спереди, и линия профиля.",
+    "Поставьте «Поворот вбок» на 0, 45 и 90 градусов и смотрите, как лицо сужается."
+   ],
+   "vi": [
+    "Nhìn sau khi xoay sang bên 45 độ. Thấy cả mặt trước lẫn đường nghiêng.",
+    "Đặt \"Xoay ngang\" ở 0, 45, 90 độ và xem bề rộng khuôn mặt hẹp dần."
+   ]
+  }
  },
  "03_pitch.html": {
   "see": "낮은 카메라로 가까이에서 올려다본 모습입니다. 다리가 길고 머리가 작아 보입니다.",
@@ -162,7 +214,33 @@
     "w": 270,
     "h": 360
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "Seen from below with a low, close camera. The legs look long and the head small.",
+    "Raise \"Up/down\" to 40 degrees and look down. In the same pose the head grows and the legs shorten."
+   ],
+   "zh": [
+    "低机位近距离仰视的样子。腿显得长，头显得小。",
+    "把“上下”升到 40 度俯视。同样的姿势，头变大，腿变短。"
+   ],
+   "ja": [
+    "低いカメラで近くから見上げた姿です。足が長く、頭が小さく見えます。",
+    "「上下」を40度に上げて見下ろしてください。同じポーズなのに頭が大きく、足が短くなります。"
+   ],
+   "uz": [
+    "Past va yaqin kameradan koʻrinish. Oyoqlar uzun, bosh kichik koʻrinadi.",
+    "«Yuqori/past»ni 40 darajaga koʻtarib, tepadan qarang. Poza oʻsha, ammo bosh kattalashib, oyoqlar qisqaradi."
+   ],
+   "ru": [
+    "Вид снизу, камера низко и близко. Ноги кажутся длинными, голова маленькой.",
+    "Поднимите «Вверх/вниз» до 40 градусов. Поза та же, но голова больше, а ноги короче."
+   ],
+   "vi": [
+    "Nhìn lên từ máy quay thấp và gần. Chân trông dài, đầu trông nhỏ.",
+    "Nâng \"Lên/xuống\" lên 40 độ để nhìn xuống. Cùng tư thế mà đầu to ra, chân ngắn lại."
+   ]
+  }
  },
  "04_shot.html": {
   "see": "허리 위까지 담은 화면입니다. 누구인지와 무엇을 입었는지가 함께 보입니다.",
@@ -217,7 +295,33 @@
     "w": 270,
     "h": 270
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "A frame from the waist up. You see both who it is and what they wear.",
+    "Change the framing from face to bust, waist and full body, and see what disappears and appears."
+   ],
+   "zh": [
+    "取到腰部以上的画面。能同时看到是谁、穿了什么。",
+    "把取景范围依次换成脸、胸上、腰上、全身，看什么消失、什么出现。"
+   ],
+   "ja": [
+    "腰から上を写した画面です。誰なのかと、何を着ているかが一緒に見えます。",
+    "写す範囲を顔、胸上、腰上、全身に変え、何が消えて何が現れるか見てください。"
+   ],
+   "uz": [
+    "Beldan yuqori kadr. Kimligi ham, nima kiygani ham koʻrinadi.",
+    "Kadrni yuz, koʻkrak, bel va toʻliq boʻyga oʻzgartirib, nima yoʻqolib, nima paydo boʻlishini koʻring."
+   ],
+   "ru": [
+    "Кадр по пояс. Видно и кто это, и во что одет.",
+    "Меняйте план: лицо, по грудь, по пояс, в полный рост — и смотрите, что исчезает и появляется."
+   ],
+   "vi": [
+    "Khung hình từ eo trở lên. Thấy cả là ai lẫn mặc gì.",
+    "Đổi cỡ khung từ mặt, ngực, eo đến toàn thân, xem điều gì mất đi và điều gì hiện ra."
+   ]
+  }
  },
  "05_gaze_light.html": {
   "see": "카메라를 바라보는 기본 표정입니다.",
@@ -272,7 +376,33 @@
     "w": 270,
     "h": 270
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "The neutral expression, looking at the camera.",
+    "In the Expression panel, move \"Gaze left/right\" to make the eyes look aside. The color of the doll's light cannot be changed."
+   ],
+   "zh": [
+    "看着镜头的基本表情。",
+    "在表情面板移动“视线左右”，改成看向旁边。人偶的光色不能更改。"
+   ],
+   "ja": [
+    "カメラを見つめる基本の表情です。",
+    "表情の操作パネルで「視線 左右」を動かし、横を見る目に変えてください。人形の光の色は変えられません。"
+   ],
+   "uz": [
+    "Kameraga qaragan oddiy ifoda.",
+    "Ifoda panelida «Nigoh chap/oʻng»ni surib, koʻzni chetga qaratib koʻring. Qoʻgʻirchoqdagi yorugʻlik rangini oʻzgartirib boʻlmaydi."
+   ],
+   "ru": [
+    "Обычное выражение, взгляд в камеру.",
+    "На панели выражения двигайте «Взгляд влево/вправо», чтобы отвести глаза. Цвет света у куклы не меняется."
+   ],
+   "vi": [
+    "Biểu cảm cơ bản, nhìn vào máy quay.",
+    "Trong bảng biểu cảm, kéo \"Nhìn trái/phải\" để mắt nhìn sang bên. Không đổi được màu ánh sáng của búp bê."
+   ]
+  }
  },
  "06_expression.html": {
   "see": "기본 표정을 위에서 내려다본 얼굴입니다. 이마와 머리가 넓어지고 턱이 짧아 보입니다.",
@@ -327,7 +457,33 @@
     "w": 270,
     "h": 270
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "The neutral expression seen from above. The forehead and hair look wider and the chin shorter.",
+    "Lower \"Up/down\" to -28 degrees and compare how different the same expression looks."
+   ],
+   "zh": [
+    "从上方俯视的基本表情。额头和头发显得更宽，下巴更短。",
+    "把“上下”降到 -28 度，比较同一表情看起来有何不同。"
+   ],
+   "ja": [
+    "基本の表情を上から見下ろした顔です。額と髪が広く、顎が短く見えます。",
+    "「上下」を-28度に下げ、同じ表情がどう違って見えるか比べてください。"
+   ],
+   "uz": [
+    "Oddiy ifoda tepadan koʻrilgan. Peshona va soch kengroq, iyak qisqaroq koʻrinadi.",
+    "«Yuqori/past»ni -28 darajaga tushirib, oʻsha ifoda qanday boshqacha koʻrinishini solishtiring."
+   ],
+   "ru": [
+    "Обычное выражение сверху. Лоб и волосы кажутся шире, подбородок короче.",
+    "Опустите «Вверх/вниз» до -28 градусов и сравните, как иначе выглядит то же выражение."
+   ],
+   "vi": [
+    "Biểu cảm cơ bản nhìn từ trên. Trán và tóc trông rộng hơn, cằm ngắn hơn.",
+    "Hạ \"Lên/xuống\" xuống -28 độ và so xem cùng biểu cảm trông khác đi thế nào."
+   ]
+  }
  },
  "07_motion.html": {
   "see": "옆차기를 하기 직전, 무릎을 접어 올린 순간입니다. 옆에 가까운 카메라에서 본 모습입니다.",
@@ -382,7 +538,33 @@
     "w": 270,
     "h": 360
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "The moment before a side kick, with the knee folded up, seen from nearly the side.",
+    "Play the \"Side kick\" motion, move the camera to the front and the side, and compare how the same action reads."
+   ],
+   "zh": [
+    "侧踢之前屈膝抬腿的瞬间，从接近侧面的镜头看。",
+    "播放“侧踢”动作，把镜头移到前面和侧面，比较同一动作的观感。"
+   ],
+   "ja": [
+    "横蹴りの直前、ひざを折って上げた瞬間です。横に近いカメラから見ています。",
+    "動きで「横蹴り」を再生し、カメラを前と横へ移して、同じ動きがどう読めるか比べてください。"
+   ],
+   "uz": [
+    "Yon tepki oldidan tizza bukib koʻtarilgan lahza, deyarli yondan koʻrilgan.",
+    "«Yon tepki» harakatini ijro etib, kamerani old va yonga suring va oʻsha harakat qanday koʻrinishini solishtiring."
+   ],
+   "ru": [
+    "Миг перед боковым ударом: колено поднято и согнуто. Камера почти сбоку.",
+    "Запустите «Боковой удар ногой», переставьте камеру вперёд и вбок и сравните, как читается движение."
+   ],
+   "vi": [
+    "Khoảnh khắc trước cú đá ngang, gối gập nâng lên, nhìn gần như từ bên.",
+    "Phát chuyển động \"Đá ngang\", dời máy quay ra trước và sang bên, so xem cùng động tác đọc khác nhau thế nào."
+   ]
+  }
  },
  "08_shot_sheet.html": {
   "see": "돌아보는 컷 하나를 일곱 인물로 찍었습니다. 자세와 카메라 값이 모두 같습니다.",
@@ -437,6 +619,32 @@
     "w": 270,
     "h": 270
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "One cut of looking back, shot with seven characters. The pose and camera values are all the same.",
+    "Press \"Copy a link to this view\" and paste it into your shot sheet. Opening the link brings back the same cut."
+   ],
+   "zh": [
+    "同一个回头镜头，用七个人物拍摄。姿势和镜头数值完全相同。",
+    "点击“复制当前画面的地址”，贴到镜头表里。打开该地址就会重现同一镜头。"
+   ],
+   "ja": [
+    "振り返るカット一つを七人で撮りました。ポーズとカメラの値はすべて同じです。",
+    "「今の画面のアドレスをコピー」を押し、ショットシートに貼っておいてください。そのアドレスを開くと同じカットが出ます。"
+   ],
+   "uz": [
+    "Ortga qarash kadri yetti personaj bilan olingan. Poza va kamera qiymatlari bir xil.",
+    "«Shu koʻrinish havolasini nusxalash»ni bosib, kadrlar jadvaliga qoʻying. Havola ochilsa, oʻsha kadr qayta chiqadi."
+   ],
+   "ru": [
+    "Один кадр «взгляд назад» с семью персонажами. Значения позы и камеры одинаковы.",
+    "Нажмите «Скопировать ссылку на этот вид» и вставьте её в шот-лист. По ссылке откроется тот же кадр."
+   ],
+   "vi": [
+    "Một cảnh ngoái lại quay với bảy nhân vật. Tư thế và thông số máy quay đều giống nhau.",
+    "Bấm \"Sao chép liên kết màn hình này\" và dán vào bảng cảnh quay. Mở liên kết sẽ ra lại đúng cảnh đó."
+   ]
+  }
  }
 }
