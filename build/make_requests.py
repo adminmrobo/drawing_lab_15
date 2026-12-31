@@ -20,7 +20,7 @@ CH = {
  "haru": "Haru (adult lab assistant in her twenties, long straight pink hair with navy streaks and EXACTLY ONE thick navy streak down the CENTER of the bangs, EXACTLY TWO round hair buns on top, small ahoge, big blue eyes)",
  "sia": "Sia (adult intern in her twenties, long straight jet-black hair, NO hair accessories at all, gray eyes, small silver earrings)",
  "moa": "Moa (adult intern in her twenties, long ash-beige wavy hair, EXACTLY ONE white frilled headband and ONE white ribbon over her LEFT ear (viewer's right side), amber eyes)",
- "teacher": "the Drawing Teacher (woman in her late thirties, dark navy straight bob, a yellow pencil tucked behind her RIGHT ear (viewer's left side), no glasses, calm confident face)",
+ "teacher": "the Drawing Teacher (woman in her late twenties, dark navy straight bob, a yellow pencil tucked behind her RIGHT ear (viewer's left side), no glasses, calm confident face)",
  "doctor": "the Professor (adult male scientist in his thirties, dark charcoal spiky hair with a white streak at the front, very thick black eyebrows, teal rectangular glasses)",
  "fly": "the Fruit Fly director (tiny cartoon fruit fly, large red compound eyes, retro dark blue helmet with a yellow-white stripe, tiny white lab coat, translucent wings, sitting in a small director's chair)",
  "bot": "AbaBot camera operator (boxy beige retro CRT-monitor robot, dark green screen face with mint pixel eyes, short antenna topped with a red-brown abacus bead, gray segmented arms, small tank treads, holding a camera)",

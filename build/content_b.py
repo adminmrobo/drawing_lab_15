@@ -155,7 +155,7 @@ P5 = dict(
  quotes=[Q("[프롬프트 예제 7-07] 시선 방향을 적은 미디엄 샷 (5부 관점)", "원고 7.5.2~7.5.3",
            "미디엄 샷, 3/4뷰, 가상 학생 캐릭터가 오른쪽을 바라봄, 부드러운 미소 10%, 배경은 심플한 파스텔",
            "Original student character with rose-pink long hair and midnight-blue accent streaks, sapphire-blue eyes, lavender hoodie, medium shot 3/4 view looking right, gentle smile 10 percent, soft pastel simple background, indoor conversation lighting, no headphones, no logos, no text",
-           "The Drawing Teacher, woman in her late thirties (fixed look as attached: dark navy straight bob, a yellow pencil behind her right ear). Camera: medium shot, yaw 20°, eye level, 1.5 m. Gaze: looking straight into the camera. Expression: confident smile 15%. Light: key from the upper left, 5500K, key-to-fill ratio 1:1.5, soft white reflector. Background: plain light gray. No logos, no text.",
+           "The Drawing Teacher, woman in her late twenties (fixed look as attached: dark navy straight bob, a yellow pencil behind her right ear). Camera: medium shot, yaw 20°, eye level, 1.5 m. Gaze: looking straight into the camera. Expression: confident smile 15%. Light: key from the upper left, 5500K, key-to-fill ratio 1:1.5, soft white reflector. Background: plain light gray. No logos, no text.",
            "원고 7.5.3은 '색온도 5500K, 조명비 1:1.5 같은 숫자'를 정확한 요리법에 비유합니다. 연구실 버전은 시선과 조명을 따로 한 줄씩 적었습니다.")],
  steps=[
   ST("s1", "카메라를 보는 눈은 말을 건다", "looking at viewer는 직접성·호소력, 광고와 상세 컷의 기본입니다",

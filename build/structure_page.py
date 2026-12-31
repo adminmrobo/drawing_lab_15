@@ -123,7 +123,8 @@ def page():
 {''.join(item(i,it) for i,it in enumerate(ITEMS,1))}
 {total()}
 <section id="make"><div class="wrap"><h2>직접 만들기</h2><ol><li>마음에 드는 그림의 구조도를 내려받습니다.</li><li>그림 생성 AI에 <b>구조도를 첫 번째</b>, {"<b>캐릭터 기준 그림을 그다음</b>에 첨부합니다. 인물이 여럿이면 프롬프트에 적힌 순서대로 붙입니다." if any(i.get("refs") for i in ITEMS) else "<b>캐릭터 기준 그림을 두 번째</b>로 첨부합니다."} 기준 그림은 이 저장소의 <a href="https://github.com/adminmrobo/{M['repo']}/tree/main/assets/refs">assets/refs</a>에 있습니다.</li><li>B 프롬프트를 붙여 넣습니다. 내 캐릭터로 바꾸려면 Character로 시작하는 줄만 고칩니다.</li><li>나온 그림 위에 구조도를 겹쳐, 어긋난 곳을 하나만 골라 문장을 고칩니다.</li></ol><p>같은 문장도 결과가 매번 다릅니다. A와 B를 나란히 보면 구조도가 무엇을 붙잡아 주는지 확인할 수 있습니다.</p></div></section>
-<footer><div class="wrap"><p>{E(M['foot'])}</p><p>등장인물은 모두 성인입니다. 캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다.</p><p><a href="index.html">목차로</a> · <a href="https://adminmrobo.github.io/drawing_lab_18/poses.html">18편 포즈 구조도</a> · <a href="https://github.com/adminmrobo/{M['repo']}">저장소</a></p></div></footer>
+<footer><div class="wrap">
+<p>작화선생의 나이는 설정대로 20대 후반으로 적습니다. 이 편의 그림은 요청문에 30대 후반으로 적어 만들었고, 2026-12-31에 요청문의 나이만 설정에 맞춰 고쳤습니다.</p><p>{E(M['foot'])}</p><p>등장인물은 모두 성인입니다. 캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다.</p><p><a href="index.html">목차로</a> · <a href="https://adminmrobo.github.io/drawing_lab_18/poses.html">18편 포즈 구조도</a> · <a href="https://github.com/adminmrobo/{M['repo']}">저장소</a></p></div></footer>
 <script>document.addEventListener('click',function(e){{var b=e.target.closest('[data-cp]');if(!b)return;var p=document.getElementById(b.dataset.cp),o=b.textContent;function ok(){{b.textContent='복사했습니다';setTimeout(function(){{b.textContent=o}},1500)}}function sel(){{p.parentNode.open=true;var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='본문을 선택했습니다. 복사하세요'}}navigator.clipboard?navigator.clipboard.writeText(p.textContent).then(ok,sel):sel()}});</script>
 </body></html>"""
 def guide_svg(it):
