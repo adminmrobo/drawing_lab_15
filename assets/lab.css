@@ -270,3 +270,5 @@ nav.top .i18n-pick select{max-width:34vw}
 .quote{border-left:4px solid var(--navy);background:#f7f9fd;padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
 .quote pre{white-space:pre-wrap;word-break:break-word;font-size:13.5px;background:#fff;border:1px solid #d5dbe2;border-radius:8px;padding:8px 10px;margin:6px 0}
 .panel .ctrl label{flex-wrap:wrap;max-width:100%}.panel .ctrl select{max-width:min(100%,70vw)}
+
+.kg-item,.kg-item div{overflow-wrap:anywhere}
